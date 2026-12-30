@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>西班牙语复习站 · Español A1</title>
+<style>
+:root{--red:#c8102e;--red2:#8a0a1f;--gold:#f1bf00;--bg:#f4f5f7;--card:#fff;--text:#1f2328;--muted:#6b7280;--border:#e3e7ec;--green:#2e9e5b;--greenbg:#e8f7ee;--wrong:#e04b4b;--wrongbg:#fdecec}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;padding:16px 16px 0;position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+h1{margin:0 0 10px;font-size:19px;display:flex;align-items:center;gap:8px}
+h1 .sub{font-size:12px;font-weight:400;opacity:.75}
+nav{display:flex;gap:5px;flex-wrap:wrap}
+nav button{background:rgba(255,255,255,.14);border:none;color:#fff;padding:9px 14px;border-radius:8px 8px 0 0;cursor:pointer;font-size:13.5px;display:flex;align-items:center;gap:5px}
+nav button:hover{background:rgba(255,255,255,.26)}
+nav button.active{background:var(--bg);color:var(--red);font-weight:700}
+.badge{background:rgba(255,255,255,.22);border-radius:999px;padding:1px 6px;font-size:11px;font-weight:600}
+nav button.active .badge{background:#f0d9dd;color:var(--red)}
+main{padding:16px 14px 70px;max-width:1240px;margin:0 auto}
+.tab{display:none}.tab.active{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input[type=search],select{padding:10px 13px;border-radius:10px;border:1px solid var(--border);font-size:14px;outline:none;background:#fff;color:var(--text)}
+input[type=search]{flex:1;min-width:190px}
+input[type=search]:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(200,16,46,.1)}
+.btn{padding:9px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:13.5px;color:#333}
+.btn:hover{border-color:var(--red);color:var(--red)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:13px;color:var(--muted);margin:0 0 12px}.hint strong{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.card{background:var(--card);border-radius:11px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.07);border-left:4px solid var(--gold);cursor:pointer;user-select:none;transition:.15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(0,0,0,.1)}
+.card.open{border-left-color:var(--red)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+.cat-tag{font-size:11px;color:#9aa0a8;line-height:1.3}
+.card .es{font-weight:650;font-size:14.5px;line-height:1.4;word-break:break-word}
+.card .zh,.card .note{display:none;margin-top:7px;font-size:13.5px;line-height:1.45}
+.card .zh{color:#4b5563}.card .note{color:#9a6b00;font-size:12px}
+.card.open .zh,.card.open .note{display:block}
+.spk{border:none;background:#f3f4f6;border-radius:8px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;flex:0 0 auto;color:#555;transition:.15s}
+.spk:hover{background:#ffe9ec;color:var(--red)}
+.spk.playing{background:#c8102e;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid #d8dce1;background:#fff;font-size:12.5px;cursor:pointer;color:#444}
+.chip:hover{border-color:var(--red);color:var(--red)}
+.chip.active{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.empty{text-align:center;padding:45px 20px;color:#9aa0a8;font-size:14px;grid-column:1/-1}
+.a1-group-title{margin:16px 0 8px;font-size:14px;color:#374151;border-left:4px solid var(--red);padding-left:8px}
+.topic{background:#fff;border-radius:13px;padding:16px 18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-left:5px solid var(--red)}
+.topic h2{margin:0 0 4px;font-size:16px}.topic h2 small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}
+.topic-body{margin-top:12px}
+.qa{border:1px solid var(--border);border-radius:10px;margin-bottom:9px;overflow:hidden;background:#fafbfc}
+.q-row{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;cursor:pointer}
+.q-row:hover{background:#fff3f5}
+.q-main{flex:1;min-width:0}.q-es{font-weight:650;font-size:14px;line-height:1.45}.q-zh{font-size:12.5px;color:var(--muted);margin-top:3px}
+.a{display:none;padding:11px 13px 13px;background:#fff;border-top:1px dashed var(--border)}
+.qa.open .a{display:block}.a-es{font-size:14px;line-height:1.55;font-weight:500}.a-zh{font-size:12.5px;color:var(--muted);margin-top:5px}
+.a-note{font-size:12px;color:#9a6b00;margin-top:5px}.a-foot{display:flex;justify-content:flex-end;margin-top:7px}
+.dialogue{display:flex;flex-direction:column;gap:9px}
+.bubble{max-width:84%;padding:11px 13px;border-radius:13px;line-height:1.5;font-size:13.5px}
+.bubble.left{background:#f3f4f6;align-self:flex-start;border-bottom-left-radius:4px}
+.bubble.right{background:#ffe9ec;align-self:flex-end;border-bottom-right-radius:4px}
+.bubble .who{font-size:11px;font-weight:700;color:var(--red);margin-bottom:3px}
+.bubble .es{color:#111}.bubble .zh{color:var(--muted);font-size:12.5px;margin-top:3px}
+.phrase-list{display:grid;gap:7px}
+.phrase{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;background:#fafbfc;border:1px solid var(--border);border-radius:9px}
+.phrase .p-main{flex:1;min-width:0}.phrase .p-es{font-weight:600;font-size:13.5px;line-height:1.45}.phrase .p-zh{font-size:12.5px;color:var(--muted);margin-top:3px}
+.quiz-box{background:#fff;border-radius:15px;padding:22px;box-shadow:0 3px 14px rgba(0,0,0,.08);max-width:680px;margin:0 auto}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.quiz-top select{padding:7px 10px;font-size:12.5px}
+.quiz-score{font-size:13.5px;color:#555;font-weight:700}
+.quiz-prompt{font-size:24px;font-weight:750;text-align:center;margin:22px 0 6px;line-height:1.35;min-height:36px;word-break:break-word}
+.quiz-sub{text-align:center;font-size:13px;color:var(--muted);min-height:18px;margin-bottom:16px}
+.options{display:grid;gap:9px}
+.option{padding:12px 16px;border-radius:10px;border:2px solid #e4e7eb;background:#fafbfc;cursor:pointer;font-size:14px;text-align:left;color:#222;line-height:1.4}
+.option:hover:not(:disabled){border-color:var(--red);background:#fff;transform:translateX(2px)}
+.option.correct{border-color:var(--green);background:var(--greenbg);color:#1d6b3c;font-weight:650}
+.option.wrong{border-color:var(--wrong);background:var(--wrongbg);color:#b32626;font-weight:650}
+.option:disabled{cursor:default}
+.spell-box{display:flex;gap:8px;margin-top:4px}
+.spell-box input{flex:1;padding:12px 14px;border-radius:10px;border:2px solid #e4e7eb;font-size:15px;outline:none}
+.spell-box input:focus{border-color:var(--red)}
+.quiz-feedback{margin-top:14px;padding:11px 13px;border-radius:10px;font-size:13.5px;line-height:1.5;display:none}
+.quiz-feedback.show{display:block}.quiz-feedback.ok{background:var(--greenbg);color:#1d6b3c;border:1px solid #b9e3c9}
+.quiz-feedback.bad{background:var(--wrongbg);color:#b32626;border:1px solid #f3c2c2}
+.quiz-actions{text-align:center;margin-top:16px}
+footer{text-align:center;font-size:12px;color:#a0a6ae;padding:18px;line-height:1.6}
+
+/* ===== 动词变位 ===== */
+.vt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;background:#fff;border-radius:13px 13px 0 0;padding:13px 15px;border-bottom:1px solid var(--border)}
+.vt-inf{font-size:19px;font-weight:750;color:var(--red);letter-spacing:.3px}
+.vt-zh{margin-left:9px;font-size:13px;color:var(--muted)}
+.vt-meta{font-size:12px;color:#9a6b00;white-space:nowrap;display:flex;align-items:center;gap:7px}
+table.vtable{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px;table-layout:fixed}
+table.vtable th,table.vtable td{border-bottom:1px solid var(--border);padding:9px 8px;text-align:left;vertical-align:middle}
+table.vtable thead th{background:#fff6f7;color:var(--red);font-size:12.5px;font-weight:700;border-bottom:2px solid #f2d3d8}
+table.vtable tbody th{width:31%;font-weight:600;color:#4b5563;font-size:12.5px;background:#fafbfc}
+.vform{border:none;background:#f4f6f8;border-radius:7px;padding:5px 8px;font-size:13.5px;color:#1f2328;cursor:pointer;font-family:inherit;text-align:left;line-height:1.35;transition:.12s;word-break:break-word}
+.vform:hover{background:#ffe9ec;color:var(--red)}
+.vnone{color:#c3c8cf;font-size:13px}
+.vq-verb{font-size:26px;font-weight:800;color:var(--red)}
+.vq-zh{font-size:13px;color:var(--muted);font-weight:400}
+#verbChips{max-height:134px;overflow-y:auto;padding:2px 4px 2px 0;margin-bottom:8px}
+.vdrill{background:#fff;border-radius:15px;padding:20px;box-shadow:0 3px 14px rgba(0,0,0,.08);max-width:680px;margin:0 auto}
+.vadvice{background:#fafbfc;border:1px dashed var(--border);border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.75;color:#4b5563;margin-top:12px}
+.vadvice b{color:var(--red)}
+@media(max-width:520px){table.vtable{font-size:12px}table.vtable th,table.vtable td{padding:7px 5px}.vform{font-size:11.5px;padding:4px 5px}.vt-inf{font-size:17px}.vq-verb{font-size:22px}}
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);
+  background:rgba(31,35,40,.94);color:#fff;padding:11px 18px;border-radius:10px;
+  font-size:13.5px;line-height:1.5;max-width:90vw;text-align:center;opacity:0;
+  pointer-events:none;transition:.25s;z-index:100;box-shadow:0 6px 24px rgba(0,0,0,.25);
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:520px){.quiz-prompt{font-size:20px}h1{font-size:16px}.bubble{max-width:94%}}
+</style>
+</head>
+<body>
+<div id="audioBank" aria-hidden="true">
+  <audio id="aud0" class="audbank" preload="none" src="assets/v0.mp3"></audio>
+  <audio id="aud1" class="audbank" preload="none" src="assets/v1.mp3"></audio>
+  <audio id="aud2" class="audbank" preload="none" src="assets/v2.mp3"></audio>
+  <audio id="aud3" class="audbank" preload="none" src="assets/v3.mp3"></audio>
+  <audio id="aud4" class="audbank" preload="none" src="assets/v4.mp3"></audio>
+  <audio id="aud5" class="audbank" preload="none" src="assets/v5.mp3"></audio>
+  <audio id="aud6" class="audbank" preload="none" src="assets/v6.mp3"></audio>
+  <audio id="aud7" class="audbank" preload="none" src="assets/v7.mp3"></audio>
+  <audio id="aud8" class="audbank" preload="none" src="assets/v8.mp3"></audio>
+  <audio id="aud9" class="audbank" preload="none" src="assets/v9.mp3"></audio>
+  <audio id="aud10" class="audbank" preload="none" src="assets/v10.mp3"></audio>
+  <audio id="aud11" class="audbank" preload="none" src="assets/v11.mp3"></audio>
+  <audio id="aud12" class="audbank" preload="none" src="assets/v12.mp3"></audio>
+  <audio id="aud13" class="audbank" preload="none" src="assets/v13.mp3"></audio>
+  <audio id="aud14" class="audbank" preload="none" src="assets/v14.mp3"></audio>
+  <audio id="aud15" class="audbank" preload="none" src="assets/v15.mp3"></audio>
+  <audio id="aud16" class="audbank" preload="none" src="assets/v16.mp3"></audio>
+  <audio id="aud17" class="audbank" preload="none" src="assets/v17.mp3"></audio>
+  <audio id="aud18" class="audbank" preload="none" src="assets/v18.mp3"></audio>
+  <audio id="aud19" class="audbank" preload="none" src="assets/v19.mp3"></audio>
+  <audio id="aud20" class="audbank" preload="none" src="assets/v20.mp3"></audio>
+  <audio id="aud21" class="audbank" preload="none" src="assets/v21.mp3"></audio>
+  <audio id="aud22" class="audbank" preload="none" src="assets/v22.mp3"></audio>
+  <audio id="aud23" class="audbank" preload="none" src="assets/v23.mp3"></audio>
+  <audio id="aud24" class="audbank" preload="none" src="assets/v24.mp3"></audio>
+  <audio id="aud25" class="audbank" preload="none" src="assets/v25.mp3"></audio>
+  <audio id="aud26" class="audbank" preload="none" src="assets/v26.mp3"></audio>
+</div>
+<header>
+  <h1>🇪🇸 西班牙语复习站 <span class="sub">Español · A1 核心</span></h1>
+  <nav>
+    <button class="active" data-tab="a1">A1 总表 <span class="badge" id="navA1">0</span></button>
+    <button data-tab="collocations">固定搭配 <span class="badge" id="navColloc">0</span></button>
+    <button data-tab="vocab">分类词汇 <span class="badge" id="navVocab">0</span></button>
+    <button data-tab="speaking">口语话题 <span class="badge" id="navSpeaking">0</span></button>
+    <button data-tab="verbs">动词变位 <span class="badge" id="navVerb">0</span></button>
+    <button data-tab="quiz">随机测验</button>
+  </nav>
+</header>
+<main>
+  <section id="tab-a1" class="tab active">
+    <div class="toolbar">
+      <input type="search" id="a1Search" placeholder="搜索 A1 内容，例如 ser / 星期 / 命令式…">
+      <button class="btn" id="toggleAllA1">全部展开 / 收起</button>
+      <button class="btn" id="testAudio">🔊 测试发音</button>
+    </div>
+    <div class="chips" id="a1Parts"></div>
+    <p class="hint">共 <strong id="a1Count">0</strong> 条 · 点击卡片查看中文与备注 · 点击 🔊 朗读</p>
+    <div id="a1List"></div>
+  </section>
+
+  <section id="tab-collocations" class="tab">
+    <div class="toolbar">
+      <input type="search" id="collocSearch" placeholder="搜索固定搭配…">
+      <button class="btn" id="toggleAllColloc">全部展开 / 收起</button>
+    </div>
+    <div class="chips" id="collocCats"></div>
+    <p class="hint">共 <strong id="collocCount">0</strong> 条</p>
+    <div class="grid" id="collocGrid"></div>
+  </section>
+
+  <section id="tab-vocab" class="tab">
+    <div class="toolbar">
+      <input type="search" id="vocabSearch" placeholder="搜索词汇…">
+      <button class="btn" id="toggleAllVocab">全部展开 / 收起</button>
+    </div>
+    <div class="chips" id="categoryBar"></div>
+    <p class="hint">共 <strong id="vocabCount">0</strong> 条</p>
+    <div class="grid" id="vocabGrid"></div>
+  </section>
+
+  <section id="tab-speaking" class="tab">
+    <div class="toolbar">
+      <div class="chips" id="topicBar" style="margin-bottom:0"></div>
+      <button class="btn" id="toggleAllQA">全部展开答案</button>
+    </div>
+    <p class="hint">共 <strong id="speakingCount">0</strong> 个主题</p>
+    <div id="speakingList"></div>
+  </section>
+
+
+  <section id="tab-verbs" class="tab">
+    <div class="chips" id="vModeBar">
+      <button class="chip active" data-vm="table">变位表</button>
+      <button class="chip" data-vm="drill">变位练习</button>
+    </div>
+    <div id="vTableView">
+      <div class="toolbar">
+        <input type="search" id="verbSearch" placeholder="搜索动词，例如 hablar / 说 / 起床">
+        <select id="verbFilter">
+          <option value="all">全部动词</option>
+          <option value="reg">规则动词</option>
+          <option value="irr">不规则动词</option>
+          <option value="ref">自复动词</option>
+          <option value="3">只用第三人称</option>
+        </select>
+      </div>
+      <div class="chips" id="verbChips"></div>
+      <p class="hint">共 <strong id="verbCount">0</strong> 个动词 · 点动词切换 · 点任意变位可朗读</p>
+      <div id="verbTable"></div>
+    </div>
+    <div id="vDrillView" style="display:none">
+      <div class="vdrill">
+        <div class="quiz-top">
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <select id="vMood">
+              <option value="all">三种形式混合</option>
+              <option value="pres">只练现在时</option>
+              <option value="imp">只练肯定命令式</option>
+              <option value="neg">只练否定命令式</option>
+            </select>
+            <select id="vScope">
+              <option value="all">全部动词</option>
+              <option value="irr">只练不规则</option>
+              <option value="reg">只练规则</option>
+              <option value="ref">只练自复动词</option>
+            </select>
+            <select id="vType">
+              <option value="spell">拼写</option>
+              <option value="choice">选形式</option>
+            </select>
+          </div>
+          <span class="quiz-score" id="vScore">✅ 0 / 0</span>
+        </div>
+        <div class="quiz-prompt" id="vPrompt">加载中…</div>
+        <div class="quiz-sub" id="vSub"></div>
+        <div class="spell-box" id="vSpellBox">
+          <input id="vInput" placeholder="输入变位…" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button class="btn primary" id="vCheck">检查</button>
+        </div>
+        <div class="options" id="vOptions" style="display:none"></div>
+        <div class="quiz-feedback" id="vFeedback"></div>
+        <div class="vadvice" id="vAdvice" style="display:none"></div>
+        <div class="quiz-actions">
+          <button class="btn" id="vTableLink" style="display:none">看它的完整变位表</button>
+          <button class="btn" id="vNext" disabled>下一题 →</button>
+        </div>
+        <p class="hint" style="margin-top:14px">不区分大小写与重音；漏写重音会提醒，但仍算对。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-quiz" class="tab">
+    <div class="quiz-box">
+      <div class="quiz-top">
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <select id="quizMode">
+            <option value="es2zh">西语 → 中文</option>
+            <option value="zh2es">中文 → 西语</option>
+            <option value="listen">听发音 → 中文</option>
+            <option value="fillVerb">固定搭配 · 选动词</option>
+            <option value="spell">看中文 · 拼写西语</option>
+          </select>
+          <select id="quizSource">
+            <option value="all">全部词库</option>
+            <option value="a1">仅 A1 总表</option>
+            <option value="colloc">仅固定搭配</option>
+            <option value="vocab">仅分类词汇</option>
+          </select>
+        </div>
+        <span class="quiz-score" id="quizScore">✅ 0 / 0</span>
+      </div>
+      <div class="quiz-prompt" id="quizPrompt">加载中…</div>
+      <div class="quiz-sub" id="quizSub"></div>
+      <div class="options" id="quizOptions"></div>
+      <div class="spell-box" id="spellBox" style="display:none">
+        <input id="spellInput" placeholder="输入西语…" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="btn primary" id="spellSubmit">检查</button>
+      </div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="quiz-actions"><button class="btn" id="nextQ" disabled>下一题 →</button></div>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+<footer>
+  数据来源：《一定要背的西语固定搭配》《初学西班牙语必备词汇 3500 个》《SOBRE ROPA 衣物》《Alexis 口语考试》《西语整理常用考点》A1 核心总表及 A1 动词变位（现在时 · 命令式）
+</footer>
+
+<script>
+/* ================= 工具 ================= */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ================= toast ================= */
+let toastTimer=null;
+function showToast(msg,dur=2600){
+  const t=$('#toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),dur);
+}
+
+/* ================= 发音 ================= */
+const speechOK=('speechSynthesis' in window);
+let esVoice=null;
+function loadVoices(){
+  if(!speechOK) return;
+  try{
+    const voices=speechSynthesis.getVoices();
+    esVoice=voices.find(v=>/^es/i.test(v.lang))||null;
+  }catch(e){}
+}
+if(speechOK){
+  loadVoices();
+  speechSynthesis.onvoiceschanged=loadVoices;
+}
+
+function cleanForTTS(text){
+  return String(text)
+    .replace(/\s*\/\s*/g,', ')
+    .replace(/\([^)]*\)/g,'')
+    .replace(/[¿?¡!]/g,'')
+    .replace(/[·•]/g,'')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+
+const AUDIO_MAP={"A menudo desayuno y ceno en Songtaoyuan, y almuerzo en Nancaoping frecuentemente porque hay poca gente.":[0,0,6098],"A menudo salgo a pasear con mis amigos los miércoles por la noche y los fines de semana. Generalmente tomo el metro para ir a Tianhe o Kecun.":[0,6318,8961],"Adiós / Chao":[0,15499,1114],"Al menos una vez, normalmente tres veces. Suelo hacer ejercicio los martes, jueves y sábados.":[0,16833,7193],"Alemania":[0,24246,822],"Argentina":[0,25288,901],"Arroz con leche, por favor.":[0,26409,1783],"Arroz, por favor.":[0,28412,1213],"Bienvenido / Bienvenida":[0,29845,1623],"Brasil":[0,31688,698],"Buen provecho":[0,32606,1021],"Buenos días / Buenas tardes / Buenas noches":[0,33847,2961],"Casi no. Suelo ver vídeos un rato antes de dormir.":[0,37027,4397],"China":[0,41644,498],"Claro. ¿Qué talla lleva?":[0,42362,2485],"Con permiso":[0,45067,906],"Corea":[0,46192,610],"Cuba":[0,47023,541],"Cuesta cuarenta euros.":[0,47784,1616],"De nada / No hay de qué":[0,49620,1635],"De plato fuerte, le recomiendo la carne de res asada, ¿le parece bien?":[0,51475,4323],"Disculpa / Disculpe":[0,56017,1405],"Encantado / Encantada":[0,57642,1679],"Enfrente del gimnasio están el hospital y el banco.":[0,59541,3047],"Es la una. / Son las dos.":[0,62809,1994],"Es muy dulce, ¿no hay problema?":[0,65022,1920],"Es rubia, no muy alta, se ve muy triste, está caminando.":[0,67163,3392],"España":[0,70775,738],"Espere un momento.":[0,71733,1290],"Estados Unidos":[0,73244,1306],"Estoy buscando una chaqueta.":[0,74769,1888],"Estoy cansado.":[0,76877,1165],"Está a pocos pasos.":[0,78262,1593],"Felicidades":[0,80075,1067],"Feliz cumpleaños":[0,81362,1428],"Francia":[0,83010,733],"Gracias / Muchas gracias":[0,83963,2018],"Gracias, no, mejor los tacos de carne de pollo con salsa verde.":[0,86201,3907],"Hasta luego / Hasta pronto / Hasta mañana":[0,90328,2368],"Hay / No hay ...":[0,92917,1137],"Hay señores caminando, una señora bailando, al lado de la señora, hay un gato y un señor que se va a caer.":[0,94274,6670],"Hola, estoy buscando una chaqueta para el invierno.":[0,101164,3202],"Hola, me llamo Marisol, soy china y vivo en Guangdong, tengo dieciocho años, soy un poco gorda y no muy alto. Me gusta hacer amigos y no soy nada timido. Me parece que soy bastante abierta, agradable y maja. Me gusta charlar con personas simpáticas, escuchar música y tocar el piano.":[0,104586,20928],"Hola, ¿puedes presentarte?":[0,125735,1878],"Hoy / Mañana / Ayer / Pasado mañana / Anteayer":[0,127833,2904],"Hoy es el cinco de mayo.":[0,130956,1558],"Inglaterra":[0,132734,936],"Italia":[0,133890,691],"Japón":[0,134801,616],"La tela es ligera / gruesa y cómoda.":[0,135637,2476],"Lleva una chaqueta roja, falda roja, zapatos negros y una camisa blanca.":[0,138333,4603],"Llevo la talla M.":[0,143156,1292],"Llevo la talla M. ¿Tiene esta en azul?":[0,144668,2614],"Lo siento (mucho)":[0,147502,852],"Me despierto a las siete normalmente. A veces, si no tengo clase a primera hora de la mañana, elijo levantarme más tarde.":[0,148574,8185],"Me duermo a las once y media, más o menos.":[0,156979,2976],"Me gusta desayunar solo. A veces almuerzo con compañeros.":[0,160175,4857],"Me gusta leer.":[0,165253,1045],"Me gusta(n) ... / Me encanta(n) ...":[0,166517,1575],"Me llamo ...":[0,168313,869],"Me lo llevo. / Me la llevo.":[0,169402,1631],"Me parece que es un estilo dulce y te queda bien.":[0,171253,2886],"Me queda bien.":[0,174359,971],"Me queda bien. Me la llevo. ¿Cuánto cuesta?":[0,175550,4766],"Me queda grande / pequeño.":[0,180536,1608],"Me queda un poco ajustado/a.":[0,182364,2030],"Mi familia es pequeña, somos cuatro: mi mamá, mi papá, mi hermano y yo. Mi mamá es ama de casa, tiene 40 años y es muy buena cocinera. Mi papá es vendedor, es muy trabajador. Mi hermano es una persona inteligente y tiene cuatro años menos que yo.":[0,184614,19038],"Mucho gusto / Igualmente":[0,203872,1815],"Muy bien, gracias":[0,205907,1438],"Muy bien, ¿y de tomar/beber?":[0,207565,1911],"Más o menos / Regular":[0,209697,1633],"México":[0,211550,769],"No entiendo.":[0,212539,1012],"No hables. / No te preocupes.":[0,213771,2057],"No hay problema, me gusta lo dulce.":[0,216048,2337],"No pasa nada":[0,218605,1034],"No, no hay nada.":[0,219859,1302],"No, pero en Shenzhen y Zhuhai hay playas muy bellas. Por ejemplo, la playa de Xiaomeisha en Shenzhen y la playa de Yintan en Zhuhai.":[0,221382,8299],"No, pero hay una biblioteca cerca, a tres calles.":[0,229901,3036],"No, sin huevo. No me gusta huevo.":[0,233157,3368],"No. Tengo una clase de inglés a la semana. Mi inglés es más o menos. Así que prefiero clases de inglés todos los días.":[0,236745,10669],"Nos vemos":[0,247634,967],"Ojalá haga buen tiempo.":[0,248821,1598],"Ojalá no llueva.":[0,250639,1165],"Pase, por favor.":[0,252024,1142],"Perdón / Perdona / Perdone":[0,253386,1921],"Perfecto. ¿Puedo pagar con tarjeta?":[0,255527,3305],"Por favor":[0,259052,716],"Por supuesto. Los probadores están al fondo.":[0,259988,3905],"Porque me interesa hablar con personas que no conozco, y me gusta la cultura latinoamericana, me encanta su literatura y gente. Conozco España gracias a la escritora Sanmao. Además me gusta probar comida nueva, la comida latinoamericana no se parece a la comida china o europea. Quiero viajar al mundo latinoamericano descrito por Sanmao y ver las montañas.":[0,264113,24298],"Portugal":[0,288631,718],"Primero camina derecho/recto tres calles. Luego avanza un poco. A la derecha está la biblioteca.":[0,289569,8355],"Primero hago la cama. Luego me cepillo los dientes, me peino y desayuno. Por último, voy a clase.":[0,298144,8034],"Quiero / Puedo / Tengo que + inf":[0,306399,2218],"Quisiera una sopa de papa.":[0,308836,1712],"Rusia":[0,310768,732],"Significa...":[0,311720,1069],"Siéntese.":[0,313009,891],"Son las cinco menos cuarto":[0,314120,1814],"Son las dos y diez":[0,316154,1451],"Son las tres y cuarto / y media":[1,0,2178],"Soy de ... / Vivo en ...":[1,2398,1390],"Soy estudiante.":[1,4008,1317],"Sí, aquí tiene.":[1,5546,1312],"Sí, es muy cómodo, lo compro por internet y muy barato, me encanta que no es muy delgado.":[1,7077,5248],"Sí, hay muchos museos, plazas y restaurantes, puedes comprar ropa de moda en las tiendas de plazas del centro de la ciudad, visitar exposiciones de artes y comer mucha comida rica.":[1,12546,10663],"Sí, me gusta mucho porque es grande, puedes meter muchas cosas, y tiene este dibujo muy divertido.":[1,23428,5866],"Sí, por supuesto.":[1,29514,1246],"Sí. Duermo una siesta unos treinta minutos (media hora).":[1,30980,4208],"Tengo ... años.":[1,35408,1123],"Tengo una pregunta.":[1,36751,1303],"Todos los días me levanto a las siete.":[1,38275,2274],"Un momentito, por favor.":[1,40769,1596],"Un vaso de agua de limón, por favor.":[1,42585,2252],"Unos niños están cruzando la calle.":[1,45057,2335],"Vale / De acuerdo / Claro (que sí)":[1,47612,1571],"Voy a + inf":[1,49404,1353],"Voy a viajar a España.":[1,50977,1589],"Yo soy de Guangzhou, hace mucho calor y llueve mucho. Su clima es húmedo en general.":[1,52786,6192],"a + el = al；de + el = del":[1,59199,2382],"a la derecha":[1,61800,893],"a la derecha / a la izquierda":[1,62913,1677],"a la derecha de":[1,64810,1076],"a la izquierda de":[1,66106,1105],"a la semana":[1,67432,922],"a las tres / a la una":[1,68574,1515],"a menudo":[1,70309,758],"a menudo / frecuentemente / soler + inf":[1,71286,2748],"a pie":[1,74255,561],"a propósito":[1,75036,980],"a veces":[1,76236,798],"a, de, en, con, sin, por, para, entre, hasta, desde, sobre, bajo, contra, durante, según, hacia":[1,77254,6683],"abierto":[1,84157,697],"abra":[1,85074,532],"abramos":[1,85826,811],"abran":[1,86857,581],"abre":[1,87658,497],"abren":[1,88375,550],"abres":[1,89145,646],"abrid":[1,90011,423],"abril":[1,90654,521],"abrimos":[1,91395,810],"abrir":[1,92424,508],"abro":[1,93152,477],"abrís":[1,93849,600],"aburrido":[1,94669,827],"acaba":[1,95717,659],"acabad":[1,96596,543],"acabamos":[1,97359,906],"acaban":[1,98485,685],"acabar":[1,99390,606],"acabas":[1,100216,790],"acabe":[1,101225,638],"acabemos":[1,102084,869],"acaben":[1,103173,715],"acabo":[1,104108,636],"acabáis":[1,104964,834],"acordaos":[1,106019,913],"acordarse":[1,107152,911],"acordarse de":[1,108283,1048],"acordémonos":[1,109551,1127],"acostaos":[1,110898,1029],"acostarse":[1,112146,965],"acostémonos":[1,113331,1179],"acuérdate":[1,114730,854],"acuérdense":[1,115804,946],"acuérdese":[1,116970,910],"acuéstate":[1,118101,958],"acuéstense":[1,119279,1082],"acuéstese":[1,120581,978],"adónde":[1,121779,691],"agosto":[1,122690,723],"ahora, luego, después, antes, siempre, nunca, a veces, ya, todavía, casi":[1,123632,5426],"al + inf":[1,129278,1046],"al final":[1,130544,730],"al lado de":[1,131494,883],"al menos":[1,132596,835],"al menos / como mínimo":[1,133651,1508],"al mismo tiempo":[1,135378,1153],"alrededor de":[1,136751,1124],"alto":[1,138095,554],"ama":[1,138869,486],"amable":[1,139574,682],"amad":[1,140476,455],"amamos":[1,141151,785],"aman":[1,142156,555],"amar":[1,142932,539],"amarillo / amarilla":[1,143691,1498],"amas":[1,145409,617],"ame":[1,146246,482],"amemos":[1,146948,786],"amen":[1,147954,569],"amo":[1,148743,479],"amáis":[1,149442,713],"anteayer":[1,150375,851],"antes de / después de + inf":[1,151446,1949],"aparca":[1,153615,729],"aparcad":[1,154564,629],"aparcamos":[1,155413,1036],"aparcan":[1,156668,797],"aparcar":[2,0,695],"aparcas":[2,915,849],"aparco":[2,1984,709],"aparcáis":[2,2913,912],"aparque":[2,4045,717],"aparquemos":[2,4982,985],"aparquen":[2,6187,779],"apetece":[2,7187,794],"apetecen":[2,8200,849],"apetecer":[2,9269,765],"aprenda":[2,10254,692],"aprendamos":[2,11166,1010],"aprendan":[2,12396,779],"aprende":[2,13395,747],"aprended":[2,14362,648],"aprendemos":[2,15229,1013],"aprenden":[2,16462,740],"aprender":[2,17423,703],"aprender a / enseñar a / ayudar a + inf":[2,18345,2944],"aprendes":[2,21509,827],"aprendo":[2,22556,704],"aprendéis":[2,23480,887],"así que":[2,24587,729],"ayer":[2,25536,483],"ayuda":[2,26239,640],"ayudad":[2,27099,572],"ayudamos":[2,27891,979],"ayudan":[2,29090,721],"ayudar":[2,30032,639],"ayudas":[2,30890,810],"ayude":[2,31920,662],"ayudemos":[2,32802,971],"ayuden":[2,33992,777],"ayudo":[2,34989,618],"ayudáis":[2,35828,855],"azul":[2,36902,542],"baila":[2,37665,640],"bailad":[2,38525,609],"bailamos":[2,39354,903],"bailan":[2,40477,670],"bailar":[2,41367,610],"bailas":[2,42197,762],"baile":[2,43179,614],"bailemos":[2,44013,948],"bailen":[2,45181,657],"bailo":[2,46057,615],"bailáis":[2,46892,774],"baja":[2,47886,599],"bajad":[2,48706,539],"bajamos":[2,49465,903],"bajan":[2,50588,638],"bajar":[2,51446,588],"bajas":[2,52254,724],"baje":[2,53198,616],"bajemos":[2,54035,873],"bajen":[2,55127,652],"bajo":[2,56000,576],"bajáis":[2,56795,766],"barato":[2,57781,672],"beba":[2,58672,586],"bebamos":[2,59479,853],"beban":[2,60552,650],"bebe":[2,61422,601],"bebed":[2,62243,550],"bebemos":[2,63013,873],"beben":[2,64105,658],"beber":[2,64983,620],"bebes":[2,65823,662],"bebo":[2,66704,562],"bebéis":[2,67486,774],"beige":[2,68480,614],"blanco / blanca":[2,69314,1200],"bonito":[2,70735,702],"bueno":[2,71656,600],"busca":[2,72476,679],"buscad":[2,73375,581],"buscamos":[2,74176,968],"buscan":[2,75364,731],"buscar":[2,76315,644],"buscas":[2,77179,786],"busco":[2,78185,689],"buscáis":[2,79094,820],"busque":[2,80134,690],"busquemos":[2,81044,944],"busquen":[2,82208,767],"cada día":[2,83195,734],"cae":[2,84149,480],"caed":[2,84849,445],"caemos":[2,85514,818],"caen":[2,86552,528],"caer":[2,87300,463],"caes":[2,87982,599],"caiga":[2,88801,549],"caigamos":[2,89570,889],"caigan":[2,90679,630],"caigo":[2,91529,567],"caliente":[2,92316,729],"camina":[2,93265,562],"caminad":[2,94046,551],"caminamos":[2,94817,903],"caminan":[3,0,666],"caminar":[3,886,598],"caminar derecho / recto":[3,1704,1643],"caminas":[3,3567,767],"camine":[3,4554,593],"caminemos":[3,5368,895],"caminen":[3,6483,648],"camino":[3,7351,561],"camináis":[3,8131,777],"cansado":[3,9129,714],"canta":[3,10062,578],"cantad":[3,10860,583],"cantamos":[3,11663,906],"cantan":[3,12789,629],"cantar":[3,13638,583],"cantas":[3,14441,716],"cante":[3,15377,553],"cantemos":[3,16150,890],"canten":[3,17260,650],"canto":[3,18130,512],"cantáis":[3,18862,779],"caro":[3,19861,452],"caro / barato":[3,20532,1014],"casaos":[3,21767,756],"casarse":[3,22743,718],"casarse con":[3,23681,939],"casi no":[3,24840,694],"casi nunca":[3,25754,897],"casi siempre":[3,26871,965],"casual":[3,28056,690],"casémonos":[3,28966,955],"caéis":[3,30142,637],"celebra":[3,30998,713],"celebrad":[3,31931,689],"celebramos":[3,32840,990],"celebran":[3,34050,732],"celebrar":[3,35002,737],"celebras":[3,35959,832],"celebre":[3,37011,725],"celebremos":[3,37956,1016],"celebren":[3,39192,761],"celebro":[3,40174,699],"celebráis":[3,41093,888],"cena":[3,42201,584],"cenad":[3,43004,614],"cenamos":[3,43838,891],"cenan":[3,44949,650],"cenar":[3,45820,559],"cenas":[3,46598,724],"cene":[3,47543,581],"cenemos":[3,48344,859],"cenen":[3,49423,682],"ceno":[3,50325,561],"cenáis":[3,51106,752],"cepillaos":[3,52078,984],"cepillarse":[3,53283,953],"cepillarse los dientes":[3,54456,1657],"cepillémonos":[3,56333,1123],"cepíllate":[3,57676,924],"cepíllense":[3,58820,1015],"cepíllese":[3,60055,954],"cerca de":[3,61229,738],"cero":[3,62187,525],"cerrad":[3,62931,612],"cerrado":[3,63764,717],"cerramos":[3,64701,918],"cerrar":[3,65838,600],"cerremos":[3,66659,933],"cerráis":[3,67812,794],"cien(ciento)":[3,68826,560],"cierra":[3,69606,652],"cierran":[3,70478,730],"cierras":[3,71428,773],"cierre":[3,72421,616],"cierren":[3,73257,748],"cierro":[3,74225,627],"cinco":[3,75073,628],"coge":[3,75920,530],"coged":[3,76670,482],"cogemos":[3,77372,803],"cogen":[3,78394,598],"coger":[3,79213,501],"coges":[3,79933,615],"cogéis":[3,80768,654],"coja":[3,81642,524],"cojamos":[3,82387,795],"cojan":[3,83401,583],"cojo":[3,84204,520],"coma":[3,84944,492],"comamos":[3,85656,809],"coman":[3,86686,537],"come":[3,87443,481],"comed":[3,88144,437],"comemos":[3,88801,765],"comen":[3,89786,533],"comencemos":[3,90539,971],"comenzad":[3,91730,633],"comenzamos":[3,92584,978],"comenzar":[3,93782,669],"comenzáis":[3,94671,851],"comer":[4,0,490],"comes":[4,710,646],"comience":[4,1577,727],"comiencen":[4,2523,794],"comienza":[4,3537,731],"comienzan":[4,4488,794],"comienzas":[4,5502,865],"comienzo":[4,6587,697],"como":[4,7504,454],"como máximo":[4,8178,929],"como mínimo / al menos":[4,9327,1593],"compra":[4,11140,584],"comprad":[4,11944,504],"compramos":[4,12668,858],"compran":[4,13746,575],"comprar":[4,14541,615],"compras":[4,15375,736],"compre":[4,16331,565],"compremos":[4,17116,826],"compren":[4,18163,621],"comprenda":[4,19004,760],"comprendamos":[4,19984,1040],"comprendan":[4,21243,813],"comprende":[4,22276,744],"comprended":[4,23240,727],"comprendemos":[4,24187,1051],"comprenden":[4,25458,819],"comprender":[4,26497,766],"comprendes":[4,27484,906],"comprendo":[4,28609,779],"comprendéis":[4,29608,929],"compro":[4,30757,539],"compráis":[4,31516,759],"coméis":[4,32495,647],"conduce":[4,33362,740],"conducen":[4,34322,796],"conduces":[4,35338,868],"conducid":[4,36426,647],"conducimos":[4,37294,983],"conducir":[4,38497,690],"conducís":[4,39407,864],"conduzca":[4,40491,785],"conduzcamos":[4,41496,1048],"conduzcan":[4,42764,824],"conduzco":[4,43809,800],"confiad":[4,44828,577],"confiamos":[4,45626,947],"confiar":[4,46792,648],"confiar en":[4,47660,808],"confiemos":[4,48689,933],"confiáis":[4,49841,799],"confía":[4,50861,636],"confían":[4,51717,652],"confías":[4,52589,784],"confíe":[4,53593,691],"confíen":[4,54504,696],"confío":[4,55420,661],"conoce":[4,56301,637],"conoced":[4,57158,579],"conocemos":[4,57956,937],"conocen":[4,59114,689],"conocer":[4,60023,622],"conoces":[4,60865,791],"conocéis":[4,61877,799],"conozca":[4,62896,725],"conozcamos":[4,63840,1013],"conozcan":[4,65073,793],"conozco":[4,66086,737],"contad":[4,67043,542],"contamos":[4,67805,864],"contar":[4,68889,565],"contar con":[4,69674,828],"contemos":[4,70722,857],"contento":[4,71800,748],"contesta":[4,72768,767],"contestad":[4,73756,684],"contestamos":[4,74660,1071],"contestan":[4,75950,828],"contestar":[4,76998,776],"contestas":[4,77995,893],"conteste":[4,79108,794],"contestemos":[4,80121,1062],"contesten":[4,81403,844],"contesto":[4,82467,775],"contestáis":[4,83462,954],"contáis":[4,84636,754],"corra":[4,85610,526],"corramos":[4,86356,858],"corran":[4,87434,629],"corre":[4,88284,533],"corred":[4,89037,489],"corremos":[4,89746,834],"corren":[4,90800,614],"correr":[4,91634,527],"corres":[4,92381,618],"corro":[4,93219,535],"corréis":[4,93974,714],"corto":[4,94909,547],"costad":[4,95675,542],"costamos":[4,96437,877],"costar":[5,0,604],"costemos":[5,824,875],"costáis":[5,1919,786],"crea":[5,2925,510],"creamos":[5,3655,830],"crean":[5,4705,576],"cree":[5,5501,515],"creed":[5,6235,362],"creemos":[5,6817,831],"creen":[5,7868,596],"creer":[5,8684,487],"crees":[5,9391,659],"creo":[5,10269,489],"creéis":[5,10979,681],"cruce":[5,11879,581],"crucemos":[5,12680,874],"crucen":[5,13774,669],"cruza":[5,14663,576],"cruzad":[5,15459,544],"cruzamos":[5,16223,896],"cruzan":[5,17339,653],"cruzar":[5,18212,581],"cruzas":[5,19013,737],"cruzo":[5,19970,624],"cruzáis":[5,20814,777],"cuarto":[5,21811,584],"cuatro":[5,22615,561],"cuenta":[5,23397,561],"cuentan":[5,24178,615],"cuentas":[5,25013,741],"cuente":[5,25974,573],"cuenten":[5,26766,651],"cuento":[5,27637,552],"cuesta":[5,28410,604],"cuestan":[5,29233,682],"cuestas":[5,30136,725],"cueste":[5,31080,625],"cuesten":[5,31926,685],"cuesto":[5,32831,618],"cuál / cuáles":[5,33669,1077],"cuándo":[5,34966,560],"cuánto / cuánta / cuántos / cuántas":[5,35746,2094],"cásate":[5,38060,687],"cásense":[5,38967,778],"cásese":[5,39965,691],"cómo":[5,40876,458],"cómodo, da":[5,41554,978],"da":[5,42752,435],"dad":[5,43407,414],"dais":[5,44041,613],"damos":[5,44873,752],"dan":[5,45845,546],"dar":[5,46611,443],"dar con":[5,47274,736],"dar la mano":[5,48229,932],"dar la noticia":[5,49382,1215],"dar la vuelta":[5,50817,1011],"dar un apoyo":[5,52048,1043],"dar un aviso":[5,53311,1018],"dar un consejo":[5,54548,1152],"dar un ejemplo":[5,55920,1098],"dar un empuje":[5,57238,1126],"dar un empujón":[5,58585,1102],"dar un enfoque":[5,59906,1090],"dar un giro":[5,61217,912],"dar un golpe":[5,62349,970],"dar un grito":[5,63539,969],"dar un impulso":[5,64728,1148],"dar un informe":[5,66096,1119],"dar un mensaje":[5,67435,1196],"dar un paseo":[5,68851,999],"dar un paseo en bicicleta":[5,70070,1723],"dar un paseo por":[5,72013,1216],"dar un paso":[5,73449,942],"dar un paso adelante":[5,74611,1519],"dar un paso atrás":[5,76350,1400],"dar un paso hacia":[5,77970,1278],"dar un regalo":[5,79467,1084],"dar un rendimiento":[5,80771,1327],"dar un saludo":[5,82318,1015],"dar un suspiro":[5,83553,1128],"dar un toque":[5,84901,975],"dar un toque final":[5,86096,1258],"dar un trato":[5,87573,1000],"dar un vistazo":[5,88793,1075],"dar una clave":[5,90088,1030],"dar una explicación":[5,91338,1419],"dar una mirada":[5,92977,1059],"dar una oportunidad":[5,94256,1323],"dar una respuesta":[5,95799,1320],"dar una vuelta":[5,97339,1100],"das":[5,98659,541],"de acuerdo":[5,99420,812],"de dónde":[5,100452,814],"de la mañana / de la tarde / de la noche":[5,101486,2191],"de nada":[5,103897,716],"de primero / de segundo / de postre":[5,104832,2134],"de repente":[5,107187,950],"de vez en cuando":[5,108357,1116],"deba":[5,109692,601],"debajo de":[6,0,860],"debamos":[6,1080,847],"deban":[6,2147,634],"debe":[6,3001,594],"debed":[6,3814,541],"debemos":[6,4575,838],"deben":[6,5633,642],"deber":[6,6495,560],"debes":[6,7275,702],"debo":[6,8197,561],"debéis":[6,8978,726],"decid":[6,9924,611],"decimos":[6,10755,879],"decir":[6,11854,606],"decís":[6,12680,717],"deja":[6,13616,601],"dejad":[6,14438,532],"dejamos":[6,15190,893],"dejan":[6,16303,681],"dejar":[6,17204,577],"dejar de + inf":[6,18001,1452],"dejas":[6,19673,708],"deje":[6,20601,603],"dejemos":[6,21424,896],"dejen":[6,22540,674],"dejo":[6,23434,569],"dejáis":[6,24223,747],"delante de":[6,25190,957],"delgado, da / ligero, ra":[6,26367,2353],"demos":[6,28941,728],"den":[6,29889,499],"dentro de":[6,30608,832],"dependa":[6,31660,776],"dependamos":[6,32656,1073],"dependan":[6,33949,795],"depende":[6,34964,773],"depended":[6,35957,742],"dependemos":[6,36919,1058],"dependen":[6,38197,827],"depender":[6,39244,784],"depender de":[6,40249,989],"dependes":[6,41457,879],"dependo":[6,42556,756],"dependéis":[6,43532,915],"deportivo":[6,44667,834],"desayuna":[6,45721,854],"desayunad":[6,46795,821],"desayunamos":[6,47836,1162],"desayunan":[6,49218,921],"desayunar":[6,50360,851],"desayunas":[6,51431,1029],"desayune":[6,52680,855],"desayunemos":[6,53755,1141],"desayunen":[6,55116,945],"desayuno":[6,56280,842],"desayunáis":[6,57343,1024],"descansa":[6,58586,888],"descansad":[6,59695,860],"descansamos":[6,60774,1186],"descansan":[6,62180,910],"descansar":[6,63310,874],"descansas":[6,64404,998],"descanse":[6,65622,887],"descansemos":[6,66729,1192],"descansen":[6,68141,924],"descanso":[6,69285,888],"descansáis":[6,70393,1071],"despertaos":[6,71684,1102],"despertarse":[6,73006,1060],"despertémonos":[6,74286,1266],"despiértate":[6,75773,1030],"despiértense":[6,77022,1152],"despiértese":[6,78395,1045],"detrás de":[6,79659,843],"di":[6,80722,461],"dice":[6,81403,581],"dicen":[6,82204,681],"dices":[6,83105,699],"diciembre":[6,84025,812],"diez":[6,85056,522],"difícil":[6,85798,742],"diga":[6,86760,572],"digamos":[6,87552,826],"digan":[6,88599,659],"digo":[6,89478,562],"divertido":[6,90260,822],"doler":[6,91303,555],"domingo":[6,92077,755],"dormid":[6,93052,599],"dormimos":[6,93871,907],"dormir":[6,94998,650],"dormir una siesta":[6,95868,1383],"dormís":[6,97471,731],"dos":[6,98422,514],"doy":[6,99156,510],"duchaos":[6,99886,919],"ducharse":[6,101025,843],"duchémonos":[6,102088,1041],"duele":[6,103349,640],"duelen":[6,104208,687],"duerma":[7,0,685],"duerman":[7,905,744],"duerme":[7,1868,663],"duermen":[7,2751,742],"duermes":[7,3713,812],"duermo":[7,4745,670],"dulce":[7,5635,612],"durmamos":[7,6467,926],"dé":[7,7613,410],"décimo":[7,8242,709],"dónde":[7,9171,654],"dúchate":[7,10046,840],"dúchense":[7,11105,899],"dúchese":[7,12224,844],"echa":[7,13289,514],"echad":[7,14023,500],"echamos":[7,14742,848],"echan":[7,15810,627],"echar":[7,16657,507],"echar una mano":[7,17384,1054],"echas":[7,18658,626],"eche":[7,19504,528],"echemos":[7,20252,838],"echen":[7,21310,644],"echo":[7,22174,518],"echáis":[7,22912,708],"el abrigo":[7,23840,723],"el aceite":[7,24782,803],"el aeropuerto":[7,25805,1034],"el agua":[7,27059,678],"el almuerzo / la comida":[7,27957,1493],"el arroz":[7,29670,729],"el azúcar":[7,30619,764],"el año próximo":[7,31603,1113],"el banco":[7,32936,736],"el baño":[7,33892,649],"el bolso":[7,34761,718],"el café":[7,35699,692],"el cine":[7,36611,724],"el cinturón":[7,37555,919],"el desayuno":[7,38695,889],"el día / la semana / el mes / el año / la hora / el minuto":[7,39804,3800],"el fin de semana":[7,43824,1201],"el hospital":[7,45245,824],"el hotel":[7,46289,663],"el huevo":[7,47172,647],"el invierno":[7,48039,899],"el jamón":[7,49158,769],"el jersey / el suéter":[7,50147,1518],"el mes pasado":[7,51884,1006],"el minuto":[7,53111,760],"el museo":[7,54091,782],"el otoño":[7,55092,762],"el pan":[7,56074,588],"el pantalón":[7,56882,869],"el parque":[7,57971,720],"el pescado":[7,58911,873],"el pijama":[7,60005,769],"el piso / el apartamento":[7,60994,1704],"el plátano":[7,62917,799],"el pollo":[7,63937,702],"el queso":[7,64859,733],"el restaurante":[7,65812,1175],"el salón":[7,67207,741],"el sofá":[7,68168,678],"el sombrero":[7,69066,886],"el supermercado":[7,70172,1155],"el traje":[7,71546,797],"el té":[7,72563,560],"el uniforme":[7,73344,911],"el verano":[7,74474,759],"el vestido":[7,75453,807],"el vino":[7,76481,626],"el zumo":[7,77327,677],"elegante":[7,78224,793],"empecemos":[7,79237,962],"empezad":[7,80418,647],"empezamos":[7,81285,988],"empezar":[7,82493,664],"empezar a + inf":[7,83377,1535],"empezáis":[7,85132,870],"empiece":[7,86222,683],"empiecen":[7,87124,794],"empieza":[7,88139,693],"empiezan":[7,89052,773],"empiezas":[7,90045,879],"empiezo":[7,91145,690],"en cambio":[7,92055,783],"en el centro":[7,93058,925],"en mi opinión":[7,94203,1015],"en punto":[7,95438,805],"en seguida":[7,96462,851],"enamoraos":[7,97534,985],"enamorarse":[7,98739,959],"enamorarse de":[7,99918,1072],"enamorémonos":[7,101210,1158],"enamórate":[7,102588,904],"enamórense":[7,103711,1025],"enamórese":[7,104956,927],"encanta":[7,106103,798],"encantan":[8,0,881],"encantar":[8,1101,821],"encima de":[8,2142,837],"encontrad":[8,3199,784],"encontramos":[8,4203,1094],"encontrar":[8,5517,849],"encontremos":[8,6586,1067],"encontráis":[8,7873,1012],"encuentra":[8,9105,816],"encuentran":[8,10142,906],"encuentras":[8,11268,970],"encuentre":[8,12458,805],"encuentren":[8,13484,876],"encuentro":[8,14580,823],"enero":[8,15623,585],"enfrente de":[8,16428,986],"enseña":[8,17634,749],"enseñad":[8,18603,759],"enseñamos":[8,19582,1036],"enseñan":[8,20838,838],"enseñar":[8,21896,755],"enseñas":[8,22871,877],"enseñe":[8,23968,777],"enseñemos":[8,24966,1052],"enseñen":[8,26237,829],"enseño":[8,27287,758],"enseñáis":[8,28264,924],"entendamos":[8,29408,1043],"entended":[8,30671,731],"entendemos":[8,31622,1063],"entender":[8,32905,769],"entendéis":[8,33894,940],"entienda":[8,35054,812],"entiendan":[8,36087,854],"entiende":[8,37161,810],"entienden":[8,38191,877],"entiendes":[8,39288,938],"entiendo":[8,40446,836],"entra":[8,41502,587],"entrad":[8,42309,563],"entramos":[8,43092,882],"entran":[8,44194,595],"entrar":[8,45009,607],"entrar en":[8,45836,830],"entras":[8,46886,676],"entre":[8,47782,595],"entremos":[8,48597,888],"entren":[8,49705,623],"entro":[8,50547,560],"entráis":[8,51327,796],"eres":[8,52343,532],"es":[8,53096,404],"es decir":[8,53719,692],"escriba":[8,54631,742],"escribamos":[8,55593,1012],"escriban":[8,56826,768],"escribe":[8,57813,719],"escriben":[8,58752,783],"escribes":[8,59755,900],"escribid":[8,60874,677],"escribimos":[8,61772,1033],"escribir":[8,63025,752],"escribo":[8,63997,736],"escribís":[8,64953,826],"escucha":[8,65999,740],"escuchad":[8,66959,721],"escuchamos":[8,67900,1068],"escuchan":[8,69188,814],"escuchar":[8,70222,769],"escuchas":[8,71210,888],"escuche":[8,72319,768],"escuchemos":[8,73306,1073],"escuchen":[8,74600,814],"escucho":[8,75633,767],"escucháis":[8,76620,949],"espera":[8,77789,682],"esperad":[8,78691,620],"esperamos":[8,79531,977],"esperan":[8,80727,722],"esperar":[8,81669,684],"esperas":[8,82573,801],"espere":[8,83594,660],"esperemos":[8,84475,983],"esperen":[8,85678,731],"espero":[8,86629,667],"esperáis":[8,87516,866],"esta mañana / esta tarde / esta noche":[8,88602,2738],"estad":[8,91560,527],"estamos":[8,92307,877],"estar":[8,93404,514],"estar de acuerdo":[8,94138,1146],"estemos":[8,95504,800],"estoy":[8,96524,635],"estoy buscando...":[8,97379,1294],"estudia":[8,98893,763],"estudiad":[8,99877,761],"estudiamos":[8,100858,1070],"estudian":[8,102148,862],"estudiar":[8,103230,782],"estudias":[8,104231,918],"estudie":[9,0,772],"estudiemos":[9,992,1034],"estudien":[9,2247,850],"estudio":[9,3317,783],"estudiáis":[9,4320,971],"está":[9,5511,564],"está a pocos pasos":[9,6295,1593],"estáis":[9,8108,741],"están":[9,9069,597],"estás":[9,9886,672],"esté":[9,10778,538],"estén":[9,11536,597],"favorece":[9,12352,807],"favoreced":[9,13379,772],"favorecemos":[9,14371,1089],"favorecen":[9,15680,881],"favorecer":[9,16781,761],"favoreces":[9,17761,960],"favorecéis":[9,18941,967],"favorezca":[9,20128,887],"favorezcamos":[9,21235,1173],"favorezcan":[9,22628,913],"favorezco":[9,23762,890],"febrero":[9,24872,716],"feliz":[9,25808,623],"feo":[9,26651,504],"frío":[9,27375,593],"fuera de":[9,28189,755],"fácil":[9,29163,625],"grande":[9,30008,689],"grande, pequeño, nuevo, viejo, bueno, malo, bonito, feo, alto, bajo, largo, corto, guapo, simpático, amable, divertido, aburrido, contento, feliz, triste, cansado, ocupado, abierto, cerrado, limpio, sucio, fácil, difícil, caro, barato, rápido, lento, caliente, frío, dulce, salado, rico / delicioso, importante, mismo, otro, todo":[9,30917,25102],"gris":[9,56239,567],"grueso, sa":[9,57025,1025],"guapo":[9,58270,629],"gusta":[9,59119,680],"gustan":[9,60019,723],"gustar":[9,60962,633],"ha":[9,61815,353],"haber":[9,62388,473],"habla":[9,63080,525],"habla, come, escribe, lee, mira, escucha, ven, ve, haz, pon, sal, sé, ten, di, oye":[9,63825,7032],"hablad":[9,71077,495],"hablamos":[9,71792,839],"hablan":[9,72851,550],"hablar":[9,73621,565],"hablas":[9,74405,683],"hable":[9,75308,502],"hablemos":[9,76031,848],"hablen":[9,77099,574],"hablo":[9,77893,537],"habláis":[9,78650,739],"habéis":[9,79609,663],"hace":[9,80491,519],"hace calor":[9,81230,819],"hace falta":[9,82269,871],"hace sol / hace frío / hace calor / hace viento / llueve / nieva / está nublado / hay niebla；el sol, la lluvia, la nieve, el viento, la nube, el calor, el frío, la temperatura, el tiempo":[9,83360,12191],"haced":[9,95771,502],"hacemos":[9,96493,816],"hacen":[9,97529,617],"hacer":[9,98366,462],"hacer caso":[9,99048,943],"hacer ejercicio":[9,100211,1171],"hacer frente a":[9,101602,1065],"hacer la cama":[9,102887,1030],"hacer la cola":[9,104137,1041],"hacer las maletas":[9,105398,1336],"hacer ruido":[9,106954,920],"hacer un ajuste":[9,108094,1170],"hacer un anuncio":[9,109484,1181],"hacer un análisis":[9,110884,1394],"hacer un cambio":[9,112498,1013],"hacer un comentario":[9,113731,1311],"hacer un cálculo":[9,115262,1169],"hacer un diagnóstico":[9,116651,1453],"hacer un esfuerzo":[9,118324,1255],"hacer un examen":[9,119799,1160],"hacer un experimento":[9,121180,1428],"hacer un plan":[9,122827,932],"hacer un progreso":[9,123980,1184],"hacer un reconocimiento":[9,125383,1520],"hacer un recorrido":[9,127123,1301],"hacer un resumen":[9,128644,1215],"hacer un saludo":[9,130079,1097],"hacer un seguimiento":[9,131396,1301],"hacer un trato":[9,132917,1057],"hacer un viaje":[9,134194,1081],"hacer una actividad":[9,135495,1199],"hacer una advertencia":[9,136914,1583],"hacer una broma":[9,138717,1091],"hacer una búsqueda":[9,140028,1271],"hacer una comparación":[9,141519,1426],"hacer una conexión":[9,143165,1347],"hacer una crítica":[9,144732,1204],"hacer una declaración":[9,146156,1455],"hacer una descripción":[9,147831,1463],"hacer una elección":[9,149514,1332],"hacer una evaluación":[9,151066,1443],"hacer una fiesta":[9,152729,1194],"hacer una invitación":[9,154143,1364],"hacer una lista":[9,155728,1157],"hacer una llamada":[10,0,1171],"hacer una observación":[10,1391,1480],"hacer una opción":[10,3091,1176],"hacer una pregunta":[10,4487,1231],"hacer una presentación":[10,5938,1509],"hacer una propuesta":[10,7667,1312],"hacer una prueba":[10,9199,1150],"hacer una reserva":[10,10569,1275],"hacer una revisión":[10,12064,1316],"haces":[10,13600,595],"hacéis":[10,14415,651],"haga":[10,15286,509],"hagamos":[10,16015,786],"hagan":[10,17020,571],"hago":[10,17811,475],"han":[10,18506,410],"has":[10,19136,450],"haz":[10,19806,338],"he":[10,20364,311],"hemos":[10,20895,638],"hoy":[10,21753,421],"id":[10,22395,482],"importa":[10,23096,756],"importan":[10,24072,819],"importante":[10,25111,945],"importar":[10,26276,786],"interesa":[10,27282,817],"interesan":[10,28319,883],"interesar":[10,29422,858],"interessarse por":[10,30500,1263],"invita":[10,31983,697],"invitad":[10,32900,578],"invitamos":[10,33698,955],"invitan":[10,34873,727],"invitar":[10,35819,679],"invitas":[10,36718,843],"invite":[10,37781,714],"invitemos":[10,38714,963],"inviten":[10,39897,757],"invito":[10,40874,686],"invitáis":[10,41781,847],"ir":[10,42848,340],"ir a clase":[10,43408,850],"ir de compras":[10,44477,1072],"juega":[10,45769,578],"juegan":[10,46567,641],"juegas":[10,47428,736],"juego":[10,48384,527],"juegue":[10,49131,592],"jueguen":[10,49943,676],"jueves":[10,50839,675],"jugad":[10,51734,520],"jugamos":[10,52475,858],"jugar":[10,53553,556],"juguemos":[10,54329,865],"jugáis":[10,55414,723],"julio":[10,56357,652],"junio":[10,57229,647],"la biblioteca":[10,58096,1048],"la blusa":[10,59364,792],"la bufanda":[10,60376,876],"la cabeza, el pelo, la cara, el ojo, la nariz, la boca, la oreja, el diente, el cuello, el brazo, la mano, el dedo, la pierna, el pie, el estómago, la espalda, el corazón":[10,61472,11531],"la calle":[10,73223,741],"la cama":[10,74184,725],"la camisa":[10,75129,876],"la camiseta":[10,76225,993],"la carne":[10,77437,765],"la casa":[10,78422,776],"la casa, el piso / el apartamento, la habitación, el dormitorio, la cocina, el baño, el salón, el comedor, la puerta, la ventana, la pared, el suelo, la mesa, la silla, la cama, el sofá, el armario, la nevera / el frigorífico, el horno, la ducha, el espejo, la llave, el jardín, la escalera":[10,79418,19741],"la cena":[10,99380,728],"la cerveza":[10,100328,901],"la chaqueta":[10,101449,870],"la ciudad, el pueblo, el barrio, la calle, la plaza, el parque, la tienda, el supermercado, el mercado, el banco, la farmacia, el hospital, el centro de salud, la escuela, el colegio, el instituto, la universidad, la biblioteca, la estación, el aeropuerto, el hotel, el restaurante, el bar, la cafetería, el cine, el teatro, el museo, la iglesia, el centro comercial, la oficina":[10,102539,24992],"la clase, el aula, el libro, el cuaderno, el lápiz, el bolígrafo, la goma, la regla, la mochila, el examen, la nota, la pregunta, la respuesta, la tarea, la asignatura / la materia, el idioma / la lengua, la palabra, la frase, el deber":[10,127750,15894],"la cocina":[10,143864,822],"la ensalada":[10,144906,905],"la escuela":[10,146031,842],"la estación":[10,147093,930],"la falda":[10,148243,761],"la familia, el padre, la madre, los padres, el hijo, la hija, el hermano, la hermana, los hermanos, el abuelo, la abuela, el tío, la tía, el primo, la prima, el marido / el esposo, la mujer / la esposa, el novio, la novia, el amigo, la amiga, el chico, la chica, la gente, el vecino, el niño, la niña, el bebé":[10,149225,21850],"la farmacia":[10,171295,978],"la fruta":[10,172493,778],"la gorra (gorre)":[10,173491,714],"la habitación":[10,174425,997],"la hora":[10,175642,680],"la leche":[10,176541,735],"la manzana":[10,177496,905],"la mesa":[10,178621,736],"la mochila":[10,179577,821],"la naranja":[10,180618,938],"la pasta":[10,181776,784],"la patata":[10,182780,844],"la plaza":[10,183845,773],"la primavera":[10,184838,976],"la puerta":[10,186034,828],"la ropa interior":[10,187082,1233],"la sal":[10,188535,677],"la semana que viene":[10,189432,1348],"la silla":[10,191000,772],"la sopa":[10,191992,752],"la sudadera":[11,0,964],"la tienda":[11,1184,803],"la universidad":[11,2206,1001],"la ventana":[11,3427,862],"la verdura":[11,4510,826],"largo":[11,5555,616],"las botas":[11,6391,944],"las gafas":[11,7555,948],"las sandalias":[11,8723,1158],"las zapatillas":[11,10101,1179],"lavaos":[11,11499,797],"lavarse":[11,12516,748],"lavémonos":[11,13485,947],"le recomiendo":[11,14652,1029],"lea":[11,15901,553],"leamos":[11,16675,833],"lean":[11,17728,621],"lee":[11,18569,548],"leed":[11,19337,531],"leemos":[11,20089,859],"leen":[11,21167,637],"leer":[11,22024,559],"lees":[11,22803,693],"lejos de":[11,23716,787],"lento":[11,24723,622],"leo":[11,25565,514],"levantaos":[11,26299,962],"levantarse":[11,27481,983],"levantémonos":[11,28684,1167],"levántate":[11,30071,878],"levántense":[11,31168,1022],"levántese":[11,32410,910],"leéis":[11,33540,722],"limpio":[11,34482,702],"llama":[11,35404,585],"llamad":[11,36209,542],"llamamos":[11,36971,853],"llaman":[11,38044,606],"llamaos":[11,38870,822],"llamar":[11,39912,580],"llamarse":[11,40712,805],"llamas":[11,41737,703],"llame":[11,42660,556],"llamemos":[11,43436,841],"llamen":[11,44497,647],"llamo":[11,45364,566],"llamáis":[11,46150,762],"llamémonos":[11,47131,945],"llega":[11,48296,577],"llegad":[11,49093,524],"llegamos":[11,49837,873],"llegan":[11,50931,654],"llegar":[11,51805,575],"llegar a":[11,52600,755],"llegas":[11,53575,685],"llego":[11,54480,565],"llegue":[11,55264,585],"lleguemos":[11,56070,877],"lleguen":[11,57167,685],"llegáis":[11,58072,742],"lleva":[11,59034,574],"llevad":[11,59828,506],"llevamos":[11,60554,850],"llevan":[11,61624,645],"llevar":[11,62490,553],"llevar a alguien a":[11,63263,1239],"llevar a cabo":[11,64721,953],"llevarse bien":[11,65894,1045],"llevas":[11,67159,681],"lleve":[11,68060,582],"llevemos":[11,68862,850],"lleven":[11,69932,669],"llevo":[11,70822,539],"llevo la talla M":[11,71581,1292],"lleváis":[11,73093,743],"llueve mucho":[11,74056,989],"llámate":[11,75265,707],"llámense":[11,76192,782],"llámese":[11,77194,743],"los calcetines":[11,78157,1232],"los fines de semana":[11,79609,1406],"los guantes":[11,81235,1005],"los pantalones cortos":[11,82460,1722],"los pantalones vaqueros / los jeans":[11,84403,2514],"los zapatos":[11,87137,1059],"lunes":[11,88416,741],"lávate":[11,89376,686],"lávense":[11,90282,776],"lávese":[11,91278,737],"malo":[11,92235,572],"marrón":[11,93026,646],"martes":[11,93892,786],"marzo":[11,94898,606],"mayo":[11,95724,590],"mañana":[11,96533,756],"me acuerdo":[11,97509,839],"me acuesto":[11,98569,911],"me caso":[11,99700,789],"me cepillo":[11,100708,897],"me despierto":[11,101825,1003],"me ducho":[12,0,780],"me enamoro":[12,1000,945],"me encanta":[12,2166,937],"me gusta":[12,3323,830],"me lavo":[12,4373,707],"me levanto":[12,5300,868],"me llamo":[12,6387,717],"me lo llevo / me la llevo":[12,7324,1432],"me olvido":[12,8976,787],"me parece que":[12,9984,979],"me peino":[12,11183,812],"me preocupo":[12,12215,975],"me pruebo":[12,13410,804],"me queda ajustado/a":[12,14434,1653],"me queda bien":[12,16308,971],"me queda grande":[12,17498,1100],"me queda holgado/a":[12,18818,1443],"me queda pequeño/a":[12,20482,1487],"me visto":[12,22188,809],"medio kilo de pan":[12,23218,1331],"meta":[12,24769,600],"metamos":[12,25589,913],"metan":[12,26722,667],"mete":[12,27608,597],"meted":[12,28425,563],"metemos":[12,29208,923],"meten":[12,30351,653],"meter":[12,31223,585],"metes":[12,32029,728],"meto":[12,32976,576],"metéis":[12,33772,770],"mil":[12,34762,521],"mira":[12,35502,534],"mirad":[12,36257,484],"miramos":[12,36960,846],"miran":[12,38026,625],"mirar":[12,38872,575],"miras":[12,39667,658],"mire":[12,40544,569],"miremos":[12,41333,837],"miren":[12,42391,620],"miro":[12,43230,557],"miráis":[12,44007,726],"miércoles":[12,44953,897],"moderno":[12,46070,743],"morado":[12,47033,676],"mucho gusto":[12,47929,1005],"muy, mucho, poco, bastante, demasiado, bien, mal, más, menos, también, tampoco, sí, no, ya, todavía, casi, siempre, nunca, a veces, aquí, allí, cerca, lejos, ahora, luego, después, antes, hoy, ayer, mañana, primero, después, por fin":[12,49154,18538],"más o menos":[12,67912,1054],"nada":[12,69187,589],"nadad":[12,69996,562],"nadamos":[12,70778,914],"nadan":[12,71912,622],"nadar":[12,72754,594],"nadas":[12,73569,695],"nade":[12,74484,579],"nademos":[12,75283,889],"naden":[12,76392,667],"nado":[12,77279,569],"nadáis":[12,78069,778],"naranja":[12,79066,807],"necesita":[12,80093,879],"necesitad":[12,81192,798],"necesitamos":[12,82209,1146],"necesitan":[12,83576,929],"necesitar":[12,84725,843],"necesitas":[12,85787,1038],"necesite":[12,87045,889],"necesitemos":[12,88154,1146],"necesiten":[12,89520,950],"necesito":[12,90690,904],"necesitáis":[12,91814,998],"negro / negra":[12,93032,1257],"no abra":[12,94509,738],"no abramos":[12,95466,1019],"no abran":[12,96705,809],"no abras":[12,97734,824],"no abráis":[12,98778,915],"no acabe":[12,99913,844],"no acabemos":[12,100977,1092],"no acaben":[12,102289,910],"no acabes":[12,103419,955],"no acabéis":[12,104594,978],"no ame":[12,105792,713],"no amemos":[12,106725,999],"no amen":[12,107944,766],"no ames":[12,108930,839],"no améis":[12,109989,838],"no aparque":[12,111047,905],"no aparquemos":[12,112172,1208],"no aparquen":[12,113600,973],"no aparques":[12,114793,1045],"no aparquéis":[12,116057,1040],"no aprenda":[12,117317,930],"no aprendamos":[12,118467,1258],"no aprendan":[12,119945,1011],"no aprendas":[12,121176,1105],"no aprendáis":[12,122501,1129],"no ayude":[12,123849,804],"no ayudemos":[12,124873,1161],"no ayuden":[13,0,919],"no ayudes":[13,1139,947],"no ayudéis":[13,2306,1008],"no baile":[13,3534,803],"no bailemos":[13,4558,1113],"no bailen":[13,5891,864],"no bailes":[13,6975,919],"no bailéis":[13,8114,978],"no baje":[13,9313,801],"no bajemos":[13,10334,1057],"no bajen":[13,11611,826],"no bajes":[13,12657,890],"no bajéis":[13,13767,928],"no beba":[13,14915,744],"no bebamos":[13,15879,1052],"no beban":[13,17151,799],"no bebas":[13,18170,856],"no bebáis":[13,19246,898],"no busque":[13,20364,885],"no busquemos":[13,21470,1128],"no busquen":[13,22818,941],"no busques":[13,23978,967],"no busquéis":[13,25165,986],"no caiga":[13,26371,853],"no caigamos":[13,27444,1172],"no caigan":[13,28835,873],"no caigas":[13,29928,995],"no caigáis":[13,31143,1004],"no camine":[13,32367,843],"no caminemos":[13,33429,1150],"no caminen":[13,34799,880],"no camines":[13,35899,987],"no caminéis":[13,37106,1029],"no cante":[13,38355,835],"no cantemos":[13,39410,1127],"no canten":[13,40757,882],"no cantes":[13,41859,946],"no cantéis":[13,43024,972],"no celebre":[13,44216,928],"no celebremos":[13,45364,1194],"no celebren":[13,46778,958],"no celebres":[13,47956,1043],"no celebréis":[13,49219,1029],"no cene":[13,50468,796],"no cenemos":[13,51484,1060],"no cenen":[13,52765,846],"no cenes":[13,53831,962],"no cenéis":[13,55013,911],"no cerremos":[13,56143,1105],"no cerréis":[13,57469,978],"no cierre":[13,58667,870],"no cierren":[13,59757,943],"no cierres":[13,60920,958],"no coja":[13,62098,801],"no cojamos":[13,63120,1059],"no cojan":[13,64398,846],"no cojas":[13,65465,902],"no cojáis":[13,66586,914],"no coma":[13,67720,782],"no comamos":[13,68722,1048],"no coman":[13,69990,810],"no comas":[13,71020,915],"no comencemos":[13,72155,1255],"no comencéis":[13,73630,1105],"no comience":[13,74955,1035],"no comiencen":[13,76209,1054],"no comiences":[13,77483,1152],"no compre":[13,78855,847],"no compremos":[13,79922,1121],"no compren":[13,81262,857],"no comprenda":[13,82339,1036],"no comprendamos":[13,83595,1281],"no comprendan":[13,85096,1085],"no comprendas":[13,86401,1163],"no comprendáis":[13,87784,1187],"no compres":[13,89191,990],"no compréis":[13,90402,991],"no comáis":[13,91613,917],"no conduzca":[13,92750,1042],"no conduzcamos":[13,94012,1308],"no conduzcan":[13,95540,1097],"no conduzcas":[13,96857,1159],"no conduzcáis":[13,98236,1191],"no confiemos":[13,99646,1177],"no confiéis":[13,101043,1048],"no confíe":[13,102311,924],"no confíen":[13,103455,952],"no confíes":[13,104627,1054],"no conozca":[13,105902,936],"no conozcamos":[13,107057,1268],"no conozcan":[13,108546,1011],"no conozcas":[13,109777,1081],"no conozcáis":[13,111078,1132],"no contemos":[13,112430,1153],"no conteste":[13,113803,1055],"no contestemos":[13,115078,1328],"no contesten":[13,116626,1102],"no contestes":[13,117948,1184],"no contestéis":[13,119352,1182],"no contéis":[13,120754,982],"no corra":[14,0,798],"no corramos":[14,1018,1085],"no corran":[14,2323,883],"no corras":[14,3426,964],"no corráis":[14,4610,953],"no costemos":[14,5783,1121],"no costéis":[14,7123,957],"no crea":[14,8301,761],"no creamos":[14,9282,1029],"no crean":[14,10531,847],"no creas":[14,11599,920],"no creáis":[14,12739,934],"no cruce":[14,13893,864],"no crucemos":[14,14977,1129],"no crucen":[14,16326,922],"no cruces":[14,17468,1001],"no crucéis":[14,18689,975],"no cuente":[14,19884,849],"no cuenten":[14,20954,879],"no cuentes":[14,22053,991],"no cueste":[14,23264,850],"no cuesten":[14,24334,897],"no cuestes":[14,25451,983],"no deba":[14,26654,770],"no debamos":[14,27644,1072],"no deban":[14,28937,823],"no debas":[14,29979,884],"no debáis":[14,31083,938],"no deis":[14,32241,800],"no deje":[14,33261,775],"no dejemos":[14,34256,1083],"no dejen":[14,35559,815],"no dejes":[14,36595,885],"no dejéis":[14,37700,911],"no demos":[14,38831,925],"no den":[14,39976,727],"no dependa":[14,40923,973],"no dependamos":[14,42116,1266],"no dependan":[14,43602,1029],"no dependas":[14,44851,1109],"no dependáis":[14,46180,1161],"no des":[14,47561,736],"no desayune":[14,48517,1067],"no desayunemos":[14,49804,1344],"no desayunen":[14,51369,1097],"no desayunes":[14,52686,1250],"no desayunéis":[14,54156,1231],"no descanse":[14,55606,1116],"no descansemos":[14,56942,1380],"no descansen":[14,58542,1180],"no descanses":[14,59943,1221],"no descanséis":[14,61384,1246],"no diga":[14,62850,781],"no digamos":[14,63851,1050],"no digan":[14,65121,821],"no digas":[14,66162,910],"no digáis":[14,67292,941],"no duerma":[14,68453,863],"no duerman":[14,69536,901],"no duermas":[14,70657,1018],"no durmamos":[14,71894,1132],"no durmáis":[14,73246,988],"no dé":[14,74454,603],"no eche":[14,75277,768],"no echemos":[14,76265,1020],"no echen":[14,77505,797],"no eches":[14,78522,818],"no echéis":[14,79560,890],"no empecemos":[14,80669,1182],"no empecéis":[14,82071,1031],"no empiece":[14,83322,886],"no empiecen":[14,84429,965],"no empieces":[14,85614,1072],"no encontremos":[14,86906,1279],"no encontréis":[14,88405,1157],"no encuentre":[14,89782,979],"no encuentren":[14,90981,1058],"no encuentres":[14,92259,1151],"no enseñe":[14,93630,928],"no enseñemos":[14,94778,1197],"no enseñen":[14,96195,988],"no enseñes":[14,97403,1069],"no enseñéis":[14,98692,1071],"no entendamos":[14,99983,1242],"no entendáis":[14,101445,1142],"no entienda":[14,102807,1032],"no entiendan":[14,104059,1085],"no entiendas":[14,105364,1143],"no entre":[14,106726,769],"no entremos":[14,107715,1064],"no entren":[14,108999,830],"no entres":[14,110049,879],"no entréis":[14,111148,939],"no escriba":[14,112306,886],"no escribamos":[14,113412,1183],"no escriban":[14,114815,943],"no escribas":[14,115978,1054],"no escribáis":[14,117252,1018],"no escuche":[14,118490,931],"no escuchemos":[14,119641,1229],"no escuchen":[15,0,991],"no escuches":[15,1211,1079],"no escuchéis":[15,2510,1093],"no espere":[15,3822,867],"no esperemos":[15,4909,1169],"no esperen":[15,6299,934],"no esperes":[15,7453,977],"no esperéis":[15,8650,1070],"no estemos":[15,9940,996],"no estudie":[15,11156,926],"no estudiemos":[15,12302,1190],"no estudien":[15,13712,959],"no estudies":[15,14892,1063],"no estudiéis":[15,16174,1085],"no esté":[15,17479,746],"no estéis":[15,18446,875],"no estén":[15,19540,800],"no estés":[15,20560,835],"no favorezca":[15,21616,1084],"no favorezcamos":[15,22919,1353],"no favorezcan":[15,24492,1136],"no favorezcas":[15,25848,1183],"no favorezcáis":[15,27251,1206],"no hable":[15,28677,712],"no hablemos":[15,29609,1031],"no hablen":[15,30860,799],"no hables":[15,31879,862],"no habléis":[15,32961,878],"no haga":[15,34059,710],"no hagamos":[15,34989,1016],"no hagan":[15,36225,757],"no hagas":[15,37202,797],"no hagáis":[15,38220,886],"no hay problema":[15,39325,1073],"no invite":[15,40618,836],"no invitemos":[15,41674,1127],"no inviten":[15,43021,874],"no invites":[15,44115,967],"no invitéis":[15,45302,976],"no juegue":[15,46497,808],"no jueguen":[15,47526,864],"no juegues":[15,48609,925],"no juguemos":[15,49755,1079],"no juguéis":[15,51053,906],"no lea":[15,52180,740],"no leamos":[15,53140,1046],"no lean":[15,54406,785],"no leas":[15,55412,846],"no leáis":[15,56478,902],"no llame":[15,57599,766],"no llamemos":[15,58585,1028],"no llamen":[15,59834,854],"no llames":[15,60908,925],"no llaméis":[15,62053,936],"no llegue":[15,63209,839],"no lleguemos":[15,64268,1087],"no lleguen":[15,65574,900],"no llegues":[15,66694,929],"no lleguéis":[15,67844,970],"no lleve":[15,69034,777],"no llevemos":[15,70032,1056],"no lleven":[15,71308,859],"no lleves":[15,72388,894],"no llevéis":[15,73501,914],"no meta":[15,74636,742],"no metamos":[15,75598,1018],"no metan":[15,76835,805],"no metas":[15,77861,855],"no metáis":[15,78936,912],"no mire":[15,80068,736],"no miremos":[15,81024,971],"no miren":[15,82215,785],"no mires":[15,83219,812],"no miréis":[15,84251,840],"no nade":[15,85311,775],"no nademos":[15,86306,1038],"no naden":[15,87564,834],"no nades":[15,88618,877],"no nadéis":[15,89715,901],"no necesite":[15,90835,1046],"no necesitemos":[15,92102,1285],"no necesiten":[15,93607,1061],"no necesites":[15,94888,1190],"no necesitéis":[15,96298,1140],"no nos acordemos":[15,97658,1362],"no nos acostemos":[15,99240,1402],"no nos casemos":[15,100862,1282],"no nos cepillemos":[15,102364,1392],"no nos despertemos":[15,103976,1496],"no nos duchemos":[15,105693,1301],"no nos enamoremos":[15,107214,1445],"no nos lavemos":[15,108879,1230],"no nos levantemos":[15,110329,1441],"no nos llamemos":[15,111989,1241],"no nos olvidemos":[15,113450,1332],"no nos peinemos":[15,115001,1323],"no nos preocupemos":[15,116545,1440],"no nos probemos":[15,118205,1265],"no nos vistamos":[15,119690,1337],"no odie":[15,121247,772],"no odiemos":[16,0,1096],"no odien":[16,1316,840],"no odies":[16,2375,888],"no odiéis":[16,3483,933],"no oiga":[16,4636,780],"no oigamos":[16,5636,1032],"no oigan":[16,6888,810],"no oigas":[16,7918,900],"no oigáis":[16,9038,956],"no os acordéis":[16,10214,1240],"no os acostéis":[16,11673,1266],"no os caséis":[16,13160,1100],"no os cepilléis":[16,14479,1206],"no os despertéis":[16,15905,1317],"no os duchéis":[16,17442,1133],"no os enamoréis":[16,18795,1323],"no os lavéis":[16,20338,1113],"no os levantéis":[16,21671,1293],"no os llaméis":[16,23183,1070],"no os olvidéis":[16,24473,1209],"no os peinéis":[16,25902,1198],"no os preocupéis":[16,27321,1324],"no os probéis":[16,28865,1132],"no os vistáis":[16,30218,1146],"no pague":[16,31584,821],"no paguemos":[16,32624,1084],"no paguen":[16,33928,866],"no pagues":[16,35014,930],"no paguéis":[16,36165,912],"no pase":[16,37297,824],"no pasee":[16,38341,893],"no paseemos":[16,39454,1194],"no paseen":[16,40868,957],"no pasees":[16,42045,953],"no pasemos":[16,43218,1059],"no pasen":[16,44497,878],"no pases":[16,45595,928],"no paseéis":[16,46743,1040],"no paséis":[16,48003,934],"no pensemos":[16,49157,1169],"no penséis":[16,50546,975],"no pida":[16,51741,788],"no pidamos":[16,52749,1025],"no pidan":[16,53993,832],"no pidas":[16,55045,894],"no pidáis":[16,56159,888],"no piense":[16,57268,910],"no piensen":[16,58398,977],"no pienses":[16,59595,1010],"no ponga":[16,60825,819],"no pongamos":[16,61864,1123],"no pongan":[16,63207,896],"no pongas":[16,64323,944],"no pongáis":[16,65486,995],"no practique":[16,66701,965],"no practiquemos":[16,67886,1239],"no practiquen":[16,69345,1011],"no practiques":[16,70576,1104],"no practiquéis":[16,71901,1137],"no prefiera":[16,73258,935],"no prefieran":[16,74412,967],"no prefieras":[16,75600,1064],"no prefiramos":[16,76883,1155],"no prefiráis":[16,78258,1058],"no pregunte":[16,79536,947],"no preguntemos":[16,80702,1232],"no pregunten":[16,82155,1029],"no preguntes":[16,83404,1145],"no preguntéis":[16,84769,1118],"no preste":[16,86107,875],"no prestemos":[16,87202,1123],"no presten":[16,88545,919],"no prestes":[16,89684,1026],"no prestéis":[16,90929,1010],"no probemos":[16,92159,1103],"no probéis":[16,93482,926],"no pruebe":[16,94629,864],"no prueben":[16,95713,880],"no pruebes":[16,96814,960],"no quede":[16,97993,722],"no quedemos":[16,98935,1024],"no queden":[16,100180,803],"no quedes":[16,101203,875],"no quedéis":[16,102298,903],"no queramos":[16,103421,1017],"no queráis":[16,104658,922],"no quiera":[16,105800,759],"no quieran":[16,106780,814],"no quieras":[16,107814,911],"no quite":[16,108945,795],"no quitemos":[16,109960,1051],"no quiten":[16,111231,866],"no quites":[16,112318,925],"no quitéis":[16,113463,915],"no regrese":[16,114598,1016],"no regresemos":[16,115834,1306],"no regresen":[16,117359,1089],"no regreses":[16,118668,1171],"no regreséis":[16,120059,1153],"no repita":[16,121432,938],"no repitamos":[17,0,1201],"no repitan":[17,1421,964],"no repitas":[17,2605,1076],"no repitáis":[17,3901,1112],"no salga":[17,5233,826],"no salgamos":[17,6278,1122],"no salgan":[17,7620,913],"no salgas":[17,8753,980],"no salgáis":[17,9953,1007],"no se acuerde":[17,11180,1047],"no se acuerden":[17,12447,1088],"no se acueste":[17,13755,1136],"no se acuesten":[17,15111,1164],"no se case":[17,16496,971],"no se casen":[17,17687,1079],"no se cepille":[17,18986,1143],"no se cepillen":[17,20349,1173],"no se despierte":[17,21742,1193],"no se despierten":[17,23155,1242],"no se duche":[17,24617,972],"no se duchen":[17,25809,1087],"no se enamore":[17,27116,1206],"no se enamoren":[17,28542,1243],"no se lave":[17,30005,916],"no se laven":[17,31141,957],"no se levante":[17,32318,1088],"no se levanten":[17,33626,1115],"no se llame":[17,34961,982],"no se llamen":[17,36163,1030],"no se olvide":[17,37413,1034],"no se olviden":[17,38668,1083],"no se peine":[17,39971,1028],"no se peinen":[17,41219,1036],"no se preocupe":[17,42475,1203],"no se preocupen":[17,43898,1236],"no se pruebe":[17,45354,1011],"no se prueben":[17,46585,1070],"no se vista":[17,47874,998],"no se vistan":[17,49092,1020],"no sea":[17,50333,789],"no seamos":[17,51341,1061],"no sean":[17,52623,792],"no seas":[17,53634,864],"no sepa":[17,54719,785],"no sepamos":[17,55724,1058],"no sepan":[17,57002,832],"no sepas":[17,58054,892],"no sepáis":[17,59166,966],"no seáis":[17,60352,894],"no sienta":[17,61466,909],"no sientan":[17,62595,960],"no sientas":[17,63775,1071],"no siga":[17,65066,818],"no sigamos":[17,66104,1057],"no sigan":[17,67381,881],"no sigas":[17,68482,931],"no sigáis":[17,69633,941],"no sintamos":[17,70793,1124],"no sintáis":[17,72138,1020],"no suba":[17,73378,755],"no subamos":[17,74352,1058],"no suban":[17,75630,827],"no subas":[17,76677,865],"no subáis":[17,77763,893],"no te acuerdes":[17,78875,1192],"no te acuestes":[17,80288,1279],"no te cases":[17,81787,1113],"no te cepilles":[17,83119,1233],"no te despiertes":[17,84572,1361],"no te duches":[17,86153,1064],"no te enamores":[17,87436,1281],"no te laves":[17,88937,982],"no te levantes":[17,90139,1205],"no te llames":[17,91564,1084],"no te olvides":[17,92868,1231],"no te peines":[17,94319,1154],"no te preocupes":[17,95693,1288],"no te pruebes":[17,97201,1152],"no te vistas":[17,98574,1075],"no tenga":[17,99869,822],"no tengamos":[17,100910,1165],"no tengan":[17,102296,884],"no tengas":[17,103400,963],"no tengáis":[17,104583,1010],"no termine":[17,105812,963],"no terminemos":[17,106995,1253],"no terminen":[17,108468,998],"no termines":[17,109686,1083],"no terminéis":[17,110989,1108],"no tome":[17,112317,806],"no tomemos":[17,113343,1029],"no tomen":[17,114591,840],"no tomes":[17,115652,934],"no toméis":[17,116806,912],"no toque":[17,117938,801],"no toquemos":[17,118959,1042],"no toquen":[17,120221,863],"no toques":[17,121304,939],"no toquéis":[17,122463,903],"no trabaje":[17,123586,967],"no trabajemos":[18,0,1214],"no trabajen":[18,1434,1001],"no trabajes":[18,2655,1076],"no trabajéis":[18,3951,1083],"no traiga":[18,5253,903],"no traigamos":[18,6376,1181],"no traigan":[18,7777,921],"no traigas":[18,8919,1039],"no traigáis":[18,10178,1045],"no use":[18,11443,774],"no usemos":[18,12437,1009],"no usen":[18,13666,865],"no uses":[18,14750,868],"no uséis":[18,15838,842],"no utilice":[18,16901,958],"no utilicemos":[18,18079,1250],"no utilicen":[18,19549,1018],"no utilices":[18,20786,1107],"no utilicéis":[18,22113,1097],"no valga":[18,23430,798],"no valgamos":[18,24448,1088],"no valgan":[18,25756,847],"no valgas":[18,26823,919],"no valgáis":[18,27962,954],"no vaya":[18,29136,759],"no vayamos":[18,30115,1058],"no vayan":[18,31393,826],"no vayas":[18,32439,904],"no vayáis":[18,33563,931],"no vea":[18,34714,721],"no veamos":[18,35656,1000],"no vean":[18,36876,740],"no veas":[18,37836,846],"no venda":[18,38902,797],"no vendamos":[18,39919,1106],"no vendan":[18,41245,842],"no vendas":[18,42307,959],"no vendáis":[18,43486,986],"no venga":[18,44691,811],"no vengamos":[18,45722,1134],"no vengan":[18,47076,850],"no vengas":[18,48146,942],"no vengáis":[18,49309,999],"no veáis":[18,50528,896],"no viaje":[18,51644,878],"no viajemos":[18,52742,1105],"no viajen":[18,54067,891],"no viajes":[18,55178,986],"no viajéis":[18,56383,1003],"no visite":[18,57606,888],"no visitemos":[18,58714,1147],"no visiten":[18,60081,946],"no visites":[18,61246,1045],"no visitéis":[18,62511,1011],"no volvamos":[18,63742,1093],"no volváis":[18,65055,919],"no vuelva":[18,66195,802],"no vuelvan":[18,67216,864],"no vuelvas":[18,68301,937],"normalmente / generalmente":[18,69458,1821],"nos acordamos":[18,71500,1207],"nos acostamos":[18,72927,1279],"nos casamos":[18,74426,1105],"nos cepillamos":[18,75750,1234],"nos despertamos":[18,77204,1319],"nos duchamos":[18,78743,1116],"nos enamoramos":[18,80079,1338],"nos lavamos":[18,81638,1104],"nos levantamos":[18,82961,1320],"nos llamamos":[18,84502,1120],"nos olvidamos":[18,85841,1174],"nos peinamos":[18,87235,1165],"nos preocupamos":[18,88620,1337],"nos probamos":[18,90178,1128],"nos vestimos":[18,91526,1163],"noveno":[18,92908,682],"noviembre":[18,93810,833],"nueve":[18,94863,621],"nuevo":[18,95704,569],"nunca":[18,96493,662],"ocho":[18,97375,512],"octavo":[18,98108,696],"octubre":[18,99023,747],"ocupado":[18,99990,730],"odia":[18,100940,572],"odiad":[18,101732,585],"odiamos":[18,102537,879],"odian":[18,103636,623],"odiar":[18,104479,565],"odias":[18,105264,721],"odie":[18,106205,564],"odiemos":[18,106989,818],"odien":[18,108026,620],"odio":[18,108866,545],"odiáis":[18,109631,715],"oiga":[18,110566,580],"oigamos":[18,111366,883],"oigan":[18,112468,654],"oigo":[18,113343,570],"olvidaos":[18,114133,867],"olvidarse":[19,0,857],"olvidarse de":[19,1077,969],"olvidémonos":[19,2265,1035],"olvídate":[19,3520,810],"olvídense":[19,4550,903],"olvídese":[19,5673,827],"original":[19,6720,749],"os acordáis":[19,7689,1009],"os acostáis":[19,8918,1072],"os casáis":[19,10210,978],"os cepilláis":[19,11407,1058],"os despertáis":[19,12685,1165],"os ducháis":[19,14070,977],"os enamoráis":[19,15267,1091],"os laváis":[19,16579,905],"os levantáis":[19,17704,1122],"os llamáis":[19,19046,928],"os olvidáis":[19,20195,967],"os peináis":[19,21381,1023],"os preocupáis":[19,22624,1195],"os probáis":[19,24040,962],"os vestís":[19,25221,880],"oye":[19,26322,498],"oyen":[19,27039,614],"oyes":[19,27874,636],"oíd":[19,28730,506],"oímos":[19,29456,742],"oír":[19,30418,484],"oís":[19,31122,574],"paga":[19,31915,464],"pagad":[19,32599,457],"pagamos":[19,33276,786],"pagan":[19,34282,535],"pagar":[19,35037,495],"pagar con tarjeta":[19,35751,1265],"pagas":[19,37236,600],"pago":[19,38056,456],"pague":[19,38732,509],"paguemos":[19,39461,814],"paguen":[19,40495,539],"pagáis":[19,41254,649],"pasa":[19,42123,548],"pasad":[19,42891,479],"pasado mañana":[19,43590,1053],"pasamos":[19,44863,794],"pasan":[19,45878,556],"pasar":[19,46654,488],"pasar por":[19,47361,810],"pasas":[19,48392,640],"pase":[19,49252,511],"pasea":[19,49983,625],"pasead":[19,50828,574],"paseamos":[19,51622,922],"pasean":[19,52764,648],"pasear":[19,53632,610],"paseas":[19,54462,773],"pasee":[19,55455,603],"paseemos":[19,56278,943],"paseen":[19,57441,685],"pasemos":[19,58345,797],"pasen":[19,59362,593],"paseo":[19,60175,618],"paseáis":[19,61013,761],"paso":[19,61994,550],"pasáis":[19,62765,684],"pedid":[19,63669,430],"pedimos":[19,64319,815],"pedir":[19,65354,488],"pedís":[19,66061,595],"peinaos":[19,66877,837],"peinarse":[19,67933,786],"peinémonos":[19,68939,980],"pensad":[19,70139,581],"pensamos":[19,70940,876],"pensar":[19,72036,566],"pensar en":[19,72822,760],"pensemos":[19,73802,890],"pensáis":[19,74911,762],"pequeño":[19,75893,668],"pida":[19,76781,481],"pidamos":[19,77483,783],"pidan":[19,78486,551],"pide":[19,79257,472],"piden":[19,79949,559],"pides":[19,80728,582],"pido":[19,81531,437],"piensa":[19,82187,621],"piensan":[19,83028,688],"piensas":[19,83936,752],"piense":[19,84908,646],"piensen":[19,85774,714],"pienso":[19,86708,620],"plato fuerte":[19,87547,917],"poco a poco":[19,88684,911],"podemos":[19,89815,772],"poder":[19,90807,478],"podéis":[19,91504,667],"política de devoluciones":[19,92392,1758],"pon":[19,94370,395],"pone":[19,94984,501],"poned":[20,0,465],"ponemos":[20,685,780],"ponen":[20,1685,609],"poner":[20,2514,488],"poner atención":[20,3222,1101],"poner en orden":[20,4543,1080],"poner en práctica":[20,5843,1174],"pones":[20,7237,672],"ponga":[20,8128,570],"pongamos":[20,8919,847],"pongan":[20,9985,636],"pongo":[20,10842,549],"ponéis":[20,11610,710],"por ejemplo":[20,12540,834],"por eso":[20,13594,680],"por favor":[20,14494,716],"por fin":[20,15429,649],"por la mañana":[20,16298,987],"por la mañana / por la tarde / por la noche":[20,17505,2472],"por la noche":[20,20197,931],"por qué":[20,21348,560],"por supuesto":[20,22128,955],"practica":[20,23303,730],"practicad":[20,24253,639],"practicamos":[20,25112,977],"practican":[20,26309,745],"practicar":[20,27273,681],"practicas":[20,28174,891],"practico":[20,29285,733],"practicáis":[20,30238,890],"practique":[20,31348,747],"practiquemos":[20,32315,1003],"practiquen":[20,33538,749],"preferid":[20,34507,570],"preferimos":[20,35297,921],"preferir":[20,36438,652],"preferís":[20,37310,763],"prefiera":[20,38293,693],"prefieran":[20,39206,727],"prefiere":[20,40153,725],"prefieren":[20,41098,718],"prefieres":[20,42036,825],"prefiero":[20,43081,685],"prefiramos":[20,43986,942],"pregunta":[20,45148,699],"preguntad":[20,46067,670],"preguntamos":[20,46957,1007],"preguntan":[20,48184,794],"preguntar":[20,49198,741],"preguntas":[20,50159,841],"pregunte":[20,51221,730],"preguntemos":[20,52171,1019],"pregunten":[20,53410,830],"pregunto":[20,54461,730],"preguntáis":[20,55411,887],"preocupaos":[20,56518,1059],"preocuparse":[20,57797,970],"preocuparse por":[20,58988,1138],"preocupémonos":[20,60346,1180],"preocúpate":[20,61747,941],"preocúpense":[20,62907,1039],"preocúpese":[20,64167,979],"presta":[20,65366,596],"prestad":[20,66182,514],"prestamos":[20,66916,898],"prestan":[20,68034,645],"prestar":[20,68898,597],"prestar atención":[20,69715,1189],"prestas":[20,71124,742],"preste":[20,72085,635],"prestemos":[20,72940,868],"presten":[20,74028,683],"presto":[20,74931,589],"prestáis":[20,75740,811],"primero/primera":[20,76770,1144],"probad":[20,78134,441],"probamos":[20,78795,779],"probaos":[20,79794,747],"probar":[20,80761,497],"probarse":[20,81478,695],"probarse algo":[20,82393,1001],"probemos":[20,83614,771],"probáis":[20,84606,663],"probémonos":[20,85489,922],"prueba":[20,86631,554],"prueban":[20,87405,619],"pruebas":[20,88244,740],"pruebe":[20,89204,560],"prueben":[20,89984,607],"pruebo":[20,90812,546],"pruébate":[20,91578,689],"pruébense":[20,92487,818],"pruébrese":[20,93525,793],"puede":[20,94539,508],"pueden":[20,95266,606],"puedes":[20,96092,661],"puedo":[20,96974,473],"péinate":[20,97666,735],"péinense":[20,98621,832],"péinese":[20,99672,735],"queda":[21,0,457],"quedad":[21,677,448],"quedamos":[21,1345,786],"quedan":[21,2351,530],"quedar":[21,3101,482],"quedar ajustado/a":[21,3803,1457],"quedar bien":[21,5480,844],"quedar con":[21,6544,839],"quedar cómodo/a":[21,7602,1265],"quedar en":[21,9087,717],"quedar grande":[21,10024,944],"quedar holgado/a":[21,11188,1265],"quedar pequeño/a":[21,12673,1388],"quedas":[21,14281,603],"quede":[21,15104,477],"quedemos":[21,15801,794],"queden":[21,16815,547],"quedo":[21,17582,448],"quedáis":[21,18250,666],"queramos":[21,19136,809],"quered":[21,20165,426],"queremos":[21,20811,758],"querer":[21,21790,460],"queréis":[21,22469,709],"quiera":[21,23399,512],"quieran":[21,24131,549],"quiere":[21,24900,514],"quieren":[21,25634,578],"quieres":[21,26432,653],"quiero":[21,27305,504],"quinto":[21,28029,554],"quita":[21,28803,505],"quitad":[21,29528,503],"quitamos":[21,30251,814],"quitan":[21,31285,574],"quitar":[21,32079,529],"quitas":[21,32828,676],"quite":[21,33724,521],"quitemos":[21,34466,827],"quiten":[21,35512,587],"quito":[21,36319,525],"quitáis":[21,37064,725],"quién / quiénes":[21,38009,1261],"qué":[21,39490,335],"rara vez / pocas veces":[21,40044,1750],"regresa":[21,42014,801],"regresad":[21,43035,753],"regresamos":[21,44008,1093],"regresan":[21,45322,866],"regresar":[21,46408,792],"regresas":[21,47419,942],"regrese":[21,48582,822],"regresemos":[21,49623,1090],"regresen":[21,50933,911],"regreso":[21,52064,841],"regresáis":[21,53125,945],"repetid":[21,54291,684],"repetimos":[21,55194,1038],"repetir":[21,56453,728],"repetís":[21,57400,849],"repita":[21,58470,760],"repitamos":[21,59450,1057],"repitan":[21,60727,829],"repite":[21,61776,762],"repiten":[21,62758,861],"repites":[21,63839,923],"repito":[21,64982,770],"rico / delicioso":[21,65973,1347],"rojo / roja":[21,67540,1166],"rosa":[21,68926,675],"rápido":[21,69820,725],"sabe":[21,70765,603],"sabed":[21,71588,511],"sabemos":[21,72320,825],"saben":[21,73364,647],"saber":[21,74231,581],"sabes":[21,75032,678],"sabéis":[21,75931,742],"sal":[21,76892,489],"salado":[21,77601,663],"sale":[21,78485,566],"salen":[21,79271,660],"sales":[21,80150,717],"salga":[21,81088,641],"salgamos":[21,81949,970],"salgan":[21,83140,697],"salgo":[21,84057,640],"salid":[21,84917,530],"salimos":[21,85667,829],"salir":[21,86716,593],"salir de":[21,87528,823],"salís":[21,88571,639],"se acuerda":[21,89430,863],"se acuerdan":[21,90514,912],"se acuesta":[21,91646,952],"se acuestan":[21,92818,1008],"se casa":[21,94046,834],"se casan":[21,95100,834],"se cepilla":[21,96155,909],"se cepillan":[21,97284,948],"se despierta":[22,0,1016],"se despiertan":[22,1236,1089],"se ducha":[22,2545,792],"se duchan":[22,3557,877],"se enamora":[22,4654,949],"se enamoran":[22,5822,1013],"se lava":[22,7055,704],"se lavan":[22,7979,775],"se levanta":[22,8975,888],"se levantan":[22,10083,983],"se llama":[22,11286,755],"se llaman":[22,12261,811],"se olvida":[22,13292,800],"se olvidan":[22,14312,856],"se peina":[22,15388,814],"se peinan":[22,16422,842],"se preocupa":[22,17483,974],"se preocupan":[22,18677,1063],"se prueba":[22,19960,802],"se prueban":[22,20982,828],"se viste":[22,22030,824],"se visten":[22,23074,830],"sea":[22,24124,549],"seamos":[22,24893,829],"sean":[22,25942,625],"sed":[22,26787,420],"seguid":[22,27427,567],"seguimos":[22,28215,914],"seguir":[22,29349,606],"segundo":[22,30175,731],"seguís":[22,31125,678],"seis":[22,32024,569],"semana":[22,32812,740],"sentid":[22,33772,648],"sentimos":[22,34640,940],"sentir":[22,35800,655],"sentís":[22,36675,748],"sepa":[22,37643,623],"sepamos":[22,38486,913],"sepan":[22,39619,687],"septiembre":[22,40526,851],"ser":[22,41597,449],"sexto":[22,42266,704],"siempre":[22,43191,703],"sienta":[22,44113,700],"sientan":[22,45033,769],"siente":[22,46022,682],"sienten":[22,46925,740],"sientes":[22,47884,833],"siento":[22,48937,676],"siete":[22,49832,629],"siga":[22,50682,623],"sigamos":[22,51524,899],"sigan":[22,52644,680],"sigo":[22,53544,587],"sigue":[22,54350,582],"siguen":[22,55152,677],"sigues":[22,56049,708],"simpático":[22,56976,878],"sin + inf / para + inf / por + inf":[22,58074,3171],"sin duda":[22,61465,800],"sintamos":[22,62485,951],"sobre todo":[22,63656,837],"sois":[22,64713,644],"solemos":[22,65577,864],"soler":[22,66661,575],"soler + inf":[22,67456,1283],"soléis":[22,68959,750],"somos":[22,69929,752],"son":[22,70901,515],"soy":[22,71636,536],"suba":[22,72392,610],"subamos":[22,73222,884],"suban":[22,74327,666],"sube":[22,75212,625],"suben":[22,76057,706],"subes":[22,76983,718],"subid":[22,77921,555],"subimos":[22,78696,882],"subir":[22,79799,612],"subir a / bajar de":[22,80630,1414],"subo":[22,82264,629],"subís":[22,83113,669],"sucio":[22,84003,731],"suele":[22,84953,634],"suelen":[22,85807,700],"sueles":[22,86728,754],"suelo":[22,87702,613],"sábado":[22,88534,711],"sé":[22,89466,414],"séptimo":[22,90099,749],"te acuerdas":[22,91068,916],"te acuestas":[22,92204,986],"te casas":[22,93409,831],"te cepillas":[22,94460,985],"te despiertas":[22,95664,1106],"te duchas":[22,96991,853],"te enamoras":[22,98063,1008],"te lavas":[22,99292,745],"te levantas":[22,100257,956],"te llamas":[23,0,833],"te olvidas":[23,1052,880],"te peinas":[23,2153,864],"te preocupas":[23,3237,1028],"te pruebas":[23,4485,857],"te vistes":[23,5562,838],"ten":[23,6620,396],"tened":[23,7236,463],"tenemos":[23,7919,799],"tener":[23,8938,486],"tener acceso a":[23,9645,1152],"tener confianza":[23,11016,1187],"tener cuidado":[23,12423,961],"tener en cuenta":[23,13604,1133],"tener en mente":[23,14957,1092],"tener ganas de":[23,16269,1100],"tener la culpa":[23,17589,1045],"tener lugar":[23,18855,828],"tener miedo":[23,19903,863],"tener paciencia":[23,20986,1171],"tener que":[23,22377,734],"tener que / hay que / deber + inf":[23,23331,2113],"tener razón":[23,25665,970],"tener un compromiso":[23,26855,1380],"tener un desafío":[23,28455,1206],"tener un deseo":[23,29881,1100],"tener un efecto":[23,31201,1113],"tener un encuentro":[23,32534,1279],"tener un enfoque":[23,34033,1143],"tener un estilo":[23,35396,1128],"tener un impacto":[23,36743,1184],"tener un interés":[23,38147,1226],"tener un momento":[23,39593,1149],"tener un objetivo":[23,40962,1229],"tener un papel":[23,42411,992],"tener un plan":[23,43624,913],"tener un problema":[23,44757,1139],"tener un riesgo":[23,46116,1215],"tener un sentido":[23,47551,1165],"tener un sueño":[23,48936,1075],"tener un valor":[23,50232,931],"tener una conexión":[23,51382,1379],"tener una conversación":[23,52981,1478],"tener una experiencia":[23,54679,1515],"tener una historia":[23,56414,1247],"tener una idea":[23,57881,1118],"tener una imagen":[23,59218,1234],"tener una influencia":[23,60672,1375],"tener una meta":[23,62267,1038],"tener una opinión":[23,63526,1297],"tener una oportunidad":[23,65043,1448],"tener una reacción":[23,66711,1367],"tener una relación":[23,68299,1336],"tener una responsabilidad":[23,69855,1606],"tener una respuesta":[23,71681,1384],"tener una reunión":[23,73285,1356],"tener una solución":[23,74861,1279],"tener una ventaja":[23,76360,1288],"tener una visión":[23,77868,1100],"tener éxito":[23,79189,965],"tenga":[23,80373,512],"tengamos":[23,81105,854],"tengan":[23,82180,569],"tengo":[23,82968,533],"tenéis":[23,83722,677],"tercero":[23,84619,629],"termina":[23,85469,652],"terminad":[23,86341,585],"terminamos":[23,87146,938],"terminan":[23,88304,724],"terminar":[23,89248,649],"terminar de / acabar de + inf":[23,90116,2071],"terminas":[23,92408,804],"termine":[23,93432,635],"terminemos":[23,94287,951],"terminen":[23,95458,696],"termino":[23,96374,631],"termináis":[23,97225,856],"tiene":[23,98300,541],"tienen":[23,99062,591],"tienes":[23,99873,700],"toca":[23,100793,505],"tocad":[23,101518,445],"tocamos":[23,102182,794],"tocan":[23,103197,570],"tocar":[23,103986,480],"tocas":[23,104686,635],"toco":[23,105541,484],"tocáis":[23,106245,670],"todo el día":[23,107136,868],"todo el mundo":[23,108224,938],"todo el tiempo":[23,109382,994],"todos los días":[23,110596,1211],"toma":[23,112027,490],"tomad":[23,112736,483],"tomamos":[23,113439,791],"toman":[23,114450,525],"tomar":[23,115195,508],"tomar el metro":[23,115923,1002],"tomar el sol":[23,117145,966],"tomar un descanso":[24,0,1337],"tomar una decisión":[24,1557,1282],"tomar una foto":[24,3059,1082],"tomar una siesta":[24,4361,1192],"tomas":[24,5772,609],"tome":[24,6601,499],"tomemos":[24,7320,779],"tomen":[24,8319,549],"tomo":[24,9088,461],"tomáis":[24,9769,666],"toque":[24,10655,529],"toquemos":[24,11404,782],"toquen":[24,12406,558],"trabaja":[24,13183,653],"trabajad":[24,14057,590],"trabajamos":[24,14867,982],"trabajan":[24,16069,714],"trabajar":[24,17003,663],"trabajas":[24,17886,775],"trabaje":[24,18882,687],"trabajemos":[24,19789,980],"trabajen":[24,20988,722],"trabajo":[24,21930,650],"trabajáis":[24,22801,834],"trae":[24,23854,545],"traed":[24,24619,425],"traemos":[24,25264,790],"traen":[24,26275,546],"traer":[24,27041,487],"traes":[24,27748,616],"traiga":[24,28584,603],"traigamos":[24,29406,926],"traigan":[24,30552,673],"traigo":[24,31445,586],"traéis":[24,32251,694],"tres":[24,33165,474],"triste":[24,33859,616],"un kilo de naranjas":[24,34695,1507],"un litro de leche":[24,36422,1296],"un momentito":[24,37938,1066],"un montón de":[24,39224,1042],"un paquete de galletas":[24,40486,1580],"un plato de sopa":[24,42286,1269],"un poco de":[24,43775,877],"un trozo de tarta":[24,44872,1319],"un vaso de agua":[24,46411,1235],"una barra de pan":[24,47865,1182],"una botella de vino":[24,49267,1310],"una lata de refresco":[24,50797,1562],"una taza de café":[24,52579,1259],"uno":[24,54059,548],"usa":[24,54826,556],"usad":[24,55603,540],"usamos":[24,56363,863],"usan":[24,57446,659],"usar":[24,58325,554],"usas":[24,59099,646],"use":[24,59966,575],"usemos":[24,60761,850],"usen":[24,61830,641],"uso":[24,62691,583],"usáis":[24,63494,674],"utilice":[24,64389,790],"utilicemos":[24,65399,1091],"utilicen":[24,66710,844],"utiliza":[24,67774,771],"utilizad":[24,68765,697],"utilizamos":[24,69682,1048],"utilizan":[24,70951,830],"utilizar":[24,72000,779],"utilizas":[24,72999,901],"utilizo":[24,74120,803],"utilizáis":[24,75144,963],"va":[24,76327,414],"vais":[24,76961,607],"val":[24,77787,469],"vale":[24,78476,527],"valed":[24,79223,494],"valemos":[24,79937,809],"valen":[24,80966,602],"valer":[24,81788,543],"vales":[24,82551,668],"valga":[24,83439,588],"valgamos":[24,84246,918],"valgan":[24,85385,675],"valgo":[24,86279,566],"valéis":[24,87065,709],"vamos":[24,87995,703],"van":[24,88918,530],"vas":[24,89667,521],"vaya":[24,90408,594],"vayamos":[24,91222,873],"vayan":[24,92315,682],"ve":[24,93217,409],"vea":[24,93847,572],"veamos":[24,94639,855],"vean":[24,95714,607],"ved":[24,96541,431],"veis":[24,97192,614],"vemos":[24,98026,714],"ven":[25,0,524],"venda":[25,744,651],"vendamos":[25,1615,910],"vendan":[25,2745,686],"vende":[25,3650,613],"vended":[25,4483,588],"vendemos":[25,5292,903],"venden":[25,6415,680],"vender":[25,7315,603],"vendes":[25,8138,737],"vendo":[25,9095,639],"vendéis":[25,9954,784],"venga":[25,10959,638],"vengamos":[25,11817,942],"vengan":[25,12978,699],"vengo":[25,13897,632],"venid":[25,14750,582],"venimos":[25,15552,861],"venir":[25,16633,589],"venir de":[25,17442,807],"venís":[25,18469,671],"veo":[25,19360,526],"ver":[25,20106,440],"ver vídeos":[25,20765,1030],"verde":[25,22015,591],"ves":[25,22826,514],"vestirse":[25,23560,824],"vestíos":[25,24604,857],"viaja":[25,25681,741],"viajad":[25,26642,621],"viajamos":[25,27483,942],"viajan":[25,28645,761],"viajar":[25,29625,665],"viajas":[25,30511,747],"viaje":[25,31478,670],"viajemos":[25,32368,928],"viajen":[25,33517,700],"viajo":[25,34437,643],"viajáis":[25,35300,831],"viejo":[25,36351,604],"viene":[25,37175,621],"vienen":[25,38016,678],"vienes":[25,38914,753],"viernes":[25,39886,808],"visita":[25,40914,745],"visitad":[25,41879,662],"visitamos":[25,42761,1002],"visitan":[25,43983,796],"visitar":[25,44999,689],"visitas":[25,45908,868],"visite":[25,46996,712],"visitemos":[25,47928,976],"visiten":[25,49124,787],"visito":[25,50132,738],"visitáis":[25,51090,853],"vistámonos":[25,52163,1057],"volvamos":[25,53440,867],"volved":[25,54527,513],"volvemos":[25,55260,896],"volver":[25,56376,600],"volver a + inf":[25,57196,1364],"volvéis":[25,58780,770],"voy":[25,59771,498],"vuelva":[25,60489,664],"vuelvan":[25,61374,692],"vuelve":[25,62285,658],"vuelven":[25,63163,692],"vuelves":[25,64075,763],"vuelvo":[25,65058,600],"vístanse":[25,65878,924],"vístase":[25,67022,852],"vístete":[25,68094,790],"¡Dime!":[25,69104,570],"¡Disculpa!":[25,69894,783],"¡Escúchame!":[25,70896,901],"¡Espera!":[25,72017,648],"¡Habla más despacio!":[25,72885,1347],"¡Hazlo así!":[25,74453,914],"¡Hazme un favor!":[25,75586,1019],"¡Hola!":[25,76825,476],"¡Mira!":[25,77521,557],"¡Ojalá (que) ...!":[25,78297,785],"¡Oye!":[25,79302,523],"¡Pasa!":[25,80045,514],"¡Pon la mesa!":[25,80779,853],"¡Que aproveche!":[25,81852,892],"¡Que aproveche.":[25,82964,890],"¡Que no pase nada.":[25,84074,1114],"¡Que te vaya bien!":[25,85408,1028],"¡Que te vaya bien.":[25,86656,1013],"¡Que tengas cuidado!":[25,87889,1142],"¡Que tengas suerte!":[25,89251,1167],"¡Que tengas suerte.":[25,90638,1196],"¡Que tengas un buen día!":[25,92053,1392],"¡Qué bonita bolsa!":[25,93666,1171],"¡Salud!":[25,95056,551],"¡Siéntate!":[25,95827,801],"¡Suerte!":[25,96849,717],"¡Toma!":[25,97786,476],"¡Vamos!":[25,98481,661],"¡Ven aquí!":[26,0,745],"¡Venga!":[26,965,620],"¿A qué hora te despiertas normalmente?":[26,1805,2235],"¿A qué hora te duermes?":[26,4260,1460],"¿A qué hora...?":[26,5940,896],"¿Arroz con huevo?":[26,7056,1165],"¿Buenas tardes, de primero qué quiere comer?":[26,8441,2514],"¿Cuál es la política de devoluciones?":[26,11175,2214],"¿Cuántas veces a la semana haces ejercicio?":[26,13609,2612],"¿Cuánto cuesta?":[26,16441,955],"¿Cuánto cuesta? — Cuesta ...":[26,17616,2713],"¿Cuánto cuestan estos pantalones?":[26,20549,2068],"¿Cuántos / Cuántas ... hay?":[26,22837,1361],"¿Cómo es el clima en tu ciudad?":[26,24418,1656],"¿Cómo es la señora?":[26,26294,1237],"¿Cómo es la tela de esta camisa?":[26,27751,1977],"¿Cómo es tu familia?":[26,29948,1189],"¿Cómo estás? / ¿Cómo está usted?":[26,31358,1699],"¿Cómo llegas a la biblioteca desde el hospital?":[26,33277,2421],"¿Cómo me queda?":[26,35917,837],"¿Cómo se dice ... en español?":[26,36974,1615],"¿Cómo se escribe?":[26,38809,985],"¿Cómo te parece el estilo de esta ropa?":[26,40014,2249],"¿De postre?":[26,42483,814],"¿De segundo quiere arroz o espagueti?":[26,43517,2390],"¿Desayunas solo o con compañero?":[26,46127,2089],"¿Después de comer duermes una siesta?":[26,48436,2296],"¿Después de levantarte, qué haces?":[26,50952,2167],"¿Dónde está ...? — Está en ...":[26,53339,2951],"¿Dónde están los probadores?":[26,56510,1864],"¿En dónde comes?":[26,58594,1210],"¿Es cómodo tu pantalón?":[26,60023,1454],"¿Hay algún descuento?":[26,61697,1334],"¿Hay cosas interesantes para viajar ahí?":[26,63251,2511],"¿Hay playas cerca ahí?":[26,65982,1564],"¿Hay una estación de metro cerca del banco?":[26,67766,2416],"¿Hay una librería cerca del hospital?":[26,70403,2110],"¿Lees antes de dormir?":[26,72732,1485],"¿Más despacio, por favor?":[26,74437,1676],"¿Por qué ...? — Porque ...":[26,76333,2403],"¿Por qué estudias español?":[26,78957,1586],"¿Puedes repetir?":[26,80763,1004],"¿Puedo cambiarlo si no me queda bien?":[26,81987,2032],"¿Puedo pagar con tarjeta?":[26,84239,1595],"¿Puedo probármela?":[26,86054,1120],"¿Puedo probármelo?":[26,87394,1108],"¿Qué día es hoy? — Hoy es lunes.":[26,88722,3204],"¿Qué es esto? — Es un / una ...":[26,92145,3150],"¿Qué está pasando aquí?":[26,95516,1411],"¿Qué hay en esta plaza?":[26,97146,1336],"¿Qué hay enfrente del gimnasio?":[26,98702,1781],"¿Qué hora es?":[26,100704,866],"¿Qué hora es? / ¿Qué día es hoy?":[26,101789,1883],"¿Qué ropa lleva la señora?":[26,103892,1652],"¿Qué significa ...?":[26,105764,1010],"¿Qué tal?":[26,106994,511],"¿Qué talla es / llevo?":[26,107726,1358],"¿Qué tan lejos está el museo del parque?":[26,109303,2278],"¿Sales con tus amigos a pasear los fines de semana?":[26,111801,3113],"¿Te gusta ...? — Sí, me gusta mucho.":[26,115134,3323],"¿Tiene esta camisa en azul?":[26,118677,1716],"¿Tiene una talla más pequeña / más grande?":[26,120612,2662],"¿Tienes ...? — Sí, tengo / No, no tengo.":[26,123495,3885],"¿Tienes clases de inglés todos los días?":[26,127600,2571],"¿Y tú? / ¿Y usted?":[26,130391,1227],"¿cuánto cuesta?":[26,131838,955],"¿cuánto cuestan?":[26,133013,985],"¿cómo llegar a...?":[26,134218,1024],"¿dónde están los probadores?":[26,135461,1864],"¿hay algún descuento?":[26,137545,1334],"¿le parece bien?":[26,139099,1032],"¿puedo cambiarlo si no me queda bien?":[26,140351,2032],"¿puedo probármelo?":[26,142603,1108],"¿qué está pasando?":[26,143931,1138],"¿qué hay en...?":[26,145289,814],"¿qué talla es / llevo?":[26,146323,1358],"¿qué talla lleva / llevo?":[26,147901,1623]};
+
+/* 音源列表：按顺序尝试（离线包缺失时才用） */
+const TTS_SOURCES=[
+  // 有道词典发音（国内可访问）
+  text=>`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&le=es`,
+  // 有道 fanyivoice
+  text=>`https://tts.youdao.com/fanyivoice?word=${encodeURIComponent(text)}&le=es&keyfrom=speaker-target`
+];
+
+let currentAudio=null;
+let speakFailNotified=false;
+let bankEl=null, bankTimer=null;
+let speakBtn=null;
+
+function fallbackSpeech(text){
+  if(!speechOK) return false;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='es-ES';
+    u.rate=0.9;
+    if(esVoice) u.voice=esVoice;
+    speechSynthesis.speak(u);
+    return true;
+  }catch(e){ return false; }
+}
+
+/* ============ 离线语音包：文本 → [包号, 起始毫秒, 时长毫秒] ============ */
+function bankFind(text){
+  const raw=String(text).trim();
+  if(!raw) return null;
+  const cands=[raw, raw.replace(/\s+/g,' '), cleanForTTS(raw),
+               raw.replace(new RegExp('[\u4e00-\u9fff]+.*$'),'').trim(),
+               raw.split(' / ')[0].trim()];
+  for(let i=0;i<cands.length;i++){ if(cands[i] && AUDIO_MAP[cands[i]]) return AUDIO_MAP[cands[i]]; }
+  return null;
+}
+
+let actx=null, audioBufs={}, srcNode=null, playToken=0;
+function ensureCtx(){
+  if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+  if(actx && actx.state==='suspended'){ actx.resume().catch(()=>{}); }
+}
+function stopNode(){
+  if(srcNode){ try{ srcNode.onended=null; srcNode.stop(); }catch(e){} srcNode=null; }
+}
+async function loadBuf(si){
+  if(audioBufs[si]) return audioBufs[si];
+  const r=await fetch('assets/v'+si+'.mp3');
+  if(!r.ok) throw new Error('bad audio '+si);
+  const ab=await r.arrayBuffer();
+  if(!actx) ensureCtx();
+  const buf=await actx.decodeAudioData(ab);
+  audioBufs[si]=buf;
+  return buf;
+}
+async function bankPlay(rec,onFail){
+  ensureCtx();
+  const token=++playToken;
+  let buf;
+  try{ buf=await loadBuf(rec[0]); }
+  catch(e){ if(onFail) onFail(); return false; }
+  if(token!==playToken) return false;
+  stopNode();
+  const node=actx.createBufferSource();
+  node.buffer=buf;
+  node.connect(actx.destination);
+  const off=Math.max(0, rec[1]/1000-0.02);
+  const dur=Math.min(rec[2]/1000+0.10, buf.duration-off);
+  node.start(0, off, dur);
+  srcNode=node;
+  markPlaying(true);
+  node.onended=()=>{ if(srcNode===node){ srcNode=null; markPlaying(false); } };
+  return true;
+}
+
+function stopAll(){
+  stopNode();
+  if(currentAudio){ try{ currentAudio.pause(); }catch(e){} currentAudio=null; }
+  if(speechOK){ try{ speechSynthesis.cancel(); }catch(e){} }
+}
+
+function speak(text, btn){
+  if(!text) return;
+  const clean=cleanForTTS(text);
+  if(!clean) return;
+  speakBtn=btn||null;
+  ensureCtx();
+  stopAll();
+  markPlaying(true);
+
+  // 一、离线语音包（与页面同源，不依赖网络）
+  const rec=bankFind(text);
+  if(rec){ bankPlay(rec,()=>tryOnline(0)); return; }
+
+  // 二、在线音源
+  function tryOnline(i){
+    if(i>=TTS_SOURCES.length){
+      const ok=fallbackSpeech(clean);
+      if(!ok){ markPlaying(false); if(!speakFailNotified){ speakFailNotified=true; showToast('这段暂时没有语音，可以点带 🔊 的词条听标准发音。'); } }
+      return;
+    }
+    const audio=new Audio(TTS_SOURCES[i](clean));
+    audio.playbackRate=0.95;
+    audio.onended=()=>markPlaying(false);
+    audio.onerror=()=>{ markPlaying(false); tryOnline(i+1); };
+    const p=audio.play();
+    if(p && p.catch) p.catch(()=>{ markPlaying(false); tryOnline(i+1); });
+    currentAudio=audio;
+  }
+  tryOnline(0);
+}
+
+/* 让正在发音的按钮闪一下 */
+function markPlaying(on){
+  if(!speakBtn) return;
+  if(on) speakBtn.classList.add('playing');
+  else speakBtn.classList.remove('playing');
+}
+/* 全局发音按钮事件 */
+document.addEventListener('click',e=>{
+  const spk=e.target.closest('.spk');
+  if(spk){
+    e.stopPropagation();
+    speak(spk.dataset.say||'', spk);
+  }
+});
+
+/* 测试发音按钮 */
+setTimeout(()=>{
+  const tb=$('#testAudio');
+  if(tb) tb.addEventListener('click',()=>speak('Hola, ¿cómo estás?'));
+},100);
+/* ================= A1 数据 ================= */
+const A1_RAW=`
+交际用语|||问候与告别|||¡Hola!|||你好|||通用
+交际用语|||问候与告别|||Buenos días / Buenas tardes / Buenas noches|||早上好 / 下午好 / 晚上好·晚安|||días 用复数
+交际用语|||问候与告别|||¿Qué tal?|||怎么样？|||随意
+交际用语|||问候与告别|||¿Cómo estás? / ¿Cómo está usted?|||你好吗？|||你 / 您
+交际用语|||问候与告别|||Muy bien, gracias|||很好，谢谢|||
+交际用语|||问候与告别|||Más o menos / Regular|||马马虎虎 / 一般|||
+交际用语|||问候与告别|||¿Y tú? / ¿Y usted?|||你呢？|||
+交际用语|||问候与告别|||Encantado / Encantada|||很高兴认识你|||说话人性别决定词尾
+交际用语|||问候与告别|||Mucho gusto / Igualmente|||很高兴 / 彼此彼此|||
+交际用语|||问候与告别|||Adiós / Chao|||再见 / 拜拜|||
+交际用语|||问候与告别|||Hasta luego / Hasta pronto / Hasta mañana|||回头见 / 再见 / 明天见|||
+交际用语|||问候与告别|||Nos vemos|||再见|||
+交际用语|||问候与告别|||Bienvenido / Bienvenida|||欢迎|||
+交际用语|||礼貌与社交|||Por favor|||请|||
+交际用语|||礼貌与社交|||Gracias / Muchas gracias|||谢谢 / 非常感谢|||
+交际用语|||礼貌与社交|||De nada / No hay de qué|||不客气|||
+交际用语|||礼貌与社交|||Perdón / Perdona / Perdone|||对不起（随意 / 你 / 您）|||
+交际用语|||礼貌与社交|||Lo siento (mucho)|||很抱歉|||
+交际用语|||礼貌与社交|||Disculpa / Disculpe|||打扰了、劳驾|||
+交际用语|||礼貌与社交|||Con permiso|||借过|||
+交际用语|||礼貌与社交|||No pasa nada|||没关系|||
+交际用语|||礼貌与社交|||Vale / De acuerdo / Claro (que sí)|||好、行、当然|||
+交际用语|||礼貌与社交|||¡Salud!|||干杯；保重|||
+交际用语|||礼貌与社交|||¡Suerte!|||祝好运|||
+交际用语|||礼貌与社交|||Felicidades|||恭喜|||
+交际用语|||礼貌与社交|||Feliz cumpleaños|||生日快乐|||
+交际用语|||礼貌与社交|||¡Que aproveche!|||请慢用（西班牙）|||
+交际用语|||礼貌与社交|||Buen provecho|||请慢用（拉美）|||
+交际用语|||课堂用语|||¿Cómo se dice ... en español?|||这个用西班牙语怎么说？|||
+交际用语|||课堂用语|||¿Qué significa ...?|||……是什么意思？|||
+交际用语|||课堂用语|||Significa...|||意思是……|||
+交际用语|||课堂用语|||No entiendo.|||我没听懂。|||
+交际用语|||课堂用语|||¿Puedes repetir?|||能重复一下吗？|||
+交际用语|||课堂用语|||¿Más despacio, por favor?|||能慢一点吗？|||
+交际用语|||课堂用语|||¿Cómo se escribe?|||怎么拼写？|||
+交际用语|||课堂用语|||Tengo una pregunta.|||我有一个问题。|||
+交际用语|||祝福与虚拟式入门|||¡Que te vaya bien!|||祝你顺利|||
+交际用语|||祝福与虚拟式入门|||¡Que tengas un buen día!|||祝你有美好的一天|||
+交际用语|||祝福与虚拟式入门|||¡Que tengas suerte!|||祝你好运|||
+交际用语|||祝福与虚拟式入门|||¡Que tengas cuidado!|||保重|||
+交际用语|||祝福与虚拟式入门|||¡Ojalá (que) ...!|||但愿……|||
+交际用语|||祝福与虚拟式入门|||Ojalá no llueva.|||但愿别下雨。|||
+数字时间|||数字|||0–20|||cero, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince, dieciséis, diecisiete, dieciocho, diecinueve, veinte|||
+数字时间|||数字|||21–29|||veintiuno, veintidós, veintitrés, veinticuatro, veinticinco, veintiséis, veintisiete, veintiocho, veintinueve|||一个词
+数字时间|||数字|||整十|||treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa|||
+数字时间|||数字|||31–99|||treinta y uno, cuarenta y dos, noventa y nueve…|||y 连接
+数字时间|||数字|||百以上|||cien (100) / ciento (ciento uno) / doscientos / trescientos / mil (1000)|||
+数字时间|||数字|||用法|||21 = veintiún libros；un euro / una euro；un libro / una mesa|||
+数字时间|||序数|||primero/primera|||第一|||
+数字时间|||序数|||segundo|||第二|||
+数字时间|||序数|||tercero|||第三|||
+数字时间|||序数|||cuarto|||第四|||
+数字时间|||序数|||quinto|||第五|||
+数字时间|||序数|||sexto|||第六|||
+数字时间|||序数|||séptimo|||第七|||
+数字时间|||序数|||octavo|||第八|||
+数字时间|||序数|||noveno|||第九|||
+数字时间|||序数|||décimo|||第十|||修饰阳性单数：el primer día, el tercer piso
+数字时间|||星期月份季节|||lunes|||星期一|||
+数字时间|||星期月份季节|||martes|||星期二|||
+数字时间|||星期月份季节|||miércoles|||星期三|||
+数字时间|||星期月份季节|||jueves|||星期四|||
+数字时间|||星期月份季节|||viernes|||星期五|||
+数字时间|||星期月份季节|||sábado|||星期六|||
+数字时间|||星期月份季节|||domingo|||星期日|||
+数字时间|||星期月份季节|||enero|||一月|||
+数字时间|||星期月份季节|||febrero|||二月|||
+数字时间|||星期月份季节|||marzo|||三月|||
+数字时间|||星期月份季节|||abril|||四月|||
+数字时间|||星期月份季节|||mayo|||五月|||
+数字时间|||星期月份季节|||junio|||六月|||
+数字时间|||星期月份季节|||julio|||七月|||
+数字时间|||星期月份季节|||agosto|||八月|||
+数字时间|||星期月份季节|||septiembre|||九月|||
+数字时间|||星期月份季节|||octubre|||十月|||
+数字时间|||星期月份季节|||noviembre|||十一月|||
+数字时间|||星期月份季节|||diciembre|||十二月|||
+数字时间|||星期月份季节|||la primavera|||春天|||
+数字时间|||星期月份季节|||el verano|||夏天|||
+数字时间|||星期月份季节|||el otoño|||秋天|||
+数字时间|||星期月份季节|||el invierno|||冬天|||
+数字时间|||时间表达|||¿Qué hora es?|||现在几点？|||
+数字时间|||时间表达|||Es la una. / Son las dos.|||一点 / 两点|||“一点”用单数
+数字时间|||时间表达|||Son las tres y cuarto / y media|||三点一刻 / 三点半|||
+数字时间|||时间表达|||Son las cinco menos cuarto|||差一刻五点（4:45）|||
+数字时间|||时间表达|||Son las dos y diez|||两点十分|||
+数字时间|||时间表达|||a las tres / a la una|||在三点 / 在一点|||
+数字时间|||时间表达|||¿A qué hora...?|||几点的……？|||
+数字时间|||时间表达|||de la mañana / de la tarde / de la noche|||上午 / 下午 / 晚上|||
+数字时间|||时间表达|||por la mañana / por la tarde / por la noche|||在上午 / 下午 / 晚上|||习惯时段
+数字时间|||时间表达|||en punto|||整点|||
+数字时间|||时间表达|||esta mañana / esta tarde / esta noche|||今天早上 / 下午 / 晚上|||
+数字时间|||日期与时间词|||¿Qué día es hoy? — Hoy es lunes.|||今天星期几？——今天星期一。|||
+数字时间|||日期与时间词|||Hoy es el cinco de mayo.|||今天是五月五日。|||日 + de + 月
+数字时间|||日期与时间词|||Hoy / Mañana / Ayer / Pasado mañana / Anteayer|||今天 / 明天 / 昨天 / 后天 / 前天|||
+数字时间|||日期与时间词|||ahora, luego, después, antes, siempre, nunca, a veces, ya, todavía, casi|||现在、然后、之后、以前、总是、从不、有时、已经、还、几乎|||
+数字时间|||日期与时间词|||la semana que viene|||下周|||
+数字时间|||日期与时间词|||el mes pasado|||上个月|||
+数字时间|||日期与时间词|||el año próximo|||明年|||
+数字时间|||日期与时间词|||el fin de semana|||周末|||
+数字时间|||日期与时间词|||el día / la semana / el mes / el año / la hora / el minuto|||天 / 周 / 月 / 年 / 小时 / 分钟|||
+动词搭配|||核心12动词|||ser|||ser de + 地点/来源；ser + 职业/国籍/形容词；ser + 时间（Son las dos.）|||
+动词搭配|||核心12动词|||estar|||estar en + 地点；estar + 状态/情绪；estar de acuerdo 同意|||
+动词搭配|||核心12动词|||tener|||tener años；tener hambre / sed / sueño / frío / calor / miedo / prisa / razón / ganas de + inf；tener que + inf|||
+动词搭配|||核心12动词|||haber|||hay（有，存在）；hay que + inf（必须）；no hay de qué|||
+动词搭配|||核心12动词|||ir|||ir a + 地点；ir a + inf（将要做）；ir en coche / en autobús / a pie；ir de compras / de excursión；ir al cine|||
+动词搭配|||核心12动词|||venir|||venir de + 地点；venir a + 地点|||
+动词搭配|||核心12动词|||hacer|||hacer la compra / deporte / ejercicio / la cama / caso / una pregunta / los deberes / la comida / un viaje / una foto / una fiesta；hacer frío / calor / sol / viento|||
+动词搭配|||核心12动词|||poder|||poder + 不定式|||
+动词搭配|||核心12动词|||querer|||querer + 不定式；querer + 名词|||
+动词搭配|||核心12动词|||deber|||deber + 不定式|||
+动词搭配|||核心12动词|||gustar|||me / te / le gusta(n)；me encanta(n)；me interesa(n)；me duele(n)；me parece (que)|||
+动词搭配|||核心12动词|||hablar|||hablar español；hablar con + 人；hablar de + 话题；hablar por teléfono|||
+动词搭配|||常用动词表|||日常动作|||comer, beber, tomar (un café), desayunar, cenar, dormir, despertarse, levantarse, ducharse, lavarse, vestirse, acostarse, descansar, trabajar, estudiar, aprender, leer, escribir, escuchar, ver, mirar, hablar, decir, preguntar, contestar, entender / comprender, saber, conocer, pensar, creer|||
+动词搭配|||常用动词表|||移动|||ir, venir, llegar, salir, entrar, volver, regresar, subir, bajar, pasar, caminar, correr, nadar, viajar, conducir, coger / tomar (el autobús)|||
+动词搭配|||常用动词表|||生活与交易|||comprar, vender, pagar, costar, valer, buscar, encontrar, pedir, dar, llevar / traer, abrir, cerrar, empezar / comenzar, terminar / acabar, poner, quitar, usar / utilizar, necesitar, llevar (ropa / gafas)|||
+动词搭配|||常用动词表|||喜好与感觉|||gustar, encantar, interesar, importar, doler, apetecer, preferir, odiar, amar, querer, esperar, sentir|||
+动词搭配|||常用动词表|||其他高频|||llamar, llamarse, ayudar, escuchar, tocar (乐器), jugar (al fútbol), practicar, descansar, aparcar, visitar, quedar (con alguien), invitar, celebrar|||
+动词搭配|||动词+介词|||ir a + 地点/inf|||去…／将要做|||
+动词搭配|||动词+介词|||venir de|||从…来|||
+动词搭配|||动词+介词|||volver a + inf|||再次做|||
+动词搭配|||动词+介词|||empezar a + inf|||开始做|||
+动词搭配|||动词+介词|||terminar de / acabar de + inf|||做完／刚做完|||
+动词搭配|||动词+介词|||dejar de + inf|||停止做|||
+动词搭配|||动词+介词|||aprender a / enseñar a / ayudar a + inf|||学着做 / 教做 / 帮着做|||
+动词搭配|||动词+介词|||tener que / hay que / deber + inf|||必须 / 得 / 应该|||
+动词搭配|||动词+介词|||pensar en|||想着|||
+动词搭配|||动词+介词|||contar con|||依靠、算上|||
+动词搭配|||动词+介词|||depender de|||取决于|||
+动词搭配|||动词+介词|||confiar en|||信任|||
+动词搭配|||动词+介词|||interessarse por|||对…感兴趣|||
+动词搭配|||动词+介词|||preocuparse por|||担心|||
+动词搭配|||动词+介词|||acordarse de|||记得|||
+动词搭配|||动词+介词|||olvidarse de|||忘记|||
+动词搭配|||动词+介词|||casarse con|||和…结婚|||
+动词搭配|||动词+介词|||enamorarse de|||爱上|||
+动词搭配|||动词+介词|||llegar a|||到达|||
+动词搭配|||动词+介词|||salir de|||从…出去|||
+动词搭配|||动词+介词|||entrar en|||进入|||
+动词搭配|||动词+介词|||subir a / bajar de|||上（车）/ 下（车）|||
+动词搭配|||动词+介词|||pasar por|||经过|||
+动词搭配|||动词+介词|||dar con|||找到、碰上|||
+动词搭配|||动词+介词|||quedar con|||和…约好|||
+动词搭配|||动词+介词|||quedar en|||约定…|||
+动词搭配|||动词+介词|||jugar a + 运动/游戏|||玩（球）|||
+动词搭配|||动词+介词|||tocar + 乐器|||弹奏（el piano, la guitarra）|||
+动词搭配|||动词+介词|||antes de / después de + inf|||在…之前／之后|||
+动词搭配|||动词+介词|||al + inf|||一…就（Al llegar, ...）|||
+动词搭配|||动词+介词|||sin + inf / para + inf / por + inf|||不…／为了…／因为…|||
+动词搭配|||动词+名词固定搭配|||hacer|||la compra, la comida, la cama, la mesa(→poner), deporte, ejercicio, caso, una pregunta, los deberes, un viaje, una foto, una fiesta, un examen, planes|||
+动词搭配|||动词+名词固定搭配|||tener|||hambre, sed, sueño, frío, calor, miedo, prisa, razón, ganas de, ... años, cuidado|||
+动词搭配|||动词+名词固定搭配|||dar|||un paseo 散步, las gracias 道谢, una vuelta 兜一圈, clase 上课, una mano(→echar)|||
+动词搭配|||动词+名词固定搭配|||echar|||una mano 帮一把, de menos 想念, un vistazo 看一眼|||
+动词搭配|||动词+名词固定搭配|||poner|||la mesa 摆桌, la música, la televisión|||
+动词搭配|||动词+名词固定搭配|||tomar|||un café / algo 喝点东西, el sol 晒太阳, apuntes 记笔记, una decisión|||
+动词搭配|||动词+名词固定搭配|||pedir|||perdón 道歉, la cuenta 买单, ayuda 求助, un favor|||
+动词搭配|||动词+名词固定搭配|||pagar|||la cuenta, en efectivo 现金, con tarjeta 刷卡|||
+动词搭配|||动词+名词固定搭配|||llevar|||ropa, gafas, paraguas, prisa(→tener)|||
+动词搭配|||动词+名词固定搭配|||jugar|||al fútbol, al tenis, al baloncesto, a las cartas, con + 人|||
+动词搭配|||数量与容器|||un vaso de agua|||一杯水|||
+动词搭配|||数量与容器|||una taza de café|||一杯咖啡|||
+动词搭配|||数量与容器|||una botella de vino|||一瓶酒|||
+动词搭配|||数量与容器|||un litro de leche|||一升牛奶|||
+动词搭配|||数量与容器|||un kilo de naranjas|||一公斤橙子|||
+动词搭配|||数量与容器|||medio kilo de pan|||半公斤面包|||
+动词搭配|||数量与容器|||una barra de pan|||一条面包|||
+动词搭配|||数量与容器|||un paquete de galletas|||一包饼干|||
+动词搭配|||数量与容器|||un plato de sopa|||一盘汤|||
+动词搭配|||数量与容器|||una lata de refresco|||一罐汽水|||
+动词搭配|||数量与容器|||un trozo de tarta|||一块蛋糕|||
+动词搭配|||数量与容器|||un montón de|||很多|||
+主题词汇|||家庭与人|||la familia, el padre, la madre, los padres, el hijo, la hija, el hermano, la hermana, los hermanos, el abuelo, la abuela, el tío, la tía, el primo, la prima, el marido / el esposo, la mujer / la esposa, el novio, la novia, el amigo, la amiga, el chico, la chica, la gente, el vecino, el niño, la niña, el bebé|||家庭与人|||
+主题词汇|||身体|||la cabeza, el pelo, la cara, el ojo, la nariz, la boca, la oreja, el diente, el cuello, el brazo, la mano, el dedo, la pierna, el pie, el estómago, la espalda, el corazón|||身体|||
+主题词汇|||住房与家具|||la casa, el piso / el apartamento, la habitación, el dormitorio, la cocina, el baño, el salón, el comedor, la puerta, la ventana, la pared, el suelo, la mesa, la silla, la cama, el sofá, el armario, la nevera / el frigorífico, el horno, la ducha, el espejo, la llave, el jardín, la escalera|||住房与家具|||
+主题词汇|||食物与饮料|||el pan, el agua, la leche, el café, el té, el zumo (拉美 jugo), la cerveza, el vino, la carne, el pollo, el pescado, el huevo, la fruta, la manzana, la naranja, el plátano, la uva, la verdura, la ensalada, la patata, el arroz, la pasta, la sopa, el queso, el jamón, el azúcar, la sal, el aceite, el plato, el vaso, la taza, el tenedor, el cuchillo, la cuchara, la servilleta；餐次：el desayuno, el almuerzo / la comida, la cena, la merienda|||食物与饮料|||
+主题词汇|||服装与颜色|||la ropa, la camisa, la camiseta, el pantalón, la falda, el vestido, el jersey, la chaqueta, el abrigo, los zapatos, las deportivas, los calcetines, el sombrero, la gorra, el bolso, las gafas, el paraguas；颜色：rojo, azul, verde, amarillo, negro, blanco, gris, naranja, rosa, marrón, morado, violeta|||服装与颜色|||
+主题词汇|||城市与场所|||la ciudad, el pueblo, el barrio, la calle, la plaza, el parque, la tienda, el supermercado, el mercado, el banco, la farmacia, el hospital, el centro de salud, la escuela, el colegio, el instituto, la universidad, la biblioteca, la estación, el aeropuerto, el hotel, el restaurante, el bar, la cafetería, el cine, el teatro, el museo, la iglesia, el centro comercial, la oficina|||城市与场所|||
+主题词汇|||交通|||el coche (拉美 carro), el autobús, el tren, el metro, el avión, el barco, la bicicleta, el taxi, la moto, la gasolina, el billete, la parada, el semáforo, la carretera|||交通|||
+主题词汇|||天气与季节|||hace sol / hace frío / hace calor / hace viento / llueve / nieva / está nublado / hay niebla；el sol, la lluvia, la nieve, el viento, la nube, el calor, el frío, la temperatura, el tiempo|||天气与季节|||
+主题词汇|||学习与文具|||la clase, el aula, el libro, el cuaderno, el lápiz, el bolígrafo, la goma, la regla, la mochila, el examen, la nota, la pregunta, la respuesta, la tarea, la asignatura / la materia, el idioma / la lengua, la palabra, la frase, el deber|||学习与文具|||
+主题词汇|||职业与工作|||el profesor / la profesora, el médico / la médica, el enfermero, el estudiante, el abogado, el ingeniero, el cocinero, el camarero, el dependiente, el conductor, el policía, el bombero, el periodista, el escritor, el panadero；工作：el trabajo, la oficina, el horario, el sueldo, el jefe, la empresa, la reunión, el compañero|||职业与工作|||
+主题词汇|||休闲与运动|||el deporte, el fútbol, el baloncesto, la natación, el tenis, el gimnasio, el cine, la música, la canción, la guitarra, el piano, la fiesta, el baile, el libro, el juego, el tiempo libre；活动：correr, nadar, bailar, cantar, leer, viajar, ir de compras, ir al cine, ir de excursión, escuchar música, ver la tele, jugar al fútbol, salir con amigos|||休闲与运动|||
+主题词汇|||购物与钱|||el dinero, el euro, el precio, la cuenta, el cambio, la tarjeta, el efectivo, la caja, la oferta, la talla, el color, el regalo, la bolsa；句型：¿Cuánto cuesta? / ¿Cuánto es? / ¿Cuánto vale? — Cuesta diez euros. / Es barato / caro.|||购物与钱|||
+主题词汇|||常用形容词|||grande, pequeño, nuevo, viejo, bueno, malo, bonito, feo, alto, bajo, largo, corto, guapo, simpático, amable, divertido, aburrido, contento, feliz, triste, cansado, ocupado, abierto, cerrado, limpio, sucio, fácil, difícil, caro, barato, rápido, lento, caliente, frío, dulce, salado, rico / delicioso, importante, mismo, otro, todo|||常用形容词|||
+主题词汇|||副词与时间数量|||muy, mucho, poco, bastante, demasiado, bien, mal, más, menos, también, tampoco, sí, no, ya, todavía, casi, siempre, nunca, a veces, aquí, allí, cerca, lejos, ahora, luego, después, antes, hoy, ayer, mañana, primero, después, por fin|||副词与时间数量|||
+疑问句型|||疑问词|||qué|||什么|||
+疑问句型|||疑问词|||quién / quiénes|||谁|||
+疑问句型|||疑问词|||dónde|||哪里|||
+疑问句型|||疑问词|||adónde|||去哪里|||
+疑问句型|||疑问词|||de dónde|||从哪里|||
+疑问句型|||疑问词|||cuándo|||何时|||
+疑问句型|||疑问词|||cómo|||怎样|||
+疑问句型|||疑问词|||cuánto / cuánta / cuántos / cuántas|||多少|||
+疑问句型|||疑问词|||cuál / cuáles|||哪个|||
+疑问句型|||疑问词|||por qué|||为什么（答：porque）|||
+疑问句型|||句型框架|||Me llamo ...|||我叫……|||
+疑问句型|||句型框架|||Soy de ... / Vivo en ...|||我来自…… / 我住在……|||
+疑问句型|||句型框架|||Tengo ... años.|||我……岁。|||
+疑问句型|||句型框架|||¿Dónde está ...? — Está en ...|||……在哪里？——在……|||
+疑问句型|||句型框架|||¿Cuánto cuesta? — Cuesta ...|||多少钱？——……钱。|||
+疑问句型|||句型框架|||¿Qué es esto? — Es un / una ...|||这是什么？——是……|||
+疑问句型|||句型框架|||Me gusta(n) ... / Me encanta(n) ...|||我喜欢……|||
+疑问句型|||句型框架|||Voy a + inf|||我将要……|||
+疑问句型|||句型框架|||Quiero / Puedo / Tengo que + inf|||我想 / 能 / 必须……|||
+疑问句型|||句型框架|||¿Tienes ...? — Sí, tengo / No, no tengo.|||你有……吗？——有 / 没有。|||
+疑问句型|||句型框架|||¿Te gusta ...? — Sí, me gusta mucho.|||你喜欢……吗？——很喜欢。|||
+疑问句型|||句型框架|||¿Por qué ...? — Porque ...|||为什么……？——因为……|||
+疑问句型|||句型框架|||¿Cuántos / Cuántas ... hay?|||有多少……？|||
+疑问句型|||句型框架|||¿Qué hora es? / ¿Qué día es hoy?|||现在几点？/ 今天星期几？|||
+疑问句型|||句型框架|||¿Cómo se dice ... en español?|||……用西班牙语怎么说？|||
+疑问句型|||句型框架|||Hay / No hay ...|||有 / 没有……|||
+疑问句型|||句型框架|||Está + 地点 / 状态|||在…… / 处于……状态|||
+疑问句型|||肯定命令式固定表达|||habla, come, escribe, lee, mira, escucha, ven, ve, haz, pon, sal, sé, ten, di, oye|||常见 tú 肯定命令式|||
+疑问句型|||肯定命令式固定表达|||¡Oye!|||喂|||
+疑问句型|||肯定命令式固定表达|||¡Mira!|||你看|||
+疑问句型|||肯定命令式固定表达|||¡Venga!|||来吧、快点|||
+疑问句型|||肯定命令式固定表达|||¡Vamos!|||走吧|||
+疑问句型|||肯定命令式固定表达|||¡Espera!|||等等|||
+疑问句型|||肯定命令式固定表达|||¡Pasa!|||请进|||
+疑问句型|||肯定命令式固定表达|||¡Siéntate!|||请坐|||
+疑问句型|||肯定命令式固定表达|||¡Toma!|||拿着|||
+疑问句型|||肯定命令式固定表达|||¡Dime!|||你说|||
+疑问句型|||肯定命令式固定表达|||¡Hazme un favor!|||帮我个忙|||
+疑问句型|||肯定命令式固定表达|||¡Disculpa!|||抱歉|||
+疑问句型|||肯定命令式固定表达|||No hables. / No te preocupes.|||别说话。/ 别担心。|||否定命令用虚拟式
+介词连词|||介词|||a, de, en, con, sin, por, para, entre, hasta, desde, sobre, bajo, contra, durante, según, hacia|||常用介词|||
+介词连词|||缩合|||a + el = al；de + el = del|||缩合形式|||
+介词连词|||方位短语|||al lado de|||在…旁边|||
+介词连词|||方位短语|||cerca de|||靠近|||
+介词连词|||方位短语|||lejos de|||远离|||
+介词连词|||方位短语|||delante de|||前面|||
+介词连词|||方位短语|||detrás de|||后面|||
+介词连词|||方位短语|||encima de|||上面|||
+介词连词|||方位短语|||debajo de|||下面|||
+介词连词|||方位短语|||a la derecha de|||右边|||
+介词连词|||方位短语|||a la izquierda de|||左边|||
+介词连词|||方位短语|||enfrente de|||对面|||
+介词连词|||方位短语|||alrededor de|||周围|||
+介词连词|||方位短语|||dentro de|||里面|||
+介词连词|||方位短语|||fuera de|||外面|||
+介词连词|||连词|||y（e 在 i/hi 前）；o（u 在 o/ho 前）；pero；sino；porque；como；que；si；cuando；aunque；además|||常用连词|||
+固定短语|||高频固定短语|||por favor|||请|||
+固定短语|||高频固定短语|||de nada|||不客气|||
+固定短语|||高频固定短语|||de repente|||突然|||
+固定短语|||高频固定短语|||en seguida|||马上|||
+固定短语|||高频固定短语|||a menudo|||经常|||
+固定短语|||高频固定短语|||de vez en cuando|||偶尔|||
+固定短语|||高频固定短语|||por supuesto|||当然|||
+固定短语|||高频固定短语|||sin duda|||无疑|||
+固定短语|||高频固定短语|||más o menos|||差不多|||
+固定短语|||高频固定短语|||poco a poco|||一点点|||
+固定短语|||高频固定短语|||a pie|||步行|||
+固定短语|||高频固定短语|||en punto|||整点|||
+固定短语|||高频固定短语|||al final|||最后|||
+固定短语|||高频固定短语|||por fin|||终于|||
+固定短语|||高频固定短语|||por ejemplo|||例如|||
+固定短语|||高频固定短语|||es decir|||也就是说|||
+固定短语|||高频固定短语|||sobre todo|||尤其是|||
+固定短语|||高频固定短语|||por eso|||所以|||
+固定短语|||高频固定短语|||así que|||因此|||
+固定短语|||高频固定短语|||en cambio|||相反|||
+固定短语|||高频固定短语|||al mismo tiempo|||同时|||
+固定短语|||高频固定短语|||todo el mundo|||所有人|||
+固定短语|||高频固定短语|||cada día|||每天|||
+固定短语|||高频固定短语|||todo el día|||整天|||
+固定短语|||高频固定短语|||de acuerdo|||同意|||
+固定短语|||高频固定短语|||a propósito|||顺便说|||
+固定短语|||高频固定短语|||en mi opinión|||我认为|||
+固定短语|||高频固定短语|||por la mañana|||上午|||
+固定短语|||高频固定短语|||a la derecha|||在右边|||
+固定短语|||高频固定短语|||en el centro|||在中间|||
+固定短语|||高频固定短语|||un poco de|||一点|||
+固定短语|||高频固定短语|||mucho gusto|||很高兴认识你|||
+固定短语|||高频固定短语|||hace falta|||需要|||
+三语式句型|||陈述式（现在时）|||Soy estudiante.|||我是学生。|||
+三语式句型|||陈述式（现在时）|||Estoy cansado.|||我累了。|||
+三语式句型|||陈述式（现在时）|||Todos los días me levanto a las siete.|||我每天七点起床。|||
+三语式句型|||陈述式（现在时）|||Voy a viajar a España.|||我要去西班牙旅行。|||
+三语式句型|||陈述式（现在时）|||Me gusta leer.|||我喜欢阅读。|||
+三语式句型|||肯定命令式|||¡Habla más despacio!|||说慢一点！|||
+三语式句型|||肯定命令式|||¡Escúchame!|||听我说！|||
+三语式句型|||肯定命令式|||¡Ven aquí!|||来这里！|||
+三语式句型|||肯定命令式|||¡Hazlo así!|||这样做！|||
+三语式句型|||肯定命令式|||¡Pon la mesa!|||摆桌子！|||
+三语式句型|||肯定命令式|||Pase, por favor.|||请进。|||
+三语式句型|||肯定命令式|||Siéntese.|||请坐。|||
+三语式句型|||肯定命令式|||Espere un momento.|||稍等。|||
+三语式句型|||虚拟式（A1固定框）|||¡Que te vaya bien.|||祝你顺利。|||
+三语式句型|||虚拟式（A1固定框）|||¡Que tengas suerte.|||祝你好运。|||
+三语式句型|||虚拟式（A1固定框）|||¡Que aproveche.|||请慢用。|||
+三语式句型|||虚拟式（A1固定框）|||¡Que no pase nada.|||但愿没事。|||
+三语式句型|||虚拟式（A1固定框）|||Ojalá haga buen tiempo.|||但愿天气好。|||
+三语式句型|||虚拟式（A1固定框）|||Quiero que / No creo que / Es necesario que + 虚拟式|||A2 再深入|||
+自测清单|||A1 自测|||1|||用西班牙语自我介绍 8 句话（姓名、国籍、年龄、住址、职业、家庭、爱好、学习时间）|||
+自测清单|||A1 自测|||2|||说出 1–100 的数字，读时间、日期、价格|||
+自测清单|||A1 自测|||3|||用 ir a + inf 说 5 句下周计划|||
+自测清单|||A1 自测|||4|||用 gustar 说 5 句喜好|||
+自测清单|||A1 自测|||5|||用 tener 说 5 个身体/需求状态（hambre, sed, sueño, frío, prisa）|||
+自测清单|||A1 自测|||6|||用 hay / está 各造 5 句描述房间或城市|||
+自测清单|||A1 自测|||7|||背出 20 个动词 + 介词搭配|||
+自测清单|||A1 自测|||8|||用肯定命令式给出 5 条指令|||
+自测清单|||A1 自测|||9|||用 3 个 "¡Que + 虚拟式" 祝福句|||
+自测清单|||A1 自测|||10|||场景对话：问路、点餐、买东西、打电话各 1 组|||
+`;
+const A1_ITEMS=A1_RAW.trim().split('\n').map(l=>{const p=l.split('|||');return{part:p[0]||'',group:p[1]||'',es:p[2]||'',zh:p[3]||'',note:p[4]||''}}).filter(x=>x.es||x.zh);
+
+/* ================= 固定搭配 ================= */
+const COLLOCATIONS=[
+["tomar una decisión","做出决定","核心"],["hacer una pregunta","提出问题","核心"],["dar un paseo","散步","核心"],["tener en cuenta","考虑到","核心"],["hacer ejercicio","进行锻炼","核心"],["ir de compras","去购物","核心"],["llevar a cabo","执行，实施","核心"],["prestar atención","注意","核心"],["hacer frente a","面对","核心"],["tomar el sol","晒太阳","核心"],["poner en práctica","实践","核心"],["tener miedo","感到害怕","核心"],["hacer un esfuerzo","努力","核心"],["estar de acuerdo","同意","核心"],["tomar una foto","拍照","核心"],["hacer una fiesta","举办派对","核心"],["dar un consejo","给建议","核心"],["hacer caso","听从","核心"],["tener éxito","成功","核心"],["hacer las maletas","收拾行李","核心"],["llevarse bien","相处融洽","核心"],["echar una mano","帮助","核心"],["hacer ruido","制造噪音","核心"],["dar un golpe","打击","核心"],["tener razón","有道理","核心"],["hacer un viaje","旅行","核心"],["poner en orden","整理","核心"],["hacer un trato","达成协议","核心"],["tener cuidado","小心","核心"],["dar la vuelta","转身","核心"],["hacer la cama","整理床铺","核心"],["tomar un descanso","休息","核心"],["dar un paseo en bicicleta","骑自行车散步","核心"],["llevar a alguien a","带某人去","核心"],["hacer la cola","排队","核心"],["tener un problema","遇到问题","核心"],["hacer un saludo","打招呼","核心"],["dar un paso","迈出一步","核心"],["tener lugar","发生","核心"],["poner atención","注意","核心"],["tener paciencia","有耐心","核心"],["hacer un comentario","发表评论","核心"],["dar un ejemplo","举个例子","核心"],["hacer un plan","制定计划","核心"],["tener una idea","有一个想法","核心"],["tomar una siesta","小睡","核心"],["dar la mano","握手","核心"],["tener la culpa","负责","核心"],["hacer una lista","列清单","核心"],["dar un regalo","送礼物","核心"],["tener ganas de","想要","核心"],["hacer una invitación","发出邀请","核心"],["dar la noticia","通知","核心"],["hacer una búsqueda","搜索","核心"],["tener confianza","有信心","核心"],["dar un paseo por","在…散步","核心"],["hacer un análisis","进行分析","核心"],["tener acceso a","有权限进入","核心"],["dar un vistazo","瞥一眼","核心"],["hacer un resumen","做总结","核心"],["tener en mente","考虑到","核心"],["dar un grito","大喊","核心"],["hacer una broma","开玩笑","核心"],["tener un sueño","做梦","核心"],["hacer un anuncio","发布公告","核心"],["dar un suspiro","叹气","核心"],["tener que","需要","核心"],["dar un aviso","发出通知","核心"],["hacer una reserva","预定","核心"],["tener un deseo","有愿望","核心"],["dar un paso atrás","退一步","核心"],["hacer un experimento","进行实验","核心"],["tener una conversación","进行对话","核心"],["hacer una crítica","进行批评","核心"],["tener un impacto","产生影响","核心"],["hacer un diagnóstico","进行诊断","核心"],["tener una reunión","召开会议","核心"],["dar un toque","轻触","核心"],["hacer una descripción","描述","核心"],["tener un encuentro","见面","核心"],["dar un giro","转变","核心"],["hacer un reconocimiento","认可","核心"],["tener un estilo","有风格","核心"],["dar una vuelta","转一圈","核心"],["hacer una comparación","进行比较","核心"],["tener un compromiso","有承诺","核心"],["dar un rendimiento","产出","核心"],["hacer un recorrido","进行巡回","核心"],["tener un efecto","产生效果","核心"],["dar un paso hacia","向…迈进","核心"],["hacer una observación","进行观察","核心"],["tener una meta","有目标","核心"],["dar un apoyo","提供支持","核心"],["tener un enfoque","有方法","核心"],["hacer una propuesta","提出建议","核心"],["tener una ventaja","有优势","核心"],["hacer una elección","做选择","核心"],["tener una imagen","有形象","核心"],["dar una respuesta","回答","核心"],["hacer una opción","选择","核心"],["tener un objetivo","有目标","核心"],["hacer una evaluación","进行评估","核心"],["tener un papel","角色","核心"],["tener una relación","有关系","核心"],["dar un informe","报告","核心"],["tener una experiencia","有经验","核心"],["hacer una advertencia","发出警告","核心"],["tener una solución","有解决方案","核心"],["dar una oportunidad","给予机会","核心"],["hacer un cálculo","进行计算","核心"],["tener una reacción","有反应","核心"],["dar una explicación","解释","核心"],["hacer un progreso","取得进展","核心"],["tener una responsabilidad","有责任","核心"],["hacer una actividad","进行活动","核心"],["dar un saludo","打招呼","核心"],["tener una conexión","有联系","核心"],["dar un empujón","推一把","核心"],["hacer una revisión","进行复习","核心"],["dar un trato","提供待遇","核心"],["tener un desafío","有挑战","核心"],["tener un riesgo","存在风险","核心"],["hacer una presentación","进行演示","核心"],["dar una mirada","看一眼","核心"],["hacer un seguimiento","进行跟进","核心"],["tener una opinión","有看法","核心"],["dar un empuje","推动","核心"],["hacer un ajuste","进行调整","核心"],["tener un momento","有时刻","核心"],["hacer una declaración","进行声明","核心"],["tener una historia","有故事","核心"],["dar un paso adelante","向前迈进","核心"],["tener una visión","有远见","核心"],["dar un toque final","最后润色","核心"],["hacer una conexión","建立联系","核心"],["tener una influencia","有影响力","核心"],["tener una respuesta","有回应","核心"],["dar un enfoque","提出方法","核心"],["hacer una llamada","打电话","核心"],["tener una oportunidad","有机会","核心"],["dar un impulso","给予推动","核心"],["hacer un examen","进行考试","核心"],["dar un mensaje","发送信息","核心"],["tener un sentido","有意义","核心"],["hacer una prueba","进行测试","核心"],["tener un papel","扮演角色","核心"],["hacer un cambio","进行改变","核心"],["tener un valor","有价值","核心"],["tener un interés","有兴趣","核心"],["tener un plan","有计划","核心"],["dar una clave","提供关键","核心"],["tener una idea","有想法","核心"],["tener una opinión","有观点","核心"],
+["probarse algo","试穿某物","购物"],["me queda bien","穿着合适 / 效果好","购物"],["me queda grande","穿着太大","购物"],["me queda pequeño/a","穿着太小","购物"],["me queda ajustado/a","穿着偏紧","购物"],["me queda holgado/a","穿着宽松","购物"],["quedar cómodo/a","穿着舒服","购物"],["favorecer","衬托人、显得好看","购物"],["me lo llevo / me la llevo","我买这件","购物"],["pagar con tarjeta","刷卡","购物"],["estoy buscando...","我在找…","购物"],["¿cuánto cuesta?","多少钱？","购物"],["¿cuánto cuestan?","多少钱？（复数）","购物"],["¿hay algún descuento?","有折扣吗？","购物"],["¿puedo probármelo?","我可以试穿吗？","购物"],["¿dónde están los probadores?","试衣间在哪里？","购物"],["política de devoluciones","退货规定","购物"],["¿puedo cambiarlo si no me queda bien?","如果不合身，可以换吗？","购物"],["¿qué talla lleva / llevo?","您穿什么尺码？/ 我穿什么尺码？","购物"],
+["todos los días","每天","口语"],["a la semana","每周","口语"],["al menos","至少","口语"],["por la noche","在晚上","口语"],["los fines de semana","周末","口语"],["tomar el metro","坐地铁","口语"],["ir a clase","去上课","口语"],["cepillarse los dientes","刷牙","口语"],["peinarse","梳头","口语"],["dormir una siesta","睡午觉","口语"],["ver vídeos","看视频 / 刷视频","口语"],["hace calor","天气热","口语"],["llueve mucho","经常下雨","口语"],["me parece que","我觉得","口语"],["me gusta","我喜欢","口语"],["me encanta","我非常喜欢","口语"],["no hay problema","没问题","口语"],["por supuesto","当然","口语"],["un momentito","稍等","口语"],["¿qué está pasando?","发生了什么？","口语"],
+["de primero / de segundo / de postre","第一道 / 第二道 / 甜点","餐厅"],["plato fuerte","主菜","餐厅"],["le recomiendo","我推荐","餐厅"],["¿le parece bien?","您看可以吗？","餐厅"],
+["¿cómo llegar a...?","怎么去…？","问路"],["caminar derecho / recto","直走","问路"],["a la derecha / a la izquierda","在右边 / 在左边","问路"],["está a pocos pasos","几步路就到","问路"],["cerca de","在…附近","问路"],["enfrente de","在…对面","问路"],["al lado de","在…旁边","问路"],["¿qué hay en...?","…里有什么？","问路"],
+["todo el tiempo","一直","频率"],["casi siempre","几乎总是","频率"],["a menudo","经常","频率"],["rara vez / pocas veces","很少","频率"],["casi nunca","几乎从不","频率"],["como mínimo / al menos","最少","频率"],["como máximo","最多","频率"],
+["soler + inf","习惯做…","语法"]
+];
+
+/* ================= 分类词汇 ================= */
+const VOCAB_DATA=[
+{name:"衣物 Ropa（SOBRE ROPA）",items:[["la camiseta","T恤、短袖上衣","日常常用","Llevo una camiseta blanca. 我穿一件白色T恤。"],["la camisa","衬衫","","¿Tiene esta camisa en azul? 这件衬衫有蓝色的吗？"],["la blusa","女式衬衫、上衣","","Me gusta la blusa rosa. 我喜欢那件粉色女衬衫。"],["el jersey / el suéter","毛衣","jersey 常见于西班牙，suéter 多见于拉美","Hace frío, llevo un jersey. 天冷，我穿一件毛衣。"],["la sudadera","卫衣","","Esta sudadera es muy cómoda. 这件卫衣很舒服。"],["la chaqueta","夹克、短外套","","Estoy buscando una chaqueta para el invierno. 我在找一件冬天穿的夹克。"],["el abrigo","大衣、外套","","Llevo un abrigo negro. 我穿一件黑色大衣。"],["el vestido","连衣裙","","El vestido rojo te queda bien. 这条红裙子很适合你。"],["la falda","短裙","","¿Cuánto cuesta esta falda? 这条裙子多少钱？"],["el pantalón","裤子","常用单数形式","Este pantalón me queda grande. 这条裤子我穿太大。"],["los pantalones vaqueros / los jeans","牛仔裤","vaqueros 常见于西班牙，jeans 常见于拉美","Los pantalones vaqueros son cómodos. 牛仔裤很舒服。"],["los pantalones cortos","短裤","","En verano llevo pantalones cortos. 夏天我穿短裤。"],["el traje","西装、套装","","Lleva un traje elegante. 他穿一套优雅的西装。"],["el uniforme","制服","","Los estudiantes llevan uniforme. 学生们穿制服。"],["el pijama","睡衣","","Duermo con pijama. 我穿睡衣睡觉。"],["la ropa interior","内衣","集合名词","La ropa interior es de algodón. 内衣是棉的。"]]},
+{name:"鞋子和配饰 Zapatos y accesorios",items:[["los zapatos","鞋","","¿Puedo probarme estos zapatos? 我可以试穿这双鞋吗？"],["las zapatillas","运动鞋；也可指拖鞋，依地区而异","","Las zapatillas son para hacer deporte. 运动鞋是运动时穿的。"],["las botas","靴子","","En invierno llevo botas. 冬天我穿靴子。"],["las sandalias","凉鞋","","En verano uso sandalias. 夏天我穿凉鞋。"],["los calcetines","袜子","","Necesito calcetines nuevos. 我需要新袜子。"],["el cinturón","皮带","","Este cinturón es de cuero. 这条皮带是皮的。"],["la gorra (gorre)","棒球帽（有点类似渔夫帽）","","Lleva una gorra azul. 他戴一顶蓝色棒球帽。"],["el sombrero","帽子","","El sombrero es para el sol. 帽子是遮阳的。"],["la bufanda","围巾","","Hace frío, ponte la bufanda. 天冷，围上围巾。"],["los guantes","手套","","Llevo guantes en invierno. 冬天我戴手套。"],["las gafas","眼镜","","Llevo gafas para leer. 我戴眼镜看书。"],["el bolso","手提包","","¡Qué bonito bolso! 这个包真好看！"],["la mochila","双肩包","","Mi mochila es grande. 我的双肩包很大。"]]},
+{name:"面料与风格 Tela y estilo",items:[["caro / barato","贵 / 便宜","价格","¿Cuánto cuesta? — Cuesta cuarenta euros. 多少钱？——四十欧元。"],["grueso, sa","厚的","面料","La tela es gruesa. 面料是厚的。"],["delgado, da / ligero, ra","轻薄的","面料","La tela es ligera. 面料是轻薄的。"],["cómodo, da","舒适的","面料","Este pantalón es cómodo. 这条裤子很舒服。"],["moderno","现代的","风格","El estilo es moderno. 风格很现代。"],["dulce","甜美的","风格","Es un estilo dulce. 是甜美的风格。"],["casual","休闲的","风格","Me gusta el estilo casual. 我喜欢休闲风格。"],["original","创新的","风格","Es un diseño original. 这是创新的设计。"],["elegante","优雅的","风格","El traje es elegante. 西装很优雅。"],["deportivo","运动风的","风格","Las zapatillas son deportivas. 运动鞋是运动风的。"]]},
+{name:"合身与穿着效果 Quedar",items:[["quedar bien","穿着合适 / 效果好","","Me queda bien. 我穿着合适。"],["quedar grande","穿着太大","","Me queda grande. 我穿着太大。"],["quedar pequeño/a","穿着太小","","Me queda pequeño. 我穿着太小。"],["quedar ajustado/a","穿着偏紧","","Me queda un poco ajustado. 我穿着有点紧。"],["quedar holgado/a","穿着宽松","","Me queda holgado. 我穿着宽松。"],["favorecer","衬托人、显得好看","","El rojo te favorece. 红色很衬你。"],["quedar cómodo/a","穿着舒服","","Me queda cómodo. 我穿着舒服。"],["¿qué talla es / llevo?","这是几号？我穿几码？","尺码","¿Qué talla es? — Llevo la talla M. 这是几号？——我穿 M 码。"],["llevo la talla M","我穿 M 码","尺码","Llevo la talla M. 我穿 M 码。"]]},
+{name:"频率词 Frecuencia",items:[["todo el tiempo","一直","","Trabaja todo el tiempo. 他一直工作。"],["siempre","总是","","Siempre desayuno en casa. 我总是在家吃早餐。"],["casi siempre","几乎总是","","Casi siempre voy a clase en metro. 我几乎总是坐地铁去上课。"],["normalmente / generalmente","一般","","Normalmente me despierto a las siete. 我一般七点起床。"],["a menudo / frecuentemente / soler + inf","经常 / 习惯做","soler + inf 表示习惯做","A menudo almuerzo con compañeros. / Suelo hacer ejercicio los martes. 我经常和同学吃午饭。/ 我习惯周二锻炼。"],["a veces","有时","","A veces veo vídeos antes de dormir. 我有时睡前看视频。"],["rara vez / pocas veces","很少","","Rara vez llego tarde. 我很少迟到。"],["casi no","几乎不","","Casi no leo antes de dormir. 我睡前几乎不看书。"],["casi nunca","几乎从不","","Casi nunca bebo café. 我几乎从不喝咖啡。"],["nunca","从不","","Nunca como carne. 我从不吃肉。"],["al menos / como mínimo","最少","","Al menos hago ejercicio una vez a la semana. 我一周至少锻炼一次。"],["como máximo","最多","","Como máximo duermo ocho horas. 我最多睡八个小时。"]]},
+{name:"颜色 Color",items:[["blanco / blanca","白色"],["negro / negra","黑色"],["rojo / roja","红色"],["azul","蓝色"],["verde","绿色"],["amarillo / amarilla","黄色"],["gris","灰色"],["marrón","棕色"],["beige","米色"],["rosa","粉色"],["morado","紫色"],["naranja","橙色"]]},
+{name:"数字 Números",items:[["uno","一"],["dos","二"],["tres","三"],["cuatro","四"],["cinco","五"],["seis","六"],["siete","七"],["ocho","八"],["nueve","九"],["diez","十"],["cien(ciento)","百"],["mil","千"],["cero","零"]]},
+{name:"时间 Tiempo",items:[["hoy","今天"],["mañana","明天"],["ayer","昨天"],["anteayer","前天"],["pasado mañana","后天"],["semana","星期"],["lunes","星期一"],["martes","星期二"],["miércoles","星期三"],["jueves","星期四"],["viernes","星期五"],["sábado","星期六"],["domingo","星期日"],["enero","一月"],["febrero","二月"],["marzo","三月"],["abril","四月"],["mayo","五月"],["junio","六月"],["julio","七月"],["agosto","八月"],["septiembre","九月"],["octubre","十月"],["noviembre","十一月"],["diciembre","十二月"],["la primavera","春天"],["el verano","夏天"],["el otoño","秋天"],["el invierno","冬天"],["la hora","小时"],["el minuto","分钟"],["el fin de semana","周末"]]},
+{name:"国家 Países",items:[["España","西班牙"],["China","中国"],["Japón","日本"],["Estados Unidos","美国"],["Francia","法国"],["Inglaterra","英国"],["Alemania","德国"],["Italia","意大利"],["Portugal","葡萄牙"],["México","墨西哥"],["Argentina","阿根廷"],["Brasil","巴西"],["Cuba","古巴"],["Rusia","俄罗斯"],["Corea","韩国"]]},
+{name:"饮食 Comida",items:[["el pan","面包"],["el agua","水"],["la leche","牛奶"],["el café","咖啡"],["el té","茶"],["el zumo","果汁"],["la cerveza","啤酒"],["el vino","葡萄酒"],["la carne","肉"],["el pollo","鸡肉"],["el pescado","鱼"],["el huevo","鸡蛋"],["la fruta","水果"],["la manzana","苹果"],["la naranja","橙子"],["el plátano","香蕉"],["la verdura","蔬菜"],["la ensalada","沙拉"],["la patata","土豆"],["el arroz","米饭"],["la pasta","意面"],["la sopa","汤"],["el queso","奶酪"],["el jamón","火腿"],["el azúcar","糖"],["la sal","盐"],["el aceite","油"],["el desayuno","早餐"],["el almuerzo / la comida","午餐"],["la cena","晚餐"]]},
+{name:"居住与城市",items:[["la casa","房子"],["el piso / el apartamento","公寓"],["la habitación","房间"],["la cocina","厨房"],["el baño","浴室"],["el salón","客厅"],["la puerta","门"],["la ventana","窗户"],["la mesa","桌子"],["la silla","椅子"],["la cama","床"],["el sofá","沙发"],["la calle","街道"],["la plaza","广场"],["el parque","公园"],["la tienda","商店"],["el supermercado","超市"],["el banco","银行"],["la farmacia","药店"],["el hospital","医院"],["la escuela","学校"],["la universidad","大学"],["la biblioteca","图书馆"],["la estación","车站"],["el aeropuerto","机场"],["el hotel","酒店"],["el restaurante","餐厅"],["el cine","电影院"],["el museo","博物馆"]]},
+{name:"常用形容词",items:[["grande","大"],["pequeño","小"],["nuevo","新"],["viejo","旧"],["bueno","好"],["malo","坏"],["bonito","漂亮"],["feo","丑"],["alto","高"],["bajo","矮"],["largo","长"],["corto","短"],["guapo","帅"],["simpático","友善"],["amable","亲切"],["divertido","有趣"],["aburrido","无聊"],["contento","高兴"],["feliz","幸福"],["triste","难过"],["cansado","累"],["ocupado","忙"],["abierto","开"],["cerrado","关"],["limpio","干净"],["sucio","脏"],["fácil","容易"],["difícil","难"],["caro","贵"],["barato","便宜"],["rápido","快"],["lento","慢"],["caliente","热"],["frío","冷"],["dulce","甜"],["salado","咸"],["rico / delicioso","好吃"],["importante","重要"]]}
+];
+
+/* 只把“真正的西语↔中文词条”放进测验池：排除自测清单、整列词表、以及中西字段写反的行 */
+const RE_CJK=/[\u4e00-\u9fa5]/;
+const RE_LAT=/[a-záéíóúüñ¿¡]/i;
+const A1_QUIZ=A1_ITEMS.filter(x=>{
+  if(!x.es||!x.zh)return false;
+  if(x.part==='自测清单')return false;
+  if(x.es.length>40||x.zh.length>40)return false;
+  if(!RE_LAT.test(x.es))return false;
+  if(!RE_CJK.test(x.zh))return false;
+  const latinInZh=(x.zh.match(/[a-záéíóúüñ]/gi)||[]).length;
+  if(latinInZh>4)return false;
+  return true;
+});
+const VOCAB_ALL=VOCAB_DATA.flatMap(cat=>cat.items.map(it=>({es:it[0],zh:it[1],note:it[2]||'',ex:it[3]||'',cat:cat.name})));
+function getPool(src){
+  const out=[],seen=new Set();
+  const add=(es,zh)=>{const k=(es+'||'+zh).toLowerCase();if(seen.has(k))return;seen.add(k);out.push({es,zh})};
+  if(src==='all'||src==='a1')A1_QUIZ.forEach(x=>add(x.es,x.zh));
+  if(src==='all'||src==='colloc')COLLOCATIONS.forEach(c=>add(c[0],c[1]));
+  if(src==='all'||src==='vocab')VOCAB_ALL.forEach(v=>add(v.es,v.zh));
+  return out;
+}
+
+/* ================= Tab 切换 ================= */
+$$('nav button').forEach(btn=>btn.addEventListener('click',()=>{
+  $$('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  $$('.tab').forEach(t=>t.classList.remove('active'));$('#tab-'+btn.dataset.tab).classList.add('active');
+}));
+
+/* ================= A1 总表 ================= */
+const a1List=$('#a1List'),a1Parts=$('#a1Parts'),a1Search=$('#a1Search'),a1Count=$('#a1Count');
+let currentA1Part='全部',allA1Open=false;
+const a1PartNames=['全部',...new Set(A1_ITEMS.map(x=>x.part))];
+a1Parts.innerHTML=a1PartNames.map(p=>`<button class="chip ${p==='全部'?'active':''}" data-part="${esc(p)}">${esc(p)}</button>`).join('');
+function renderA1(filter=''){
+  const f=filter.toLowerCase().trim();
+  const list=A1_ITEMS.filter(x=>{
+    if(currentA1Part!=='全部'&&x.part!==currentA1Part)return false;
+    return !f||x.es.toLowerCase().includes(f)||x.zh.includes(f)||x.note.includes(f)||x.group.includes(f);
+  });
+  a1Count.textContent=list.length;$('#navA1').textContent=A1_ITEMS.length;
+  if(!list.length){a1List.innerHTML='<div class="empty">😕 没有找到匹配的 A1 内容</div>';return}
+  const groups=[];const map=new Map();
+  list.forEach(x=>{const k=x.part+'|||'+x.group;if(!map.has(k)){map.set(k,[]);groups.push(k)}map.get(k).push(x)});
+  a1List.innerHTML=groups.map(k=>{
+    const [part,group]=k.split('|||');const items=map.get(k);
+    return `<h3 class="a1-group-title">${esc(part)} · ${esc(group)}</h3><div class="grid">`+
+      items.map(x=>`<div class="card ${allA1Open?'open':''}"><div class="card-top"><span class="cat-tag">${esc(part)}</span><button class="spk" data-say="${esc(x.es)}">🔊</button></div><div class="es">${esc(x.es)}</div><div class="zh">${esc(x.zh)}</div>${x.note?`<div class="note">📌 ${esc(x.note)}</div>`:''}</div>`).join('')+`</div>`;
+  }).join('');
+}
+a1List.addEventListener('click',e=>{if(e.target.closest('.spk'))return;const c=e.target.closest('.card');if(c)c.classList.toggle('open')});
+a1Search.addEventListener('input',e=>renderA1(e.target.value));
+a1Parts.addEventListener('click',e=>{const ch=e.target.closest('.chip');if(!ch)return;$$('.chip',a1Parts).forEach(c=>c.classList.remove('active'));ch.classList.add('active');currentA1Part=ch.dataset.part;renderA1(a1Search.value)});
+$('#toggleAllA1').addEventListener('click',()=>{allA1Open=!allA1Open;$$('#a1List .card').forEach(c=>c.classList.toggle('open',allA1Open))});
+
+/* ================= 固定搭配 ================= */
+const collocGrid=$('#collocGrid'),collocCount=$('#collocCount'),collocSearch=$('#collocSearch'),collocCats=$('#collocCats');
+let collocCat='全部',allCollocOpen=false;
+const collocCatNames=['全部',...new Set(COLLOCATIONS.map(c=>c[2]))];
+collocCats.innerHTML=collocCatNames.map(c=>`<button class="chip ${c==='全部'?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+function renderCollocations(filter=''){
+  const f=filter.toLowerCase().trim();
+  const list=COLLOCATIONS.filter(c=>{
+    if(collocCat!=='全部'&&c[2]!==collocCat)return false;
+    return !f||c[0].toLowerCase().includes(f)||c[1].includes(f);
+  });
+  collocCount.textContent=list.length;$('#navColloc').textContent=COLLOCATIONS.length;
+  if(!list.length){collocGrid.innerHTML='<div class="empty">😕 没有找到匹配的搭配</div>';return}
+  collocGrid.innerHTML=list.map(c=>`<div class="card ${allCollocOpen?'open':''}"><div class="card-top"><span class="cat-tag">${esc(c[2])}</span><button class="spk" data-say="${esc(c[0])}">🔊</button></div><div class="es">${esc(c[0])}</div><div class="zh">${esc(c[1])}</div></div>`).join('');
+}
+collocGrid.addEventListener('click',e=>{if(e.target.closest('.spk'))return;const c=e.target.closest('.card');if(c)c.classList.toggle('open')});
+collocSearch.addEventListener('input',e=>renderCollocations(e.target.value));
+collocCats.addEventListener('click',e=>{const ch=e.target.closest('.chip');if(!ch)return;$$('.chip',collocCats).forEach(c=>c.classList.remove('active'));ch.classList.add('active');collocCat=ch.dataset.cat;renderCollocations(collocSearch.value)});
+$('#toggleAllColloc').addEventListener('click',()=>{allCollocOpen=!allCollocOpen;$$('#collocGrid .card').forEach(c=>c.classList.toggle('open',allCollocOpen))});
+
+/* ================= 分类词汇 ================= */
+const vocabGrid=$('#vocabGrid'),vocabCount=$('#vocabCount'),vocabSearch=$('#vocabSearch'),categoryBar=$('#categoryBar');
+let currentCategory='all',allVocabOpen=false;
+categoryBar.innerHTML=`<button class="chip active" data-cat="all">全部</button>`+VOCAB_DATA.map((cat,i)=>`<button class="chip" data-cat="${i}">${esc(cat.name)}</button>`).join('');
+function renderVocab(filter=''){
+  const f=filter.toLowerCase().trim(),items=[];
+  VOCAB_DATA.forEach((cat,i)=>{
+    if(currentCategory!=='all'&&String(i)!==currentCategory)return;
+    cat.items.forEach(it=>{
+      const es=it[0],zh=it[1],note=it[2]||'',ex=it[3]||'';
+      if(!f||es.toLowerCase().includes(f)||zh.includes(f)||note.includes(f))items.push({es,zh,note,ex,cat:cat.name});
+    });
+  });
+  vocabCount.textContent=items.length;$('#navVocab').textContent=VOCAB_ALL.length;
+  if(!items.length){vocabGrid.innerHTML='<div class="empty">😕 没有找到匹配的词汇</div>';return}
+  vocabGrid.innerHTML=items.map(v=>`<div class="card ${allVocabOpen?'open':''}"><div class="card-top"><span class="cat-tag">${esc(v.cat)}</span><button class="spk" data-say="${esc(v.es)}">🔊</button></div><div class="es">${esc(v.es)}</div><div class="zh">${esc(v.zh)}</div>${v.note?`<div class="note">📌 ${esc(v.note)}</div>`:''}${v.ex?`<div class="note">例：${esc(v.ex)}</div>`:''}</div>`).join('');
+}
+vocabGrid.addEventListener('click',e=>{if(e.target.closest('.spk'))return;const c=e.target.closest('.card');if(c)c.classList.toggle('open')});
+vocabSearch.addEventListener('input',e=>renderVocab(e.target.value));
+categoryBar.addEventListener('click',e=>{const ch=e.target.closest('.chip');if(!ch)return;$$('.chip',categoryBar).forEach(c=>c.classList.remove('active'));ch.classList.add('active');currentCategory=ch.dataset.cat;renderVocab(vocabSearch.value)});
+$('#toggleAllVocab').addEventListener('click',()=>{allVocabOpen=!allVocabOpen;$$('#vocabGrid .card').forEach(c=>c.classList.toggle('open',allVocabOpen))});
+
+/* ================= 口语话题 ================= */
+const SPEAKING_TOPICS=[
+{id:'t1',title:'Tema 1 · 大学日常',sub:'Conversa respecto a tus actividades en la universidad.',qa:[
+{q:'¿Tienes clases de inglés todos los días?',qZh:'你每天都有英语课吗？',a:'No. Tengo una clase de inglés a la semana. Mi inglés es más o menos. Así que prefiero clases de inglés todos los días.',aZh:'不是。我一周有一节英语课，我英语一般，所以我希望每天都有英语课。'},
+{q:'¿A qué hora te despiertas normalmente?',qZh:'你通常几点起床？',a:'Me despierto a las siete normalmente. A veces, si no tengo clase a primera hora de la mañana, elijo levantarme más tarde.',aZh:'我一般七点起床。有时上午没有早八，我就选择晚点起床。'},
+{q:'¿Después de levantarte, qué haces?',qZh:'你起床之后会做什么？',a:'Primero hago la cama. Luego me cepillo los dientes, me peino y desayuno. Por último, voy a clase.',aZh:'先叠被子，再刷牙、梳头、吃早餐，最后去上课。'},
+{q:'¿Desayunas solo o con compañero?',qZh:'你一个人吃早餐还是和同伴一起吃？',a:'Me gusta desayunar solo. A veces almuerzo con compañeros.',aZh:'我喜欢一个人吃早餐，有时午餐和别人一起吃。'},
+{q:'¿En dónde comes?',qZh:'你在哪里吃饭？',a:'A menudo desayuno y ceno en Songtaoyuan, y almuerzo en Nancaoping frecuentemente porque hay poca gente.',aZh:'我经常在松涛园吃早餐和晚餐，午餐经常在南草坪吃，因为人少。'},
+{q:'¿Después de comer duermes una siesta?',qZh:'你吃完饭会午睡吗？',a:'Sí. Duermo una siesta unos treinta minutos (media hora).',aZh:'是的，我一般睡大概半个小时。'},
+{q:'¿Cuántas veces a la semana haces ejercicio?',qZh:'你一周锻炼几次？',a:'Al menos una vez, normalmente tres veces. Suelo hacer ejercicio los martes, jueves y sábados.',aZh:'最少一次，一般三次，周二、周四、周六。'},
+{q:'¿Sales con tus amigos a pasear los fines de semana?',qZh:'你周末会和朋友们出去散步吗？',a:'A menudo salgo a pasear con mis amigos los miércoles por la noche y los fines de semana. Generalmente tomo el metro para ir a Tianhe o Kecun.',aZh:'我一般在周三晚上和周末和朋友出去逛街，通常坐地铁去天河或客村。'},
+{q:'¿A qué hora te duermes?',qZh:'你几点睡觉？',a:'Me duermo a las once y media, más o menos.',aZh:'我大概十一点半睡觉。'},
+{q:'¿Lees antes de dormir?',qZh:'你睡前会看书吗？',a:'Casi no. Suelo ver vídeos un rato antes de dormir.',aZh:'几乎不，我睡前一般刷会儿视频。'}]},
+{id:'t2',title:'Tema 2 · 气候与环境',sub:'Clima y ambiente.',qa:[
+{q:'¿Cómo es el clima en tu ciudad?',qZh:'你所在城市的天气怎么样？',a:'Yo soy de Guangzhou, hace mucho calor y llueve mucho. Su clima es húmedo en general.',aZh:'我来自广州，这里很热，下很多雨，气候总体湿热。'},
+{q:'¿Hay playas cerca ahí?',qZh:'那里附近有海滩吗？',a:'No, pero en Shenzhen y Zhuhai hay playas muy bellas. Por ejemplo, la playa de Xiaomeisha en Shenzhen y la playa de Yintan en Zhuhai.',aZh:'不是的，不过深圳和珠海有非常漂亮的海滩，比如深圳小梅沙和珠海银滩。'},
+{q:'¿Hay cosas interesantes para viajar ahí?',qZh:'那里有什么好玩的可以旅游吗？',a:'Sí, hay muchos museos, plazas y restaurantes, puedes comprar ropa de moda en las tiendas de plazas del centro de la ciudad, visitar exposiciones de artes y comer mucha comida rica.',aZh:'是的，这里有很多博物馆、广场和餐厅，可以在市中心商店买时尚衣服、参观美术展、吃好吃的。'}]},
+{id:'t3',title:'Tema 3 · 图片描述',sub:'Conversa acerca lo que está pasando en la imagen.',qa:[
+{q:'¿Qué está pasando aquí?',qZh:'这里发生了什么？',a:'Unos niños están cruzando la calle.',aZh:'一些孩子正在过马路。'},
+{q:'¿Qué ropa lleva la señora?',qZh:'这位女士穿着什么衣服？',a:'Lleva una chaqueta roja, falda roja, zapatos negros y una camisa blanca.',aZh:'她穿着红色外套、红色裙子、黑色鞋子和白色衬衫。'},
+{q:'¿Cómo es la señora?',qZh:'这位女士是什么样的？',a:'Es rubia, no muy alta, se ve muy triste, está caminando.',aZh:'她是金发，个子不算很高，看起来十分难过，正在走路。'},
+{q:'¿Qué hay en esta plaza?',qZh:'这个广场上有什么？',a:'Hay señores caminando, una señora bailando, al lado de la señora, hay un gato y un señor que se va a caer.',aZh:'有几位先生在走路，一位女士在跳舞，女士旁边有一只猫，还有一位先生快要摔倒了。'}]},
+{id:'t4',title:'Tema 4 · 餐厅点餐',sub:'Pide algo de comer en el restaurante.',dialogue:[
+{who:'服务员',es:'¿Buenas tardes, de primero qué quiere comer?',zh:'下午好，请问您先来点什么吃？'},{who:'顾客',es:'Quisiera una sopa de papa.',zh:'我想要一份土豆汤。'},{who:'服务员',es:'Muy bien, ¿y de tomar/beber?',zh:'很好，那喝点什么呢？'},{who:'顾客',es:'Un vaso de agua de limón, por favor.',zh:'请给我一杯柠檬水。'},{who:'服务员',es:'¿De segundo quiere arroz o espagueti?',zh:'第二道菜您想要米饭还是意面？'},{who:'顾客',es:'Arroz, por favor.',zh:'麻烦给我米饭。'},{who:'服务员',es:'¿Arroz con huevo?',zh:'鸡蛋饭？'},{who:'顾客',es:'No, sin huevo. No me gusta huevo.',zh:'不要，不加鸡蛋。我不喜欢鸡蛋。'},{who:'服务员',es:'De plato fuerte, le recomiendo la carne de res asada, ¿le parece bien?',zh:'主菜方面，我推荐烤牛肉，您看可以吗？'},{who:'顾客',es:'Gracias, no, mejor los tacos de carne de pollo con salsa verde.',zh:'谢谢，不用了，还是鸡肉塔可配青酱吧。'},{who:'服务员',es:'¿De postre?',zh:'要甜点吗？'},{who:'顾客',es:'Arroz con leche, por favor.',zh:'请给我一份牛奶米饭。'},{who:'服务员',es:'Es muy dulce, ¿no hay problema?',zh:'很甜，没问题吗？'},{who:'顾客',es:'No hay problema, me gusta lo dulce.',zh:'没问题，我喜欢甜的。'},{who:'服务员',es:'Un momentito, por favor.',zh:'稍等。'}]},
+{id:'t5',title:'Tema 5 · 自我介绍与家庭',sub:'Conversa respecto a quién eres y cómo es tu familia.',qa:[
+{q:'Hola, ¿puedes presentarte?',qZh:'你好，可以介绍一下你自己吗？',a:'Hola, me llamo Marisol, soy china y vivo en Guangdong, tengo dieciocho años, soy un poco gorda y no muy alto. Me gusta hacer amigos y no soy nada timido. Me parece que soy bastante abierta, agradable y maja. Me gusta charlar con personas simpáticas, escuchar música y tocar el piano.',aZh:'你好，我叫玛丽索尔，中国人，住在广东，十八岁。我有点胖，个子不算很高。喜欢交朋友，一点都不害羞。我觉得自己挺开朗、友善、好相处。喜欢和和善的人聊天、听音乐、弹钢琴。'},
+{q:'¿Cómo es tu familia?',qZh:'你的家人怎么样？',a:'Mi familia es pequeña, somos cuatro: mi mamá, mi papá, mi hermano y yo. Mi mamá es ama de casa, tiene 40 años y es muy buena cocinera. Mi papá es vendedor, es muy trabajador. Mi hermano es una persona inteligente y tiene cuatro años menos que yo.',aZh:'我家不大，四口人：妈妈、爸爸、弟弟和我。妈妈是家庭主妇，40岁，很会做饭。爸爸是销售员，非常勤劳。弟弟很聪明，比我小四岁。'}]},
+{id:'t6',title:'Tema 6 · 为什么学西语',sub:'Conversa sobre las razones por que estudias español.',qa:[
+{q:'¿Por qué estudias español?',qZh:'你为什么学习西班牙语？',a:'Porque me interesa hablar con personas que no conozco, y me gusta la cultura latinoamericana, me encanta su literatura y gente. Conozco España gracias a la escritora Sanmao. Además me gusta probar comida nueva, la comida latinoamericana no se parece a la comida china o europea. Quiero viajar al mundo latinoamericano descrito por Sanmao y ver las montañas.',aZh:'因为我想和不同的人交流，喜欢拉美文化、文学和人们。我通过三毛认识西班牙。另外喜欢尝试新美食，拉美食物和中餐、欧洲菜都不一样。我想去三毛笔下的拉美世界旅行和看山。'}]},
+{id:'t7',title:'Tema 7 · 服饰与配饰评价',sub:'Conversa acerca de tu opinión de la ropa o accesorios.',qa:[
+{q:'¡Qué bonita bolsa!',qZh:'这个包真好看！',a:'Sí, me gusta mucho porque es grande, puedes meter muchas cosas, y tiene este dibujo muy divertido.',aZh:'我特别喜欢，因为它很大，可以装很多东西，还有这个图案特别有意思。'},
+{q:'¿Es cómodo tu pantalón?',qZh:'你的裤子穿着舒服吗？',a:'Sí, es muy cómodo, lo compro por internet y muy barato, me encanta que no es muy delgado.',aZh:'很舒服，我在网上买的，特别便宜，我很喜欢它不是很薄的料子。'},
+{q:'¿Cómo es la tela de esta camisa?',qZh:'这件衣服的面料怎么样？',a:'La tela es ligera / gruesa y cómoda.',aZh:'面料是轻薄的（厚的）和舒适的。'},
+{q:'¿Cómo te parece el estilo de esta ropa?',qZh:'你觉得这件衣服的风格怎么样？',a:'Me parece que es un estilo dulce y te queda bien.',aZh:'我觉得是温柔甜美的风格，很适合你。'}]},
+{id:'t8',title:'Tema 8 · 地图问答',sub:'Haz preguntas y contestalas sobre lo que hay en el mapa.',qa:[
+{q:'¿Hay una librería cerca del hospital?',qZh:'医院附近有书店吗？',a:'No, pero hay una biblioteca cerca, a tres calles.',aZh:'没有，不过附近有一家图书馆，在三条街之外。'},
+{q:'¿Cómo llegas a la biblioteca desde el hospital?',qZh:'你怎么从医院去到图书馆？',a:'Primero camina derecho/recto tres calles. Luego avanza un poco. A la derecha está la biblioteca.',aZh:'先直走三条街，然后往前一点，右边就是图书馆。'},
+{q:'¿Qué hay enfrente del gimnasio?',qZh:'健身房对面是什么？',a:'Enfrente del gimnasio están el hospital y el banco.',aZh:'是医院和银行。'},
+{q:'¿Qué tan lejos está el museo del parque?',qZh:'这个博物馆离公园有多远？',a:'Está a pocos pasos.',aZh:'几步路就到。'},
+{q:'¿Hay una estación de metro cerca del banco?',qZh:'银行附近有地铁站吗？',a:'No, no hay nada.',aZh:'什么都没有。'}]},
+{id:'shop',title:'购物 · Comprar ropa',sub:'Frases y diálogo para comprar ropa.',phrases:[
+{es:'¿Qué talla es / llevo?',zh:'这是几号？我穿几码？'},{es:'Llevo la talla M.',zh:'我穿 M 码。'},{es:'Estoy buscando una chaqueta.',zh:'我在找一件夹克。'},{es:'¿Tiene esta camisa en azul?',zh:'这件衬衫有蓝色的吗？'},{es:'¿Tiene una talla más pequeña / más grande?',zh:'有小一号／大一号的吗？'},{es:'¿Dónde están los probadores?',zh:'试衣间在哪里？'},{es:'¿Puedo probármelo?',zh:'我可以试穿吗？'},{es:'Me queda bien.',zh:'这件穿着合适。'},{es:'Me queda grande / pequeño.',zh:'这件对我来说太大／太小。'},{es:'Me queda un poco ajustado/a.',zh:'这件有点紧。'},{es:'¿Cómo me queda?',zh:'我穿着怎么样？'},{es:'¿Cuánto cuesta?',zh:'多少钱？'},{es:'¿Cuánto cuestan estos pantalones?',zh:'这条裤子多少钱？'},{es:'¿Hay algún descuento?',zh:'有折扣吗？'},{es:'¿Puedo pagar con tarjeta?',zh:'可以刷卡吗？'},{es:'Me lo llevo. / Me la llevo.',zh:'我买这件。'},{es:'¿Puedo cambiarlo si no me queda bien?',zh:'如果不合身，可以换吗？'},{es:'¿Cuál es la política de devoluciones?',zh:'退货规定是什么？'}],
+dialogue:[{who:'Cliente',es:'Hola, estoy buscando una chaqueta para el invierno.',zh:'你好，我在找一件冬天穿的夹克。'},{who:'Vendedor/a',es:'Claro. ¿Qué talla lleva?',zh:'好的。您穿什么尺码？'},{who:'Cliente',es:'Llevo la talla M. ¿Tiene esta en azul?',zh:'我穿M码。这件有蓝色的吗？'},{who:'Vendedor/a',es:'Sí, aquí tiene.',zh:'有的，在这里。'},{who:'Cliente',es:'¿Puedo probármela?',zh:'我可以试穿吗？'},{who:'Vendedor/a',es:'Por supuesto. Los probadores están al fondo.',zh:'可以。试衣间在里面。'},{who:'Cliente',es:'Me queda bien. Me la llevo. ¿Cuánto cuesta?',zh:'这件穿着合适。我带走了。多少钱？'},{who:'Vendedor/a',es:'Cuesta cuarenta euros.',zh:'四十欧元。'},{who:'Cliente',es:'Perfecto. ¿Puedo pagar con tarjeta?',zh:'好。可以刷卡吗？'},{who:'Vendedor/a',es:'Sí, por supuesto.',zh:'可以，当然。'}]}
+];
+const speakingList=$('#speakingList'),topicBar=$('#topicBar'),speakingCount=$('#speakingCount');
+let currentTopic='all',allQAOpen=false;
+topicBar.innerHTML=`<button class="chip active" data-topic="all">全部主题</button>`+SPEAKING_TOPICS.map(t=>`<button class="chip" data-topic="${esc(t.id)}">${esc(t.title)}</button>`).join('');
+speakingCount.textContent=SPEAKING_TOPICS.length;$('#navSpeaking').textContent=SPEAKING_TOPICS.length;
+function renderSpeaking(){
+  const topics=SPEAKING_TOPICS.filter(t=>currentTopic==='all'||t.id===currentTopic);
+  speakingList.innerHTML=topics.map(t=>{
+    let body='';
+    if(t.qa)body+=t.qa.map(item=>`<div class="qa ${allQAOpen?'open':''}"><div class="q-row"><div class="q-main"><div class="q-es">${esc(item.q)}</div><div class="q-zh">${esc(item.qZh||'')}</div></div><span class="spk" data-say="${esc(item.q)}">🔊</span></div><div class="a"><div class="a-es">${esc(item.a)}</div><div class="a-zh">${esc(item.aZh||'')}</div><div class="a-foot"><span class="spk" data-say="${esc(item.a)}">🔊</span></div></div></div>`).join('');
+    if(t.phrases)body+=`<div class="phrase-list" style="margin-top:10px">`+t.phrases.map(p=>`<div class="phrase"><div class="p-main"><div class="p-es">${esc(p.es)}</div><div class="p-zh">${esc(p.zh)}</div></div><span class="spk" data-say="${esc(p.es)}">🔊</span></div>`).join('')+`</div>`;
+    if(t.dialogue)body+=`<div class="dialogue" style="margin-top:10px">`+t.dialogue.map((d,i)=>`<div class="bubble ${i%2===0?'left':'right'}"><div class="who">${esc(d.who)}</div><div class="es">${esc(d.es)}</div><div class="zh">${esc(d.zh)}</div><span class="spk" data-say="${esc(d.es)}">🔊</span></div>`).join('')+`</div>`;
+    return `<section class="topic"><h2>${esc(t.title)}<small>${esc(t.sub||'')}</small></h2><div class="topic-body">${body}</div></section>`;
+  }).join('');
+}
+speakingList.addEventListener('click',e=>{if(e.target.closest('.spk'))return;const row=e.target.closest('.q-row');if(row){const qa=row.closest('.qa');if(qa)qa.classList.toggle('open')}});
+topicBar.addEventListener('click',e=>{const ch=e.target.closest('.chip');if(!ch)return;$$('.chip',topicBar).forEach(c=>c.classList.remove('active'));ch.classList.add('active');currentTopic=ch.dataset.topic;renderSpeaking()});
+$('#toggleAllQA').addEventListener('click',()=>{allQAOpen=!allQAOpen;$$('.qa',speakingList).forEach(qa=>qa.classList.toggle('open',allQAOpen))});
+
+/* ================= 随机测验 ================= */
+const quizMode=$('#quizMode'),quizSource=$('#quizSource'),quizPrompt=$('#quizPrompt'),quizSub=$('#quizSub'),quizOptions=$('#quizOptions'),spellBox=$('#spellBox'),spellInput=$('#spellInput'),spellSubmit=$('#spellSubmit'),quizFeedback=$('#quizFeedback'),quizScore=$('#quizScore'),nextQBtn=$('#nextQ');
+let quizAnswer=null,quizOpts=[],answered=false,stats={right:0,total:0};
+const VERBS=new Set(['tomar','hacer','dar','tener','ir','llevar','prestar','poner','estar','echar','probarse','quedar','pagar','favorecer','soler','ver','dormir','pasar','pedir','decir','empezar','volver','jugar','comer','beber','salir','llegar','caminar','seguir','cruzar','bailar','caer','meter','comprar','costar','tocar','leer']);
+function normalizeAnswer(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!.,;:()]/g,'').replace(/\s+/g,' ').trim().replace(/^(el|la|los|las|un|una)\s+/,'')}
+function makeOptions(answer,pool,field){const opts=[answer],used=new Set([answer[field]]);let guard=0;while(opts.length<4&&guard++<3000){const c=pool[Math.floor(Math.random()*pool.length)];if(!c||used.has(c[field]))continue;used.add(c[field]);opts.push(c)}return shuffle(opts)}
+function updateSourceState(){if(quizMode.value==='fillVerb'){quizSource.value='colloc';quizSource.disabled=true}else quizSource.disabled=false}
+function resetStats(){stats={right:0,total:0};quizScore.textContent='✅ 0 / 0'}
+function newQuiz(){
+  updateSourceState();const mode=quizMode.value,source=quizSource.value;
+  quizFeedback.className='quiz-feedback';quizFeedback.textContent='';nextQBtn.disabled=true;spellBox.style.display='none';quizOptions.style.display='grid';answered=false;
+  if(mode==='fillVerb'){
+    const pool=COLLOCATIONS.filter(c=>VERBS.has(c[0].split(' ')[0].toLowerCase()));
+    const answer=pool[Math.floor(Math.random()*pool.length)];const parts=answer[0].split(' ');const verb=parts[0],rest=parts.slice(1).join(' ');
+    const used=new Set([verb]),verbs=[verb];let guard=0;
+    while(verbs.length<4&&guard++<3000){const c=pool[Math.floor(Math.random()*pool.length)];const v=c[0].split(' ')[0];if(used.has(v))continue;used.add(v);verbs.push(v)}
+    quizAnswer={es:answer[0],zh:answer[1],verb,rest};quizOpts=shuffle(verbs);
+    quizPrompt.innerHTML=`____ <span style="color:#9aa0a8">${esc(rest)}</span>`;quizSub.textContent=`中文：${answer[1]} · 选出正确的动词`;
+    quizOptions.innerHTML=quizOpts.map((v,i)=>`<button class="option" data-i="${i}">${esc(v)}</button>`).join('');return;
+  }
+  let pool=getPool(source);
+  if(mode==='spell')pool=pool.filter(x=>x.es.length<=24&&!x.es.includes('/')&&!x.es.includes('(')&&!x.es.includes('...'));
+  if(!pool.length){quizPrompt.textContent='题库为空，请切换来源';quizOptions.innerHTML='';return}
+  const answer=pool[Math.floor(Math.random()*pool.length)];quizAnswer=answer;
+  if(mode==='es2zh'){quizOpts=makeOptions(answer,pool,'zh');quizPrompt.textContent=answer.es;quizSub.textContent='选择正确的中文意思';quizOptions.innerHTML=quizOpts.map((o,i)=>`<button class="option" data-i="${i}">${esc(o.zh)}</button>`).join('')}
+  else if(mode==='zh2es'){quizOpts=makeOptions(answer,pool,'es');quizPrompt.textContent=answer.zh;quizSub.textContent='选择正确的西班牙语';quizOptions.innerHTML=quizOpts.map((o,i)=>`<button class="option" data-i="${i}">${esc(o.es)}</button>`).join('')}
+  else if(mode==='listen'){quizOpts=makeOptions(answer,pool,'zh');quizPrompt.innerHTML=`<button class="btn primary" id="playAudio" style="font-size:18px;padding:12px 22px">🔊 点击播放</button>`;quizSub.textContent='听发音，选择正确的中文意思';quizOptions.innerHTML=quizOpts.map((o,i)=>`<button class="option" data-i="${i}">${esc(o.zh)}</button>`).join('');const pb=$('#playAudio');if(pb)pb.addEventListener('click',()=>speak(answer.es))}
+  else if(mode==='spell'){quizPrompt.textContent=answer.zh;quizSub.textContent='看中文，拼写西班牙语（可省略冠词，不区分大小写和重音）';quizOptions.style.display='none';spellBox.style.display='flex';spellInput.value='';spellInput.disabled=false;spellSubmit.disabled=false;setTimeout(()=>spellInput.focus(),50)}
+}
+quizOptions.addEventListener('click',e=>{
+  const btn=e.target.closest('.option');if(!btn||answered)return;answered=true;const mode=quizMode.value;
+  if(mode==='fillVerb'){
+    const chosen=quizOpts[+btn.dataset.i],isCorrect=chosen===quizAnswer.verb;stats.total++;if(isCorrect)stats.right++;quizScore.textContent=`✅ ${stats.right} / ${stats.total}`;
+    [...quizOptions.children].forEach((el,i)=>{el.disabled=true;if(quizOpts[i]===quizAnswer.verb)el.classList.add('correct');else if(quizOpts[i]===chosen)el.classList.add('wrong')});
+    quizFeedback.className='quiz-feedback show '+(isCorrect?'ok':'bad');quizFeedback.innerHTML=isCorrect?`✅ 正确！完整搭配：<strong>${esc(quizAnswer.es)}</strong> — ${esc(quizAnswer.zh)}`:`❌ 正确答案：<strong>${esc(quizAnswer.es)}</strong> — ${esc(quizAnswer.zh)}`;nextQBtn.disabled=false;return;
+  }
+  const field=mode==='zh2es'?'es':'zh',chosen=quizOpts[+btn.dataset.i],isCorrect=chosen[field]===quizAnswer[field];stats.total++;if(isCorrect)stats.right++;quizScore.textContent=`✅ ${stats.right} / ${stats.total}`;
+  [...quizOptions.children].forEach((el,i)=>{el.disabled=true;if(quizOpts[i][field]===quizAnswer[field])el.classList.add('correct');else if(quizOpts[i]===chosen)el.classList.add('wrong')});
+  quizFeedback.className='quiz-feedback show '+(isCorrect?'ok':'bad');quizFeedback.innerHTML=isCorrect?`✅ 正确！<strong>${esc(quizAnswer.es)}</strong> — ${esc(quizAnswer.zh)}`:`❌ 正确答案：<strong>${esc(quizAnswer.es)}</strong> — ${esc(quizAnswer.zh)}`;nextQBtn.disabled=false;
+});
+function checkSpell(){if(answered)return;answered=true;const isCorrect=normalizeAnswer(spellInput.value)===normalizeAnswer(quizAnswer.es);stats.total++;if(isCorrect)stats.right++;quizScore.textContent=`✅ ${stats.right} / ${stats.total}`;spellInput.disabled=true;spellSubmit.disabled=true;quizFeedback.className='quiz-feedback show '+(isCorrect?'ok':'bad');quizFeedback.innerHTML=isCorrect?`✅ 正确！<strong>${esc(quizAnswer.es)}</strong> — ${esc(quizAnswer.zh)}`:`❌ 正确答案：<strong>${esc(quizAnswer.es)}</strong> — ${esc(quizAnswer.zh)}`;nextQBtn.disabled=false}
+spellSubmit.addEventListener('click',checkSpell);spellInput.addEventListener('keydown',e=>{if(e.key==='Enter')checkSpell()});
+nextQBtn.addEventListener('click',newQuiz);
+quizMode.addEventListener('change',()=>{resetStats();newQuiz()});
+quizSource.addEventListener('change',()=>{resetStats();newQuiz()});
+
+
+/* ================= 动词变位 ================= */
+const VERB_DATA=[{"i":"ser","z":"是（本质）","p":["soy","eres","es","somos","sois","son"],"a":["sé","sea","seamos","sed","sean"],"n":["no seas","no sea","no seamos","no seáis","no sean"],"f":"irr"},{"i":"estar","z":"在；处于（状态）","p":["estoy","estás","está","estamos","estáis","están"],"a":["está","esté","estemos","estad","estén"],"n":["no estés","no esté","no estemos","no estéis","no estén"],"f":"irr"},{"i":"haber","z":"有（助动词）","p":["he","has","ha","hemos","habéis","han"],"a":[null,null,null,null,null],"n":[null,null,null,null,null],"f":"def"},{"i":"tener","z":"有","p":["tengo","tienes","tiene","tenemos","tenéis","tienen"],"a":["ten","tenga","tengamos","tened","tengan"],"n":["no tengas","no tenga","no tengamos","no tengáis","no tengan"],"f":"irr"},{"i":"hacer","z":"做","p":["hago","haces","hace","hacemos","hacéis","hacen"],"a":["haz","haga","hagamos","haced","hagan"],"n":["no hagas","no haga","no hagamos","no hagáis","no hagan"],"f":"irr"},{"i":"ir","z":"去","p":["voy","vas","va","vamos","vais","van"],"a":["ve","vaya","vayamos","id","vayan"],"n":["no vayas","no vaya","no vayamos","no vayáis","no vayan"],"f":"irr"},{"i":"venir","z":"来","p":["vengo","vienes","viene","venimos","venís","vienen"],"a":["ven","venga","vengamos","venid","vengan"],"n":["no vengas","no venga","no vengamos","no vengáis","no vengan"],"f":"irr"},{"i":"poder","z":"能够","p":["puedo","puedes","puede","podemos","podéis","pueden"],"a":[null,null,null,null,null],"n":[null,null,null,null,null],"f":"def"},{"i":"querer","z":"想要","p":["quiero","quieres","quiere","queremos","queréis","quieren"],"a":["quiere","quiera","queramos","quered","quieran"],"n":["no quieras","no quiera","no queramos","no queráis","no quieran"],"f":"irr"},{"i":"deber","z":"应该","p":["debo","debes","debe","debemos","debéis","deben"],"a":["debe","deba","debamos","debed","deban"],"n":["no debas","no deba","no debamos","no debáis","no deban"],"f":"reg"},{"i":"saber","z":"知道；会","p":["sé","sabes","sabe","sabemos","sabéis","saben"],"a":["sabe","sepa","sepamos","sabed","sepan"],"n":["no sepas","no sepa","no sepamos","no sepáis","no sepan"],"f":"irr"},{"i":"conocer","z":"认识","p":["conozco","conoces","conoce","conocemos","conocéis","conocen"],"a":["conoce","conozca","conozcamos","conoced","conozcan"],"n":["no conozcas","no conozca","no conozcamos","no conozcáis","no conozcan"],"f":"irr"},{"i":"ver","z":"看见","p":["veo","ves","ve","vemos","veis","ven"],"a":["ve","vea","veamos","ved","vean"],"n":["no veas","no vea","no veamos","no veáis","no vean"],"f":"irr"},{"i":"dar","z":"给","p":["doy","das","da","damos","dais","dan"],"a":["da","dé","demos","dad","den"],"n":["no des","no dé","no demos","no deis","no den"],"f":"irr"},{"i":"decir","z":"说","p":["digo","dices","dice","decimos","decís","dicen"],"a":["di","diga","digamos","decid","digan"],"n":["no digas","no diga","no digamos","no digáis","no digan"],"f":"irr"},{"i":"poner","z":"放","p":["pongo","pones","pone","ponemos","ponéis","ponen"],"a":["pon","ponga","pongamos","poned","pongan"],"n":["no pongas","no ponga","no pongamos","no pongáis","no pongan"],"f":"irr"},{"i":"salir","z":"出去","p":["salgo","sales","sale","salimos","salís","salen"],"a":["sal","salga","salgamos","salid","salgan"],"n":["no salgas","no salga","no salgamos","no salgáis","no salgan"],"f":"irr"},{"i":"traer","z":"带来","p":["traigo","traes","trae","traemos","traéis","traen"],"a":["trae","traiga","traigamos","traed","traigan"],"n":["no traigas","no traiga","no traigamos","no traigáis","no traigan"],"f":"irr"},{"i":"oír","z":"听见","p":["oigo","oyes","oye","oímos","oís","oyen"],"a":["oye","oiga","oigamos","oíd","oigan"],"n":["no oigas","no oiga","no oigamos","no oigáis","no oigan"],"f":"irr"},{"i":"conducir","z":"开车","p":["conduzco","conduces","conduce","conducimos","conducís","conducen"],"a":["conduce","conduzca","conduzcamos","conducid","conduzcan"],"n":["no conduzcas","no conduzca","no conduzcamos","no conduzcáis","no conduzcan"],"f":"irr"},{"i":"coger","z":"拿；乘坐","p":["cojo","coges","coge","cogemos","cogéis","cogen"],"a":["coge","coja","cojamos","coged","cojan"],"n":["no cojas","no coja","no cojamos","no cojáis","no cojan"],"f":"irr"},{"i":"seguir","z":"跟随；继续","p":["sigo","sigues","sigue","seguimos","seguís","siguen"],"a":["sigue","siga","sigamos","seguid","sigan"],"n":["no sigas","no siga","no sigamos","no sigáis","no sigan"],"f":"irr"},{"i":"volver","z":"返回","p":["vuelvo","vuelves","vuelve","volvemos","volvéis","vuelven"],"a":["vuelve","vuelva","volvamos","volved","vuelvan"],"n":["no vuelvas","no vuelva","no volvamos","no volváis","no vuelvan"],"f":"irr"},{"i":"empezar","z":"开始","p":["empiezo","empiezas","empieza","empezamos","empezáis","empiezan"],"a":["empieza","empiece","empecemos","empezad","empiecen"],"n":["no empieces","no empiece","no empecemos","no empecéis","no empiecen"],"f":"irr"},{"i":"comenzar","z":"开始","p":["comienzo","comienzas","comienza","comenzamos","comenzáis","comienzan"],"a":["comienza","comience","comencemos","comenzad","comiencen"],"n":["no comiences","no comience","no comencemos","no comencéis","no comiencen"],"f":"irr"},{"i":"terminar","z":"结束","p":["termino","terminas","termina","terminamos","termináis","terminan"],"a":["termina","termine","terminemos","terminad","terminen"],"n":["no termines","no termine","no terminemos","no terminéis","no terminen"],"f":"reg"},{"i":"acabar","z":"完成","p":["acabo","acabas","acaba","acabamos","acabáis","acaban"],"a":["acaba","acabe","acabemos","acabad","acaben"],"n":["no acabes","no acabe","no acabemos","no acabéis","no acaben"],"f":"reg"},{"i":"pensar","z":"想；打算","p":["pienso","piensas","piensa","pensamos","pensáis","piensan"],"a":["piensa","piense","pensemos","pensad","piensen"],"n":["no pienses","no piense","no pensemos","no penséis","no piensen"],"f":"irr"},{"i":"entender","z":"理解","p":["entiendo","entiendes","entiende","entendemos","entendéis","entienden"],"a":["entiende","entienda","entendamos","entended","entiendan"],"n":["no entiendas","no entienda","no entendamos","no entendáis","no entiendan"],"f":"irr"},{"i":"comprender","z":"理解","p":["comprendo","comprendes","comprende","comprendemos","comprendéis","comprenden"],"a":["comprende","comprenda","comprendamos","comprended","comprendan"],"n":["no comprendas","no comprenda","no comprendamos","no comprendáis","no comprendan"],"f":"reg"},{"i":"cerrar","z":"关","p":["cierro","cierras","cierra","cerramos","cerráis","cierran"],"a":["cierra","cierre","cerremos","cerrad","cierren"],"n":["no cierres","no cierre","no cerremos","no cerréis","no cierren"],"f":"irr"},{"i":"abrir","z":"开","p":["abro","abres","abre","abrimos","abrís","abren"],"a":["abre","abra","abramos","abrid","abran"],"n":["no abras","no abra","no abramos","no abráis","no abran"],"f":"reg"},{"i":"encontrar","z":"找到","p":["encuentro","encuentras","encuentra","encontramos","encontráis","encuentran"],"a":["encuentra","encuentre","encontremos","encontrad","encuentren"],"n":["no encuentres","no encuentre","no encontremos","no encontréis","no encuentren"],"f":"irr"},{"i":"buscar","z":"找","p":["busco","buscas","busca","buscamos","buscáis","buscan"],"a":["busca","busque","busquemos","buscad","busquen"],"n":["no busques","no busque","no busquemos","no busquéis","no busquen"],"f":"reg"},{"i":"contar","z":"讲；数","p":["cuento","cuentas","cuenta","contamos","contáis","cuentan"],"a":["cuenta","cuente","contemos","contad","cuenten"],"n":["no cuentes","no cuente","no contemos","no contéis","no cuenten"],"f":"irr"},{"i":"costar","z":"花费","p":["cuesto","cuestas","cuesta","costamos","costáis","cuestan"],"a":["cuesta","cueste","costemos","costad","cuesten"],"n":["no cuestes","no cueste","no costemos","no costéis","no cuesten"],"f":"irr"},{"i":"valer","z":"值","p":["valgo","vales","vale","valemos","valéis","valen"],"a":["val","valga","valgamos","valed","valgan"],"n":["no valgas","no valga","no valgamos","no valgáis","no valgan"],"f":"irr"},{"i":"probar","z":"试；品尝","p":["pruebo","pruebas","prueba","probamos","probáis","prueban"],"a":["prueba","pruebe","probemos","probad","prueben"],"n":["no pruebes","no pruebe","no probemos","no probéis","no prueben"],"f":"irr"},{"i":"dormir","z":"睡觉","p":["duermo","duermes","duerme","dormimos","dormís","duermen"],"a":["duerme","duerma","durmamos","dormid","duerman"],"n":["no duermas","no duerma","no durmamos","no durmáis","no duerman"],"f":"irr"},{"i":"pedir","z":"请求；点单","p":["pido","pides","pide","pedimos","pedís","piden"],"a":["pide","pida","pidamos","pedid","pidan"],"n":["no pidas","no pida","no pidamos","no pidáis","no pidan"],"f":"irr"},{"i":"preferir","z":"更喜欢","p":["prefiero","prefieres","prefiere","preferimos","preferís","prefieren"],"a":["prefiere","prefiera","prefiramos","preferid","prefieran"],"n":["no prefieras","no prefiera","no prefiramos","no prefiráis","no prefieran"],"f":"irr"},{"i":"sentir","z":"感觉","p":["siento","sientes","siente","sentimos","sentís","sienten"],"a":["siente","sienta","sintamos","sentid","sientan"],"n":["no sientas","no sienta","no sintamos","no sintáis","no sientan"],"f":"irr"},{"i":"repetir","z":"重复","p":["repito","repites","repite","repetimos","repetís","repiten"],"a":["repite","repita","repitamos","repetid","repitan"],"n":["no repitas","no repita","no repitamos","no repitáis","no repitan"],"f":"irr"},{"i":"jugar","z":"玩","p":["juego","juegas","juega","jugamos","jugáis","juegan"],"a":["juega","juegue","juguemos","jugad","jueguen"],"n":["no juegues","no juegue","no juguemos","no juguéis","no jueguen"],"f":"irr"},{"i":"leer","z":"读","p":["leo","lees","lee","leemos","leéis","leen"],"a":["lee","lea","leamos","leed","lean"],"n":["no leas","no lea","no leamos","no leáis","no lean"],"f":"reg"},{"i":"creer","z":"相信","p":["creo","crees","cree","creemos","creéis","creen"],"a":["cree","crea","creamos","creed","crean"],"n":["no creas","no crea","no creamos","no creáis","no crean"],"f":"reg"},{"i":"caer","z":"掉落","p":["caigo","caes","cae","caemos","caéis","caen"],"a":["cae","caiga","caigamos","caed","caigan"],"n":["no caigas","no caiga","no caigamos","no caigáis","no caigan"],"f":"irr"},{"i":"cruzar","z":"穿过","p":["cruzo","cruzas","cruza","cruzamos","cruzáis","cruzan"],"a":["cruza","cruce","crucemos","cruzad","crucen"],"n":["no cruces","no cruce","no crucemos","no crucéis","no crucen"],"f":"reg"},{"i":"tocar","z":"触摸；弹奏","p":["toco","tocas","toca","tocamos","tocáis","tocan"],"a":["toca","toque","toquemos","tocad","toquen"],"n":["no toques","no toque","no toquemos","no toquéis","no toquen"],"f":"reg"},{"i":"practicar","z":"练习","p":["practico","practicas","practica","practicamos","practicáis","practican"],"a":["practica","practique","practiquemos","practicad","practiquen"],"n":["no practiques","no practique","no practiquemos","no practiquéis","no practiquen"],"f":"reg"},{"i":"aparcar","z":"停车","p":["aparco","aparcas","aparca","aparcamos","aparcáis","aparcan"],"a":["aparca","aparque","aparquemos","aparcad","aparquen"],"n":["no aparques","no aparque","no aparquemos","no aparquéis","no aparquen"],"f":"reg"},{"i":"pagar","z":"支付","p":["pago","pagas","paga","pagamos","pagáis","pagan"],"a":["paga","pague","paguemos","pagad","paguen"],"n":["no pagues","no pague","no paguemos","no paguéis","no paguen"],"f":"reg"},{"i":"llegar","z":"到达","p":["llego","llegas","llega","llegamos","llegáis","llegan"],"a":["llega","llegue","lleguemos","llegad","lleguen"],"n":["no llegues","no llegue","no lleguemos","no lleguéis","no lleguen"],"f":"reg"},{"i":"comprar","z":"买","p":["compro","compras","compra","compramos","compráis","compran"],"a":["compra","compre","compremos","comprad","compren"],"n":["no compres","no compre","no compremos","no compréis","no compren"],"f":"reg"},{"i":"vender","z":"卖","p":["vendo","vendes","vende","vendemos","vendéis","venden"],"a":["vende","venda","vendamos","vended","vendan"],"n":["no vendas","no venda","no vendamos","no vendáis","no vendan"],"f":"reg"},{"i":"llevar","z":"带；穿","p":["llevo","llevas","lleva","llevamos","lleváis","llevan"],"a":["lleva","lleve","llevemos","llevad","lleven"],"n":["no lleves","no lleve","no llevemos","no llevéis","no lleven"],"f":"reg"},{"i":"dejar","z":"留下；停止","p":["dejo","dejas","deja","dejamos","dejáis","dejan"],"a":["deja","deje","dejemos","dejad","dejen"],"n":["no dejes","no deje","no dejemos","no dejéis","no dejen"],"f":"reg"},{"i":"echar","z":"扔；发出","p":["echo","echas","echa","echamos","echáis","echan"],"a":["echa","eche","echemos","echad","echen"],"n":["no eches","no eche","no echemos","no echéis","no echen"],"f":"reg"},{"i":"prestar","z":"借出","p":["presto","prestas","presta","prestamos","prestáis","prestan"],"a":["presta","preste","prestemos","prestad","presten"],"n":["no prestes","no preste","no prestemos","no prestéis","no presten"],"f":"reg"},{"i":"meter","z":"放入","p":["meto","metes","mete","metemos","metéis","meten"],"a":["mete","meta","metamos","meted","metan"],"n":["no metas","no meta","no metamos","no metáis","no metan"],"f":"reg"},{"i":"quitar","z":"拿走","p":["quito","quitas","quita","quitamos","quitáis","quitan"],"a":["quita","quite","quitemos","quitad","quiten"],"n":["no quites","no quite","no quitemos","no quitéis","no quiten"],"f":"reg"},{"i":"usar","z":"使用","p":["uso","usas","usa","usamos","usáis","usan"],"a":["usa","use","usemos","usad","usen"],"n":["no uses","no use","no usemos","no uséis","no usen"],"f":"reg"},{"i":"utilizar","z":"使用","p":["utilizo","utilizas","utiliza","utilizamos","utilizáis","utilizan"],"a":["utiliza","utilice","utilicemos","utilizad","utilicen"],"n":["no utilices","no utilice","no utilicemos","no utilicéis","no utilicen"],"f":"reg"},{"i":"necesitar","z":"需要","p":["necesito","necesitas","necesita","necesitamos","necesitáis","necesitan"],"a":["necesita","necesite","necesitemos","necesitad","necesiten"],"n":["no necesites","no necesite","no necesitemos","no necesitéis","no necesiten"],"f":"reg"},{"i":"esperar","z":"等待；希望","p":["espero","esperas","espera","esperamos","esperáis","esperan"],"a":["espera","espere","esperemos","esperad","esperen"],"n":["no esperes","no espere","no esperemos","no esperéis","no esperen"],"f":"reg"},{"i":"amar","z":"爱","p":["amo","amas","ama","amamos","amáis","aman"],"a":["ama","ame","amemos","amad","amen"],"n":["no ames","no ame","no amemos","no améis","no amen"],"f":"reg"},{"i":"odiar","z":"讨厌","p":["odio","odias","odia","odiamos","odiáis","odian"],"a":["odia","odie","odiemos","odiad","odien"],"n":["no odies","no odie","no odiemos","no odiéis","no odien"],"f":"reg"},{"i":"llamar","z":"叫；打电话","p":["llamo","llamas","llama","llamamos","llamáis","llaman"],"a":["llama","llame","llamemos","llamad","llamen"],"n":["no llames","no llame","no llamemos","no llaméis","no llamen"],"f":"reg"},{"i":"ayudar","z":"帮助","p":["ayudo","ayudas","ayuda","ayudamos","ayudáis","ayudan"],"a":["ayuda","ayude","ayudemos","ayudad","ayuden"],"n":["no ayudes","no ayude","no ayudemos","no ayudéis","no ayuden"],"f":"reg"},{"i":"hablar","z":"说","p":["hablo","hablas","habla","hablamos","habláis","hablan"],"a":["habla","hable","hablemos","hablad","hablen"],"n":["no hables","no hable","no hablemos","no habléis","no hablen"],"f":"reg"},{"i":"escuchar","z":"听","p":["escucho","escuchas","escucha","escuchamos","escucháis","escuchan"],"a":["escucha","escuche","escuchemos","escuchad","escuchen"],"n":["no escuches","no escuche","no escuchemos","no escuchéis","no escuchen"],"f":"reg"},{"i":"mirar","z":"看","p":["miro","miras","mira","miramos","miráis","miran"],"a":["mira","mire","miremos","mirad","miren"],"n":["no mires","no mire","no miremos","no miréis","no miren"],"f":"reg"},{"i":"preguntar","z":"问","p":["pregunto","preguntas","pregunta","preguntamos","preguntáis","preguntan"],"a":["pregunta","pregunte","preguntemos","preguntad","pregunten"],"n":["no preguntes","no pregunte","no preguntemos","no preguntéis","no pregunten"],"f":"reg"},{"i":"contestar","z":"回答","p":["contesto","contestas","contesta","contestamos","contestáis","contestan"],"a":["contesta","conteste","contestemos","contestad","contesten"],"n":["no contestes","no conteste","no contestemos","no contestéis","no contesten"],"f":"reg"},{"i":"escribir","z":"写","p":["escribo","escribes","escribe","escribimos","escribís","escriben"],"a":["escribe","escriba","escribamos","escribid","escriban"],"n":["no escribas","no escriba","no escribamos","no escribáis","no escriban"],"f":"reg"},{"i":"aprender","z":"学","p":["aprendo","aprendes","aprende","aprendemos","aprendéis","aprenden"],"a":["aprende","aprenda","aprendamos","aprended","aprendan"],"n":["no aprendas","no aprenda","no aprendamos","no aprendáis","no aprendan"],"f":"reg"},{"i":"estudiar","z":"学习","p":["estudio","estudias","estudia","estudiamos","estudiáis","estudian"],"a":["estudia","estudie","estudiemos","estudiad","estudien"],"n":["no estudies","no estudie","no estudiemos","no estudiéis","no estudien"],"f":"reg"},{"i":"trabajar","z":"工作","p":["trabajo","trabajas","trabaja","trabajamos","trabajáis","trabajan"],"a":["trabaja","trabaje","trabajemos","trabajad","trabajen"],"n":["no trabajes","no trabaje","no trabajemos","no trabajéis","no trabajen"],"f":"reg"},{"i":"descansar","z":"休息","p":["descanso","descansas","descansa","descansamos","descansáis","descansan"],"a":["descansa","descanse","descansemos","descansad","descansen"],"n":["no descanses","no descanse","no descansemos","no descanséis","no descansen"],"f":"reg"},{"i":"cenar","z":"吃晚饭","p":["ceno","cenas","cena","cenamos","cenáis","cenan"],"a":["cena","cene","cenemos","cenad","cenen"],"n":["no cenes","no cene","no cenemos","no cenéis","no cenen"],"f":"reg"},{"i":"desayunar","z":"吃早饭","p":["desayuno","desayunas","desayuna","desayunamos","desayunáis","desayunan"],"a":["desayuna","desayune","desayunemos","desayunad","desayunen"],"n":["no desayunes","no desayune","no desayunemos","no desayunéis","no desayunen"],"f":"reg"},{"i":"comer","z":"吃","p":["como","comes","come","comemos","coméis","comen"],"a":["come","coma","comamos","comed","coman"],"n":["no comas","no coma","no comamos","no comáis","no coman"],"f":"reg"},{"i":"beber","z":"喝","p":["bebo","bebes","bebe","bebemos","bebéis","beben"],"a":["bebe","beba","bebamos","bebed","beban"],"n":["no bebas","no beba","no bebamos","no bebáis","no beban"],"f":"reg"},{"i":"tomar","z":"拿；喝","p":["tomo","tomas","toma","tomamos","tomáis","toman"],"a":["toma","tome","tomemos","tomad","tomen"],"n":["no tomes","no tome","no tomemos","no toméis","no tomen"],"f":"reg"},{"i":"viajar","z":"旅行","p":["viajo","viajas","viaja","viajamos","viajáis","viajan"],"a":["viaja","viaje","viajemos","viajad","viajen"],"n":["no viajes","no viaje","no viajemos","no viajéis","no viajen"],"f":"reg"},{"i":"caminar","z":"走","p":["camino","caminas","camina","caminamos","camináis","caminan"],"a":["camina","camine","caminemos","caminad","caminen"],"n":["no camines","no camine","no caminemos","no caminéis","no caminen"],"f":"reg"},{"i":"correr","z":"跑","p":["corro","corres","corre","corremos","corréis","corren"],"a":["corre","corra","corramos","corred","corran"],"n":["no corras","no corra","no corramos","no corráis","no corran"],"f":"reg"},{"i":"nadar","z":"游泳","p":["nado","nadas","nada","nadamos","nadáis","nadan"],"a":["nada","nade","nademos","nadad","naden"],"n":["no nades","no nade","no nademos","no nadéis","no naden"],"f":"reg"},{"i":"bailar","z":"跳舞","p":["bailo","bailas","baila","bailamos","bailáis","bailan"],"a":["baila","baile","bailemos","bailad","bailen"],"n":["no bailes","no baile","no bailemos","no bailéis","no bailen"],"f":"reg"},{"i":"cantar","z":"唱歌","p":["canto","cantas","canta","cantamos","cantáis","cantan"],"a":["canta","cante","cantemos","cantad","canten"],"n":["no cantes","no cante","no cantemos","no cantéis","no canten"],"f":"reg"},{"i":"pasear","z":"散步","p":["paseo","paseas","pasea","paseamos","paseáis","pasean"],"a":["pasea","pasee","paseemos","pasead","paseen"],"n":["no pasees","no pasee","no paseemos","no paseéis","no paseen"],"f":"reg"},{"i":"entrar","z":"进入","p":["entro","entras","entra","entramos","entráis","entran"],"a":["entra","entre","entremos","entrad","entren"],"n":["no entres","no entre","no entremos","no entréis","no entren"],"f":"reg"},{"i":"subir","z":"上去；上车","p":["subo","subes","sube","subimos","subís","suben"],"a":["sube","suba","subamos","subid","suban"],"n":["no subas","no suba","no subamos","no subáis","no suban"],"f":"reg"},{"i":"bajar","z":"下去；下车","p":["bajo","bajas","baja","bajamos","bajáis","bajan"],"a":["baja","baje","bajemos","bajad","bajen"],"n":["no bajes","no baje","no bajemos","no bajéis","no bajen"],"f":"reg"},{"i":"pasar","z":"经过；度过","p":["paso","pasas","pasa","pasamos","pasáis","pasan"],"a":["pasa","pase","pasemos","pasad","pasen"],"n":["no pases","no pase","no pasemos","no paséis","no pasen"],"f":"reg"},{"i":"regresar","z":"回来","p":["regreso","regresas","regresa","regresamos","regresáis","regresan"],"a":["regresa","regrese","regresemos","regresad","regresen"],"n":["no regreses","no regrese","no regresemos","no regreséis","no regresen"],"f":"reg"},{"i":"enseñar","z":"教；展示","p":["enseño","enseñas","enseña","enseñamos","enseñáis","enseñan"],"a":["enseña","enseñe","enseñemos","enseñad","enseñen"],"n":["no enseñes","no enseñe","no enseñemos","no enseñéis","no enseñen"],"f":"reg"},{"i":"depender","z":"取决于","p":["dependo","dependes","depende","dependemos","dependéis","dependen"],"a":["depende","dependa","dependamos","depended","dependan"],"n":["no dependas","no dependa","no dependamos","no dependáis","no dependan"],"f":"reg"},{"i":"confiar","z":"信任","p":["confío","confías","confía","confiamos","confiáis","confían"],"a":["confía","confíe","confiemos","confiad","confíen"],"n":["no confíes","no confíe","no confiemos","no confiéis","no confíen"],"f":"irr"},{"i":"celebrar","z":"庆祝","p":["celebro","celebras","celebra","celebramos","celebráis","celebran"],"a":["celebra","celebre","celebremos","celebrad","celebren"],"n":["no celebres","no celebre","no celebremos","no celebréis","no celebren"],"f":"reg"},{"i":"invitar","z":"邀请","p":["invito","invitas","invita","invitamos","invitáis","invitan"],"a":["invita","invite","invitemos","invitad","inviten"],"n":["no invites","no invite","no invitemos","no invitéis","no inviten"],"f":"reg"},{"i":"visitar","z":"拜访","p":["visito","visitas","visita","visitamos","visitáis","visitan"],"a":["visita","visite","visitemos","visitad","visiten"],"n":["no visites","no visite","no visitemos","no visitéis","no visiten"],"f":"reg"},{"i":"quedar","z":"约定；剩下","p":["quedo","quedas","queda","quedamos","quedáis","quedan"],"a":["queda","quede","quedemos","quedad","queden"],"n":["no quedes","no quede","no quedemos","no quedéis","no queden"],"f":"reg"},{"i":"favorecer","z":"衬托；有利于","p":["favorezco","favoreces","favorece","favorecemos","favorecéis","favorecen"],"a":["favorece","favorezca","favorezcamos","favoreced","favorezcan"],"n":["no favorezcas","no favorezca","no favorezcamos","no favorezcáis","no favorezcan"],"f":"irr"},{"i":"despertarse","z":"醒来","p":["me despierto","te despiertas","se despierta","nos despertamos","os despertáis","se despiertan"],"a":["despiértate","despiértese","despertémonos","despertaos","despiértense"],"n":["no te despiertes","no se despierte","no nos despertemos","no os despertéis","no se despierten"],"f":"ref"},{"i":"levantarse","z":"起床","p":["me levanto","te levantas","se levanta","nos levantamos","os levantáis","se levantan"],"a":["levántate","levántese","levantémonos","levantaos","levántense"],"n":["no te levantes","no se levante","no nos levantemos","no os levantéis","no se levanten"],"f":"ref"},{"i":"ducharse","z":"洗澡","p":["me ducho","te duchas","se ducha","nos duchamos","os ducháis","se duchan"],"a":["dúchate","dúchese","duchémonos","duchaos","dúchense"],"n":["no te duches","no se duche","no nos duchemos","no os duchéis","no se duchen"],"f":"ref"},{"i":"lavarse","z":"洗","p":["me lavo","te lavas","se lava","nos lavamos","os laváis","se lavan"],"a":["lávate","lávese","lavémonos","lavaos","lávense"],"n":["no te laves","no se lave","no nos lavemos","no os lavéis","no se laven"],"f":"ref"},{"i":"vestirse","z":"穿衣服","p":["me visto","te vistes","se viste","nos vestimos","os vestís","se visten"],"a":["vístete","vístase","vistámonos","vestíos","vístanse"],"n":["no te vistas","no se vista","no nos vistamos","no os vistáis","no se vistan"],"f":"ref"},{"i":"acostarse","z":"上床睡觉","p":["me acuesto","te acuestas","se acuesta","nos acostamos","os acostáis","se acuestan"],"a":["acuéstate","acuéstese","acostémonos","acostaos","acuéstense"],"n":["no te acuestes","no se acueste","no nos acostemos","no os acostéis","no se acuesten"],"f":"ref"},{"i":"cepillarse","z":"刷牙","p":["me cepillo","te cepillas","se cepilla","nos cepillamos","os cepilláis","se cepillan"],"a":["cepíllate","cepíllese","cepillémonos","cepillaos","cepíllense"],"n":["no te cepilles","no se cepille","no nos cepillemos","no os cepilléis","no se cepillen"],"f":"ref"},{"i":"peinarse","z":"梳头","p":["me peino","te peinas","se peina","nos peinamos","os peináis","se peinan"],"a":["péinate","péinese","peinémonos","peinaos","péinense"],"n":["no te peines","no se peine","no nos peinemos","no os peinéis","no se peinen"],"f":"ref"},{"i":"llamarse","z":"名叫","p":["me llamo","te llamas","se llama","nos llamamos","os llamáis","se llaman"],"a":["llámate","llámese","llamémonos","llamaos","llámense"],"n":["no te llames","no se llame","no nos llamemos","no os llaméis","no se llamen"],"f":"ref"},{"i":"probarse","z":"试穿","p":["me pruebo","te pruebas","se prueba","nos probamos","os probáis","se prueban"],"a":["pruébate","pruébrese","probémonos","probaos","pruébense"],"n":["no te pruebes","no se pruebe","no nos probemos","no os probéis","no se prueben"],"f":"ref"},{"i":"acordarse","z":"记得","p":["me acuerdo","te acuerdas","se acuerda","nos acordamos","os acordáis","se acuerdan"],"a":["acuérdate","acuérdese","acordémonos","acordaos","acuérdense"],"n":["no te acuerdes","no se acuerde","no nos acordemos","no os acordéis","no se acuerden"],"f":"ref"},{"i":"olvidarse","z":"忘记","p":["me olvido","te olvidas","se olvida","nos olvidamos","os olvidáis","se olvidan"],"a":["olvídate","olvídese","olvidémonos","olvidaos","olvídense"],"n":["no te olvides","no se olvide","no nos olvidemos","no os olvidéis","no se olviden"],"f":"ref"},{"i":"preocuparse","z":"担心","p":["me preocupo","te preocupas","se preocupa","nos preocupamos","os preocupáis","se preocupan"],"a":["preocúpate","preocúpese","preocupémonos","preocupaos","preocúpense"],"n":["no te preocupes","no se preocupe","no nos preocupemos","no os preocupéis","no se preocupen"],"f":"ref"},{"i":"casarse","z":"结婚","p":["me caso","te casas","se casa","nos casamos","os casáis","se casan"],"a":["cásate","cásese","casémonos","casaos","cásense"],"n":["no te cases","no se case","no nos casemos","no os caséis","no se casen"],"f":"ref"},{"i":"enamorarse","z":"爱上","p":["me enamoro","te enamoras","se enamora","nos enamoramos","os enamoráis","se enamoran"],"a":["enamórate","enamórese","enamorémonos","enamoraos","enamórense"],"n":["no te enamores","no se enamore","no nos enamoremos","no os enamoréis","no se enamoren"],"f":"ref"},{"i":"gustar","z":"喜欢（使…喜欢）","p":[null,null,"gusta",null,null,"gustan"],"a":[null,null,null,null,null],"n":[null,null,null,null,null],"f":"3"},{"i":"encantar","z":"非常喜欢","p":[null,null,"encanta",null,null,"encantan"],"a":[null,null,null,null,null],"n":[null,null,null,null,null],"f":"3"},{"i":"interesar","z":"使感兴趣","p":[null,null,"interesa",null,null,"interesan"],"a":[null,null,null,null,null],"n":[null,null,null,null,null],"f":"3"},{"i":"importar","z":"重要","p":[null,null,"importa",null,null,"importan"],"a":[null,null,null,null,null],"n":[null,null,null,null,null],"f":"3"},{"i":"doler","z":"疼","p":[null,null,"duele",null,null,"duelen"],"a":[null,null,null,null,null],"n":[null,null,null,null,null],"f":"3"},{"i":"apetecer","z":"想吃","p":[null,null,"apetece",null,null,"apetecen"],"a":[null,null,null,null,null],"n":[null,null,null,null,null],"f":"3"},{"i":"soler","z":"习惯于","p":["suelo","sueles","suele","solemos","soléis","suelen"],"a":[null,null,null,null,null],"n":[null,null,null,null,null],"f":"def"}];
+const PERSON_LABELS=['yo','tú','él / ella / usted','nosotros / nosotras','vosotros / vosotras','ellos / ellas / ustedes'];
+const MOOD_LABELS={pres:'陈述式现在时',imp:'肯定命令式',neg:'否定命令式'};
+function vNorm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim()}
+
+let vFilter='all',vCurrent='hablar';
+const verbSearch=$('#verbSearch'),verbFilterSel=$('#verbFilter'),verbChips=$('#verbChips'),verbTable=$('#verbTable');
+function vList(){
+  const f=(verbSearch.value||'').toLowerCase().trim();
+  return VERB_DATA.filter(v=>{
+    if(vFilter!=='all'&&v.f!==vFilter)return false;
+    if(!f)return true;
+    return v.i.toLowerCase().includes(f)||v.z.includes(f);
+  });
+}
+function renderVerbChips(){
+  const list=vList();
+  $('#verbCount').textContent=list.length;$('#navVerb').textContent=VERB_DATA.length;
+  verbChips.innerHTML=list.map(v=>`<button class="chip ${v.i===vCurrent?'active':''}" data-verb="${esc(v.i)}">${esc(v.i)}</button>`).join('')||'<span class="hint">没有匹配的动词</span>';
+  if(list.length&&!list.some(v=>v.i===vCurrent))vCurrent=list[0].i;
+}
+function vCell(t){return t?`<button class="vform" data-say="${esc(t)}">${esc(t)}</button>`:'<span class="vnone">—</span>'}
+function renderVerbTable(){
+  const v=VERB_DATA.find(x=>x.i===vCurrent);
+  if(!v){verbTable.innerHTML='';return}
+  const flagText={reg:'规则动词',irr:'不规则动词',ref:'自复动词','3':'只用第三人称',def:'无命令式'}[v.f]||'';
+  let rows='';
+  for(let i=0;i<6;i++){
+    rows+=`<tr><th>${esc(PERSON_LABELS[i])}</th><td>${vCell(v.p[i])}</td><td>${i?vCell(v.a[i-1]):'<span class="vnone">—</span>'}</td><td>${i?vCell(v.n[i-1]):'<span class="vnone">—</span>'}</td></tr>`;
+  }
+  const n=v.p.filter(Boolean).length+v.a.filter(Boolean).length+v.n.filter(Boolean).length;
+  verbTable.innerHTML=`<div class="vt-head"><div><span class="vt-inf">${esc(v.i)}</span><span class="vt-zh">${esc(v.z)}</span></div><div class="vt-meta">${esc(flagText)}<button class="spk" data-say="${esc(v.i)}">🔊</button></div></div>
+  <div style="overflow-x:auto"><table class="vtable"><thead><tr><th>人称</th><th>陈述式现在时</th><th>肯定命令式</th><th>否定命令式</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <p class="hint">共 ${n} 个形式 · 点任意变位可朗读。命令式没有 yo 形式；usted / ustedes 借用虚拟式，与 él / ellos 不同形。</p>`;
+}
+verbChips.addEventListener('click',e=>{const ch=e.target.closest('.chip');if(!ch)return;vCurrent=ch.dataset.verb;[...verbChips.children].forEach(c=>c.classList.toggle('active',c.dataset&&c.dataset.verb===vCurrent));renderVerbTable()});
+verbTable.addEventListener('click',e=>{const f=e.target.closest('.vform');if(f){e.stopPropagation();speak(f.dataset.say||'',f)}});
+verbSearch.addEventListener('input',()=>{renderVerbChips();renderVerbTable()});
+verbFilterSel.addEventListener('change',()=>{vFilter=verbFilterSel.value;renderVerbChips();renderVerbTable()});
+$('#vModeBar').addEventListener('click',e=>{const ch=e.target.closest('.chip');if(!ch)return;[...$('#vModeBar').children].forEach(c=>c.classList.remove('active'));ch.classList.add('active');
+  const t=ch.dataset.vm;
+  $('#vTableView').style.display=t==='table'?'':'none';
+  $('#vDrillView').style.display=t==='drill'?'':'none';
+  if(t==='drill'&&!vQA)newVerbQ();
+});
+
+/* ---------- 变位练习 ---------- */
+let vQA=null,vAnswered=false,vStats={r:0,t:0},vType='spell';
+const vMood=$('#vMood'),vScope=$('#vScope'),vTypeSel=$('#vType');
+function vSetScore(){$('#vScore').textContent=`✅ ${vStats.r} / ${vStats.t}`}
+function vPool(){
+  return VERB_DATA.filter(v=>{
+    if(vScope.value==='irr'&&v.f!=='irr')return false;
+    if(vScope.value==='reg'&&v.f!=='reg')return false;
+    if(vScope.value==='ref'&&v.f!=='ref')return false;
+    return true;
+  });
+}
+function vFormOf(v,person,mood){
+  if(mood==='pres')return v.p[person];
+  if(person===0)return null;
+  return mood==='imp'?v.a[person-1]:v.n[person-1];
+}
+function newVerbQ(){
+  const pool=vPool();
+  const moods=vMood.value==='all'?['pres','imp','neg']:[vMood.value];
+  vQA=null;
+  for(let t=0;t<800&&pool.length;t++){
+    const v=pool[Math.floor(Math.random()*pool.length)];
+    const mood=moods[Math.floor(Math.random()*moods.length)];
+    const person=mood==='pres'?Math.floor(Math.random()*6):1+Math.floor(Math.random()*5);
+    const ans=vFormOf(v,person,mood);
+    if(ans){vQA={v,mood,person,ans};break}
+  }
+  vAnswered=false;
+  const fb=$('#vFeedback');fb.className='quiz-feedback';fb.textContent='';
+  $('#vAdvice').style.display='none';$('#vNext').disabled=true;$('#vTableLink').style.display='none';
+  if(!vQA){$('#vPrompt').textContent='这个筛选组合下没有可练的动词';$('#vSub').textContent='';$('#vSpellBox').style.display='none';$('#vOptions').style.display='none';return}
+  $('#vPrompt').innerHTML=`<span class="vq-verb">${esc(vQA.v.i)}</span> <span class="vq-zh">${esc(vQA.v.z)}</span>`;
+  $('#vSub').textContent=`${MOOD_LABELS[vQA.mood]} · ${PERSON_LABELS[vQA.person]}`;
+  vType=vTypeSel.value;
+  if(vType==='spell'){
+    $('#vSpellBox').style.display='flex';$('#vOptions').style.display='none';
+    const inp=$('#vInput');inp.value='';inp.disabled=false;$('#vCheck').disabled=false;
+    setTimeout(()=>inp.focus(),40);
+  }else{
+    $('#vSpellBox').style.display='none';$('#vOptions').style.display='grid';
+    const others=[...new Set([...vQA.v.p,...vQA.v.a,...vQA.v.n].filter(Boolean).filter(x=>vNorm(x)!==vNorm(vQA.ans)))];
+    shuffle(others);
+    const opts=shuffle([vQA.ans,...others.slice(0,3)]);
+    $('#vOptions').innerHTML=opts.map(o=>`<button class="option" data-v="${esc(o)}">${esc(o)}</button>`).join('');
+  }
+}
+function vJudge(given){
+  if(vAnswered||!vQA)return;vAnswered=true;
+  const ans=vQA.ans;
+  const exact=String(given).trim()===ans;
+  const ok=vNorm(given)===vNorm(ans);
+  vStats.t++;if(ok)vStats.r++;vSetScore();
+  const fb=$('#vFeedback');fb.className='quiz-feedback show '+(ok?'ok':'bad');
+  if(ok&&exact)fb.innerHTML=`✅ 正确！<strong>${esc(ans)}</strong>`;
+  else if(ok)fb.innerHTML=`✅ 算对，但重音要写出来：<strong>${esc(ans)}</strong>`;
+  else fb.innerHTML=`❌ 正确答案：<strong>${esc(ans)}</strong>`;
+  const v=vQA.v,i=vQA.person;
+  const adv=$('#vAdvice');adv.style.display='block';
+  adv.innerHTML=`<b>${esc(v.i)}</b>（${esc(v.z)}）的「${esc(PERSON_LABELS[i])}」：现在时 <b>${esc(v.p[i]||'—')}</b>　肯定命令 <b>${esc(i&&v.a[i-1]||'—')}</b>　否定命令 <b>${esc(i&&v.n[i-1]||'—')}</b><br>记忆点：肯定命令式的 tú 一般就是「第三人称单数现在时」，usted / ustedes 换成虚拟式词尾；否定命令式一律用虚拟式。`;
+  if(vType==='spell'){$('#vInput').disabled=true;$('#vCheck').disabled=true}
+  else{[...$('#vOptions').children].forEach(b=>{b.disabled=true;if(vNorm(b.dataset.v)===vNorm(ans))b.classList.add('correct');else if(vNorm(b.dataset.v)===vNorm(given))b.classList.add('wrong')})}
+  $('#vNext').disabled=false;$('#vTableLink').style.display='';
+}
+$('#vCheck').addEventListener('click',()=>vJudge($('#vInput').value));
+$('#vInput').addEventListener('keydown',e=>{if(e.key==='Enter')vJudge($('#vInput').value)});
+$('#vOptions').addEventListener('click',e=>{const b=e.target.closest('.option');if(!b||vAnswered)return;vJudge(b.dataset.v)});
+$('#vNext').addEventListener('click',newVerbQ);
+$('#vTableLink').addEventListener('click',()=>{
+  if(vQA){vCurrent=vQA.v.i;vFilter='all';verbFilterSel.value='all';verbSearch.value='';renderVerbChips();renderVerbTable()}
+  [...$('#vModeBar').children].forEach(c=>c.classList.toggle('active',c.dataset.vm==='table'));
+  $('#vTableView').style.display='';$('#vDrillView').style.display='none';
+  verbTable.scrollIntoView({behavior:'smooth',block:'start'});
+});
+vMood.addEventListener('change',()=>{vStats={r:0,t:0};vSetScore();newVerbQ()});
+vScope.addEventListener('change',()=>{vStats={r:0,t:0};vSetScore();newVerbQ()});
+vTypeSel.addEventListener('change',newVerbQ);
+
+/* ================= 初始化 ================= */
+renderA1();renderCollocations();renderVocab();renderSpeaking();renderVerbChips();renderVerbTable();vSetScore();newQuiz();
+</script>
+</body>
+</html>
